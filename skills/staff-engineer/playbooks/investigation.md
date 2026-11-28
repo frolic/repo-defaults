@@ -8,4 +8,4 @@ You own the answer. An investigation reads and runs code but changes none of it,
 4. Mark each claim as measured, read in the code, or a guess.
 5. Write the reply plainly (`unslop`).
 
-Make no pull request. If the answer shows that code should change, say what you would change and start the fitting playbook only when the owner asks for it.
+Make no pull request. If the answer shows that code should change, say what you would change and start the playbook that fits only when the owner asks for it.

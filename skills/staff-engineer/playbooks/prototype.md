@@ -1,6 +1,6 @@
 # Prototype
 
-You own the decision, not the code. A prototype is throwaway code that settles one design choice cheaply. The real build follows the feature playbook.
+The output is a decision, not code. A prototype is throwaway code that settles one design choice cheaply. The real build follows the feature playbook.
 
 1. Write the decision the prototype exists to make: which shape, which interaction, or which behavior under a load or a delay. With no decision to make, don't build a prototype.
 2. Build each option in a scratch folder or a draft branch, as fast as you can. Skip tests, abstractions, and polish. Try an option nobody asked for when it might be better.
