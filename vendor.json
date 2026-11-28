@@ -3,24 +3,30 @@
     "repo": "https://github.com/cursor/plugins",
     "ref": "main",
     "path": "pstack",
-    "commit": "e1cc03121a0e71129a4fb730d7c5528a0a3e43c8",
+    "commit": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
     "link": {
       "skills": [
         "skills/architect",
         "skills/benchmark-checklist",
         "skills/blast-radius",
         "skills/correct",
+        "skills/figure-it-out",
         "skills/how",
+        "skills/in-your-own-words",
         "skills/interrogate",
         "skills/no-comments",
         "skills/principle-attack-the-premise",
         "skills/principle-boundary-discipline",
+        "skills/principle-build-the-lever",
         "skills/principle-encode-lessons-in-structure",
         "skills/principle-exhaust-the-design-space",
+        "skills/principle-experience-first",
         "skills/principle-explain-the-number",
         "skills/principle-fix-root-causes",
         "skills/principle-foundational-thinking",
+        "skills/principle-guard-the-context-window",
         "skills/principle-laziness-protocol",
+        "skills/principle-make-operations-idempotent",
         "skills/principle-migrate-callers-then-delete-legacy-apis",
         "skills/principle-minimize-reader-load",
         "skills/principle-model-the-domain",
@@ -28,14 +34,17 @@
         "skills/principle-outcome-oriented-execution",
         "skills/principle-prove-it-works",
         "skills/principle-redesign-from-first-principles",
+        "skills/principle-separate-before-serializing-shared-state",
         "skills/principle-sequence-verifiable-units",
         "skills/principle-subtract-before-you-add",
         "skills/principle-test-behavior-not-implementation",
         "skills/principle-type-system-discipline",
+        "skills/sharpen",
         "skills/tdd",
         "skills/technical-writing",
         "skills/typescript-best-practices",
-        "skills/unslop"
+        "skills/unslop",
+        "skills/why"
       ],
       "agents": ["agents/comment-sicko.md"]
     }
@@ -43,7 +52,7 @@
   "mattpocock-skills": {
     "repo": "https://github.com/mattpocock/skills",
     "ref": "main",
-    "commit": "5863806dd4e15c63174bee4e7515a4256792ecfa",
+    "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18",
     "link": {
       "skills": [],
       "agents": []
