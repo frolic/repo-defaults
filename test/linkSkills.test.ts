@@ -33,7 +33,7 @@ test('links skills/, the vendor.json lists, and keeps the repo own copies', () =
   expect(resolve(join(dir, '.claude/skills'), readlinkSync(link))).toBe(
     join(root, 'skills/writing-standards'),
   );
-  expect(existsSync(join(dir, '.agents/skills/unslop/SKILL.md'))).toBe(true);
+  expect(existsSync(join(dir, '.agents/skills/sharpen/SKILL.md'))).toBe(true);
   expect(existsSync(join(dir, '.claude/agents/comment-sicko.md'))).toBe(true);
   expect(existsSync(join(dir, '.claude/skills/tdd/SKILL.md'))).toBe(false);
   expect(existsSync(join(dir, '.claude/skills/grill-me'))).toBe(false);

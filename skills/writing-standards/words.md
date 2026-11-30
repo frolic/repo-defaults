@@ -21,6 +21,30 @@ These rules cover the words of a sentence and what it says. [rulebook.md](rulebo
 - Keep each repo self-contained, even when you work across several repos and orgs. Don't name, link to, or quote another repo, project, or site in a repo's code, docs, commit messages, pull requests, or comments, unless the repo depends on it, as a host repo depends on repo-defaults. Don't mention the owner or anything personal about them. Describe the use case instead, with an example: "a Vite app that imports `./styles.css`", not the project that has one.
 - Justify a change by what it does, not by where it came from. Leave out the review, request, repo, or thread that led to it. Write "The rule now allows `./styles.css`, which a bundler imports", not "A site that adopted the rule had 27 CSS imports it reported".
 
+## More agent tells
+
+- Cut a trailing "-ing" phrase that adds no fact, such as "ensuring a smooth update".
+- Name the source of a claim, or delete it. Don't write "experts believe".
+- Say "is" or "has", not "serves as", "stands as", or "features".
+- Use "from X to Y" only when X and Y sit on a real scale.
+- Use a colon only before a list or an example.
+- Don't start a line with a bold label that repeats the line.
+- Use one hedge at most, and make it "may".
+- End with a fact or a plan, not a general conclusion.
+- Use the concrete word, not an abstract noun such as "substrate", "surface", "primitive", or "paradigm".
+- Leave out chatbot phrases, such as "I hope this helps".
+
+## One reading only
+
+- Put "only" and "not" next to the word they change.
+- Make each "it", "they", and "this" point at one thing. Don't use "this" or "which" for a whole clause.
+- Break up a long string of nouns, such as "the sync room rule check result".
+- Call each thing by one name everywhere.
+
+## Kinds of docs
+
+Give each doc one job. A tutorial teaches by doing, a how-to guide reaches a goal, a reference lists facts, and an explanation says why. If a doc does two jobs, split it and link the parts.
+
 Each row of this table is a pattern to avoid, not only the one sentence. When you or a reviewer finds a new pattern, add a row, using the real sentence where there is one. An example shows a pattern more clearly than a rule does, so add a row for each new pattern instead of only rewording a rule.
 
 | Instead of                                                                                                                                                                                                                                                                                       | Write                                                                                                                                                                                                                                         |

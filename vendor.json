@@ -41,9 +41,7 @@
         "skills/principle-type-system-discipline",
         "skills/sharpen",
         "skills/tdd",
-        "skills/technical-writing",
         "skills/typescript-best-practices",
-        "skills/unslop",
         "skills/why"
       ],
       "agents": ["agents/comment-sicko.md"]
