@@ -79,7 +79,7 @@ export function findMissingSerialComma(line: string): string | undefined {
   return undefined;
 }
 
-// Matches an em dash, a word from the AI vocabulary list, or a figurative word from writing.md. `findRuledOutWord` removes code spans and double-quoted text before
+// Matches an em dash, a word from the AI vocabulary list, or a figurative word from the writing rules. `findRuledOutWord` removes code spans and double-quoted text before
 // matching, so a rule can quote these words.
 const ruledOut =
   /—|\b(?:delve[sd]?|crucial|leverage[sd]?|lands|landed|absorbs?|rides along|stands on|seams?)\b/iu;
@@ -240,7 +240,7 @@ export declare namespace check {
     /** The directory that each `Finding.file` is relative to. */
     root: string;
     /**
-     * Files whose tables hold sentences to avoid in the first column, as writing.md does. The
+     * Files whose tables hold sentences to avoid in the first column, as the writing rules do. The
      * checks skip that column.
      */
     tables?: readonly string[] | undefined;

@@ -53,3 +53,39 @@ tester.run('no-enum', plugin.rules['no-enum'], {
   valid: ["type Mode = 'read' | 'write'"],
   invalid: [{ code: 'enum Mode { Read, Write }', errors: [{ messageId: 'noEnum' }] }],
 });
+
+tester.run('comment-structure', plugin.rules['comment-structure'], {
+  valid: [
+    '// Short comments are not scored.\nconst a = 1;',
+    [
+      '// The cache keeps the last page the user opened.',
+      '// It drops the page when the user signs out.',
+      '// Reads go to the server when the cache is empty.',
+      '// The server sends the page and the cache stores it.',
+      'const a = 1;',
+    ].join('\n'),
+  ],
+  invalid: [
+    {
+      code: [
+        '/**',
+        ' * Flush any modifier still sitting in its 150ms release-debounce window, so a new',
+        ' * interaction (a pointer down) starts with correct modifier state instead of a',
+        ' * just-released key still being counted as held. A pending timer is exactly',
+        ' * "released but still counted as held"; a genuinely-held modifier has no timer',
+        ' * (-1) and is left alone.',
+        ' *',
+        ' * Each modifier is released through the same path its timer would have taken',
+        ' * (`_releaseShiftKey` and friends), which dispatches the synthetic `key_up` so',
+        ' * stale codes (e.g. `ShiftLeft`) leave `inputs.keys` and tool `onKeyUp` handlers run.',
+        ' * We clear every pending modifier atom and timer *first*, then dispatch: a synthetic',
+        ' * `key_up` reports all currently-held modifiers, so releasing them one at a time',
+        ' * would make each event re-confirm the not-yet-released ones and cancel their flush.',
+        ' * @internal',
+        ' */',
+        'function flush() {}',
+      ].join('\n'),
+      errors: [{ messageId: 'commentStructure' }],
+    },
+  ],
+});

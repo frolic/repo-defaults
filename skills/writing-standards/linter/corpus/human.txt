@@ -1,0 +1,800 @@
+The basic example will show any changes you've made to the codebase.
+For the purposes of this demo, we're also hiding the UI and adding some helpful text to the canvas.
+This example demonstrates some common best practices for using tldraw as a block within a larger page.
+[2] Type definition for IdleStateNode: We create a type that extends StateNode and includes the handleDoubleClickOnCanvas method.
+Add a new listener to the store.
+Both `props` and `migration` are optional.
+We simulate this scenario by creating a shape that always throws an error when it renders.
+Control behavior after dragging, resizing, or rotating shapes.
+There are also some **default tools** available, like the draw tool, the hand tool, the arrow tool, and more.
+You can create different types of binding that do all sorts of different things with relationships between shapes.
+Also, if an inset is not specified, a default one will be set, adding inset padding to the bounds.
+Using a stripped down UI to make the most of the available space.
+Invalid values throw an error.
+A function that returns the value to track
+Check out the docs for more info.
+This is just to help demonstrate the custom snapping geometry feature.
+This example shows how you can use our migrations system to preserve your users' data between versions.
+Because durable objects effectively create a mini server instance for every single active room, we've never needed to worry about scale.
+Lock the camera at a specific zoom level.
+Clip paths are defined in the shape's local coordinate system
+We're using it to set the snap mode to true in the user preferences.
+This gives us access to the editor instance via React context.
+Always defaulting to the hand tool when you click into an editor.
+When using the `persistenceKey` prop, the store is synced to the browser's local IndexedDB, so we store images there too.
+Every shape contains some base information.
+It represents the speed and direction of pointer movement in pixels per millisecond, useful for detecting quick gestures or implementing physics-based interactions.
+[1] This is the fire hose, it will be called at the end of every transaction.
+[1] The actions menu is a dropdown menu that can be found in the top-left of the tldraw component, or just above the toolbar on smaller screens.
+tldraw comes with support for many types of embeds out of the box, but it also comes with the ability to create custom embeds.
+An override of an existing shortcut will automatically update the keyboard shortcuts dialog.
+You can also pass a snapshot as a prop to set the initial editor state.
+You can do a lot with the tldraw SDK.
+This example intercepts arrow creation to make sure each arrow has a label.
+Add custom styling to all shapes or specific shapes
+It is not an example of how to implement user presence, check out the collaboration examples for that: URL
+A zoom can occur when the user pinches or scrolls the mouse wheel.
+When added, the tool appears in the toolbar and can be used immediately.
+For a simpler example of how to build a selection tool, see the `MiniSelectTool` in the only-editor example.
+See the persistence docs for more information.
+This example shows how you can use the `Editor.toImage()` function to create an image of all shapes on the canvas and then download it.
+For full customization, you can use these sublibraries directly, or replace them with your own.
+We use editor methods to change the current tool and delete shapes.
+Each connection has two bindings - one to the start node, and one to the end node.
+While these files must be available, you can overwrite the individual files: for example, by placing different icons under the same name or modifying / adding translations.
+The HouseShapeUtil class defines the behavior and appearance of our custom house shape.
+When shapes are in the editing state they are focused and can't be dragged, resized or rotated.
+[5] Create the shape utils array outside the component to prevent recreation on each render.
+If you want a more in-depth explanation of the shape util, check out the custom shape example.
+Create your own shapes and tools
+You can create a different record in the place of what was asked, prevent a change (or make a different one) to an existing record, or stop something from being deleted.
+While these styles aren't publicly exposed in the default UI, they can be useful for specific use cases or when you need more control over styling.
+[1] tldraw has built-in support for embedding content from several popular apps.
+If your Durable Object class was originally created _without_ SQLite support, you need to add a new migration with a new Durable Object class that uses SQLite storage.
+These are our defaults, though the rest of export / copy features use the user preferences, e.g. editor.user.getIsDarkMode() for whether the user has enabled dark mode or not.
+Create a drag and drop tray to create shapes on the canvas.
+We'll pass our customUiOverrides object into the Tldraw component's `overrides` prop.
+[e]	We also render a message when the shape is not being edited.
+Animate shapes using `animateShape()` and `animateShapes()`.
+When this happens there can be a risk of errors and bugs.
+An animated gradient shader demonstrating time-based effects and uniform management.
+Zoom the camera to specific bounds using the editor's `zoomToBounds` function.
+In this example, we'll just put the editor instance in state and use it in the same component.
+Update `bucket_name = 'tldraw-content'` in `wrangler.toml` with the name of your new bucket.
+[4] When the user clicks into an editor, we focus it, and blur any other editor.
+We pass in the default shape utils so that the store knows how to handle the built-in shapes.
+This information is primarily for analytics purposes.
+The `Tldraw` component relies on static assets for fonts and icons.
+Those are store events.
+`yarn context -v` or `--verbose` - Show full content of nearest CONTEXT.md
+This repo contains a template you can copy for using tldraw in a Vue.js app built with Vite.
+Then create your `RecordType` instances.
+Static assets like images and videos are too big to be synced via websockets and a durable object.
+Most of the interesting stuff is in SpeechBubbleUtil.tsx and helpers.tsx.
+If you open the console and enter:
+[a] To control behavior, we need to know if the shape is being edited.
+Manually persist the contents of the editor to storage.
+Check for circles: shape.type === 'geo' && shape.props.geo === 'ellipse'
+You are allowed only one trial license per commercial unit.
+Store an authoritative in-memory copy of the document state
+We filter all shapes on the current page to only include `exam-mark` shapes, and then access the score prop of each shape and add them all to get the total score.
+Under the hood this uses RichTextArea which loads a TipTap instance and to handle the editing of rich text.
+The marks array on a text node specifies which formatting to apply.
+This pattern is useful for implementing permission systems, bounded regions, or any scenario where you need to restrict where shapes can be positioned.
+See the TLInstance docs to learn more about the record itself.
+You can use the camera controls API to keep the zoom level from changing.
+Build an array of shape partials and pass them all together.
+Each durable object is like its own miniature server.
+We also include a demonstration of how information might flow through a graph of nodes.
+isExact: true = arrow passes through to exact target point
+However, you might want to also let the agent create and edit them, and read their custom properties.
+The license key will stop working when the trial ends.
+For this shape, we define four points (start, cp1, cp2, end) that define the curve.
+Tools are the parts of tldraw's state chart.
+This example shows some ways of doing that.
+A name for debugging
+[3] We listen to document changes from user actions only, filtering out changes we make during navigation to avoid recording our own time travel operations.
+By default, the store is in-memory only, so `inlineBase64AssetStore` converts images to data URLs.
+When isExact is true, the arrow passes through the shape to reach its exact target point instead of stopping at the edge.
+Without snap mode being set in this way the user can still enter it by holding cmd/ctrl while dragging.
+The `Tldraw` component provides the tldraw editor as a regular React component.
+The hook takes three arguments:
+[8] Translation with curve bending: Hold meta key while dragging the curve (not handles) to bend it by moving both control points together.
+The simplest way to use the `Tldraw` component.
+You can override this behavior by providing your own asset URLs.
+Use ShapeSizes.get(editor).get(shapeId) in your getGeometry method
+You can build different types of selection tools in tldraw.
+This starter kit demonstrates how to build an AI chat application that uses tldraw to provide sketches and annotated image to the model.
+Back in your code, import the `useSyncDemo` hook from the `@tldraw/sync` library.
+Configure the icon and description of an action in the chat panel UI using the `getInfo()` method.
+Place the folders in your project's public path.
+To delete shapes, use the Editor#deleteShape or Editor#deleteShapes methods.
+[a] For every connected peer we need to add an instance presence record to the store.
+[3] The save function demonstrates how you might handle saving in a real application.
+As well as synchronizing the rapidly-changing document data, tldraw also needs a way to store and retrieve large binary assets like images or videos.
+An example of how to add shortcuts for custom tools can be found in the custom-config example.
+[a] `onEnter` When entering this state, we create a new shape if we're not dragging an existing one.
+The ShapeSizes atom and useDynamicShapeSize hook are designed to be reusable.
+[2] The arrow shape's position is in parent space, which in this case means the page.
+You can also switch to a different provider using the Vercel AI SDK.
+[5] Create a rectangle shape positioned inside our container bounds.
+This means that the camera position won't be sent to other clients.
+Schedule further work and reviews to be carried out in follow-up requests.
+This ensures the shape can neither be moved nor resized outside the container.
+[3] We need to make sure the editor knows where to find the icon for our custom tool.
+The presence state is synchronized to all other clients and used for multiplayer features like cursors and viewport following.
+**`src/app/styles.css`:** CSS with responsive design for all components
+This will find and display the nearest CONTEXT.md file to help you understand the codebase.
+The tldraw SDK is provided under the tldraw license.
+If found, it will try to parse the value of this param as a deep link and navigate to that part of the document.
+You can use this to manipulate the canvas.
+Each binding util needs a `type` and `getDefaultProps` to define its basic structure.
+Try turning off the autoFocus prop to see the difference.
+Although unrelated to tldraw sync, this server also includes a component to fetch link previews for URLs added to the canvas.
+It creates a heart emoji sticker when you click on the canvas.
+See the License Keys section for more information about license keys.
+First, we register the binding's props using TypeScript module augmentation:
+Most frontend frameworks allow you to escape to plain JS, and from there you can render the tldraw component.
+This example of an exam marking tool is built on top of the `pdf-editor` example.
+This example demonstrates how to create text shapes programmatically with various configuration options:
+`getComputedInstance(obj, prop)` - Get underlying computed instance
+Change the selection color based on the types of shapes selected.
+If all of your selected shapes have the same value for this style, that value will be shown as selected in the panel.
+This pattern is useful when you want to extend existing tool behavior, add conditional logic, or customize built-in interactions without forking the entire tool.
+This example shows how to change the default components that tldraw uses on the canvas via the `components` prop.
+We're also using the onMount callback to create a shape on the canvas.
+Refer to the simple server example for example client and server code.
+For example, here's a shape record for a rectangle geo shape:
+This is a small packaged used by apps/dotcom and by apps/dotcom-worker to share constants across our different apps.
+We're going to override two actions [a], one tool [b], and add a new shortcut to the keyboard shortcuts dialog [c].
+Register a handler to run after shapes are deleted.
+This example shows how to use the `zoomToBounds` method to programmatically zoom the camera to specific areas of the canvas.
+The underlying document for the richText is a TipTap JSON-stringified document that is stored within the `richText` property.
+[5] Finally we pass all of our customizations into the Tldraw component.
+This allows us to render the toolbar on top of the shapes, but behind the existing UI.
+It's important to do this outside of the component so that the arrays don't change on every render.
+For these reasons, the responsibility falls to you, dear developer, to manage focus for your Tldraw editor, especially in cases where there are more than one editor on the same page.
+Check if a value is an instance of this record type.
+If you have a custom shape type and you want to add migrations for its `props` object, there is a simpler dedicated API for that.
+For this div, we want to block pointer events so that the user can't interact with the canvas behind it, so we turn pointer events on.
+It's our library for fast, fault-tolerant shared document syncing, and is used in production on our flagship app tldraw.com.
+[3] Define an array of distribute operations.
+It's sometimes useful to apply different styles during exports in certain browsers.
+**Grid Background**: Coordinate grid to help with plotting points and shapes
+To support this, you need to make sure that both the sync client and server know about any custom shapes or bindings you've added.
+You can get the current camera state with Editor#getCameraState.
+If you want to have more granular control, you can use those lower-level components directly.
+Or you can use our low-level data APIs to integrate other backends.
+Replace tldraw's on-canvas UI with your own.
+**Automatic updates** - Derived values and side effects update automatically
+For more details on how to create a custom shape utility, check out the `custom-config` example.
+`sanitizeAction` - Sanitize the action before saving it to history and applying it.
+We remove the camera from the presence state.
+There is an even simpler implementation of the select tool in MicroSelectTool.tsx, but it isn't used in this example.
+You can use the side effects API to do something on create, update or delete, and you can target many things including: shapes, pages, the camera, the pointer etc.
+When using the tldraw SDK under a hobby license, the "made with tldraw" watermark must be shown on the canvas.
+The `onUiEvent` callback is called with the name of the event as a string and an object with information about the event's source (e.g.
+Extend the TipTap text editor by adding a custom extension and toolbar.
+[6] We remove the heart tool from the state chart if it exists, and adds it back if it doesn't.
+We also use the validation functions for API requests.
+You'll need to implement your own persistence by listening to the `onChange` callback and saving snapshots to your database.
+[2] We want to conditionally render the component based on whether it is being edited or not.
+[4] The event handlers are memoized using `useMemo` to avoid recreating them on every render.
+Align and distribute shapes using the editor's built-in methods.
+This state machine pattern helps us handle the complex drag interaction logic cleanly.
+[4] You can access the editor from any of the provider's descendants.
+When set to `'zoom'`, scrolling the mousewheel will zoom the camera.
+This example demonstrates how to prevent users from selecting multiple shapes at once in tldraw.
+This example picks one random shape on the canvas and sends it to the model in the Simple format.
+This example shows how to add a custom extension and toolbar to the TipTap text editor by setting the `textOptions` prop.
+This example demonstrates how to work with rich text formatting programmatically so that you can apply formatting changes to multiple shapes simultaneously.
+Creates a JSON payload from the record store.
+To point your existing client at the server defined in this repo, copy `client/multiplayerAssetStore.tsx` and `client/getBookmarkPreview.tsx` into your app.
+[1] We define arrays to hold our custom shape util and tool.
+This example shows how to add outlined text styling using a custom TipTap extension.
+And finally pass your migrations in to tldraw via the `migrations` config option.
+In addition to our custom menu, our custom translations can be found in the other menus as well.
+At this point, you should have a complete working single-user canvas.
+In tldraw, tools are parts of the tldraw state chart.
+This is useful when you need to conditionally enable or disable tools based on runtime conditions like user permissions, feature flags, or application state.
+Hold 'cmd' whilst dragging tension handles to drag its opposite handle
+Depending on the `behavior`, the origin may be used to position the bounds within the viewport.
+The history stack in tldraw contains two types of data:
+You can see a working example at this example.
+Add, remove and clear toasts and dialogs in your app using the `useToasts` and `useDialogs` hooks.
+Create custom migrations for `meta` properties.
+"diffs" the changes you make to the store
+When you call Editor#redo, the editor will redo each diff until it finds either a mark or the end of the stack.
+[b] Then our the uiOverrides and custom keyboard shortcuts component (ui-overrides.tsx), this makes sure that an icon for our tool appears in the toolbar and the shortcut for it appears in the dialog.
+We store it in an `atom` so that changes to it will cause the presence info to update.
+Create an illusion of a floating window.
+Then, create a prompt part util:
+You must first create an asset that holds the source of the image, then create a shape that references the asset.
+**`src/connection/insertNodeWithinConnection.tsx`:** A helper for inserting a new node in the middle of a connection.
+Because this is a Vite project, these files are stored in this project's public folder.
+In tldraw, coordinates can either be in page or screen space.
+You need access to two things to do this integration:
+These will be used when creating a new shape.
+For notes on the other parts of this shape utility, check out the `custom-config` example.
+[8] When an editor mounts, we default to the hand tool.
+Note that `onUiEvent` is only called when interacting with the user interface.
+The schema does not change at runtime so you only need to do this once per session.
+You can subscribe to values in the store and run side effects when they change.
+Then, we can extract the binding type using `TLBinding`:
+To deploy this example, you'll need to create a cloudflare account and create an R2 bucket to store your data.
+Events are included even if they are triggered by a keyboard shortcut.
+Draw the grid lines.
+Toggle show grid by pressing 'x'
+Those labels can either have plain text (the `text` prop) or rich text (`richText`), as desired.
+To make it easier to get started with collaboration in tldraw, we've included a "demo" hook in the sync library that connects to a hosted backend.
+To send the model some shapes in one of these formats, use one of the conversion functions found within the `format` folder, such as `convertTldrawShapeToSimpleShape`.
+The `DerivationCache` class is used to create a cache of derived records.
+Check out the docs for a more detailed explanation of the meta property: URL
+`removeBoldFromAllText()`: Recursively removes bold marks from all text nodes
+Create and select a shape to see a DOM overlay positioned using pageToScreen().
+The logic we want is that: if the new instance has `isGridMode` set to `false`, then we want to reject the change; otherwise, we want to allow it.
+Override default editor options like max number of pages and animation speed.
+To let the agent retrieve information from an external API, fetch the data within `applyAction` and schedule a follow-up request with any data you want the agent to have access to.
+Hiding the UI when an editor is not focused.
+We are using signals here but you can use any state management library you like.
+**`src/components/ChatInput.tsx`:** Input field with send functionality
+In this example, we want to prevent the user from selecting multiple shapes at once.
+We need to call getCollaborators() in a useValue hook in order for the presence info to be reactive.
+`editor.getViewportScreenBounds()` - Get visible area bounds in screen coordinates
+For more information on creating a custom shape, check out the custom shape example.
+We use the `useTLUser` hook to create a TLUser object, which allows the Editor to both read and update the user info and preferences.
+**`src/nodes/nodePorts.tsx`:** Helpers for efficiently working with the ports on a node, and the values flowing through them.
+[5] Multiple properties can be animated simultaneously.
+Sometimes you gotta hack it.
+[2] Finally, we pass our overrides object into the Tldraw component's overrides prop.
+Clone a record of this type.
+Open URL to see your branching chat interface.
+We can override the tools function to add our custom tool to the ui's context.
+There are other methods available on the `PromptPartUtil` class that you can override for more granular control.
+If both conditions are true, we modify the change to only select the most recently selected shape by returning a new record with a single selected shape id.
+The tldraw SDK will not work in production without a valid license key.
+It just tracks the normal `tldraw` package.
+We provide a comprehensive set of tools to help you create and manage deep links in your application.
+We use it to create a new shape at the click location.
+Use tldraw sync for multiplayer collaboration.
+The easiest way to add collaboration to your project is with our tldraw sync library.
+[1] We start by defining our overrides, this is an object with functions that we can use to change the ui.
+It provides fine-grained reactive primitives that automatically track dependencies and efficiently update only what needs to change.
+You might want to leave out some properties and focus on showing the most important ones.
+In this case we rotate the shape 360 degrees.
+Listen to changes from tldraw's store.
+This example shows how to allow the agent to clear the screen.
+It will use its methods to assemble its data and send it to the model.
+In this example we've used a `rect` element to represent the shape.
+We can get the click location from the editor's inputs.
+Try it out by opening the example in two different tabs, toggling the private mode, and drawing some shapes.
+[a] Standard shape type and props definition.
+**`worker/bookmarkUnfurling.ts`:** extract URL metadata for bookmark shapes.
+**`src/ports/Port.tsx`:** Defines the types for ports, and a React component for rendering them.
+Remember that you can't add or remove colors here yet.
+To create a custom shader, extend `WebGLManager` and implement the lifecycle hooks.
+Once we have agreed on the changes, you can start working on them.
+In the case that the user has the same editor open in multiple tabs, or if there are multiple editors on the same page, then each editor will have its own instance state.
+You can use bindings to make shapes respond to changes to other shapes.
+The most relevant code for this customisation is in playing-card-util.tsx.
+This object is a map of icon ids to their urls.
+The share panel is in the top right corner above the style menu, the top panel is in the top center.
+Then, we replace the UI components for the toolbar and keyboard shortcut dialog with our own, that add our new tool to the existing default content.
+Change the default value for a style prop.
+It is designed to be used with @tldraw/state.
+[5] We create some shapes to test our condition.
+It won't stop working until all todos are resolved.
+To allow the change, we return the next record.
+In this case, we are using a relative URL to a custom arrow icon and a custom font.
+The font property supports 'draw' (handdrawn), 'sans' (sans-serif), 'serif' (serif), and 'mono' (monospace).
+In this example, we set the fill of a shape after we finish translating to be patterned.
+To remove the watermark, you can purchase a business license.
+[1] Here are the UI overrides for the lasso select tool, which we'll pass into the  component.
+You can use the tldraw SDK to add a drop-in whiteboard to your project, customize its appearance, extend its functionality, or use its components and APIs to compose other canvas experiences.
+**@tldraw/editor** - The tldraw canvas editor
+To listen to changes to the canvas, check out the canvas events example.
+[2] We have a helper function that we call on any editor that loses focus.
+The model can make mistakes.
+[2] For more information on keyboard shortcuts see the keyboard shortcuts example.
+Check out our rich text examples to see how to add custom extensions or UI to tailor the rich text.
+[3] If all you want to do is show or hide all the indicators, you could create an override for the ShapeIndicators component that returns the DefaultShapeIndicators component with `hideAll` or `showAll` props set to true.
+Each type of binding can have different props.
+This example demonstrates how to build a custom people menu (or facepile) that shows information about all users in a multiplayer session.
+In this example we'll remove some of the built in embeds and also create a JSFiddle embed.
+To learn more, read about how we do release versioning.
+If you need to load data or assets asynchronously, use the `useDelaySvgExport` hook to delay the export until you're ready.
+This is mainly useful for updating the `meta` property of a record as your data types evolve.
+[1] We pass in our custom components to the Tldraw topZone and shareZone props.
+The editor's inputs manager exposes several reactive properties:
+Check out the interactive shape example for more information on this.
+This example demonstrates the extensible clipping system in tldraw, showing how to create custom shapes that can clip their children with any polygon geometry.
+This will make the icon for the custom tool appear on the toolbar.
+This example shows how to capture errors in the editor and send them to your error tracking service (like Sentry).
+[3] We use the onMount prop to get access to the editor instance via the handleMount callback (check out the API example for a more detailed look at this).
+Here we're replacing the SharePanel with our own CustomPeopleMenu component.
+If the shapes have different sizes then the type of the size property is `mixed` and none of the sizes will be highlighted.
+Find us on Twitter/X at @tldraw.
+**`src/nodes`:** Everything related to nodes
+[7] Handle drag behaviors:
+You can import this font however you like (or use a different font!) but here's the CSS import from Google fonts that we use:
+Those are canvas events.
+[2] You could override the default ShapeIndicator component in this same TLComponents object, but the default (DefaultIndicator.tsx) has a lot of logic for where and how to display the indicator.
+For more information about handling focus, check out the 'Multiple editors' and 'Editor focus' examples.
+You could create, update, or delete any related record, but you should avoid changing the same record that triggered the change.
+You can prevent multiple shape selection by registering a before-change handler for the `instance_page_state` type.
+[6] Draw a dashed rectangle on the canvas to visualize the container bounds.
+[3] Both buttons use editor.run() with { ignoreShapeLock: true } to bypass the lock constraint.
+The size property controls the font size: 's', 'm', 'l', or 'xl'.
+Hand-authored `toSvg` are typically very reliable and have good compatibility with other SVG tools.
+We'll use the onMount callback to access the editor instance.
+We'll pass this into the Tldraw component's `tools` prop.
+Fix dragging behavior when menu is open (#6918)
+**`client/getBookmarkPreview.tsx`:** how does the client fetch bookmark previews from the worker?
+**Percentage** - Chains multiple `.check()` calls to validate that the value is between 0 and 100.
+[2] This is the container that's centered on the screen.
+Create groups within the toolbar to separate related concepts.
+We have a simple server example, supporting both NodeJS and Bun, to use as a reference for how things should be stitched together.
+For example, the hand tool has three children, `Idle`, `Pointing` and `Dragging`.
+isPrecise: false = arrow always points to center (default safe behavior)
+In this case we are overriding the toggle grid and draw tool shortcuts, and creating a shortcut for copy-as-png.
+Install the `tldraw` package.
+[a] The type of shape this util is for, this should match the shape type we defined in [2].
+Nodes: Nodes are shapes that accept inputs, and produce outputs.
+Interested in contributing to the project?
+Shape types These are subtypes of the root TLShape record type.
+Use the `useEditor` hook to access the editor instance.
+hobby license for non-commercial projects.
+You can draw and write on the canvas, add images and video, zoom and pan, copy and paste, undo and redo, and do just about everything else you'd expect to do on a canvas.
+The clipping system uses two methods in the `ShapeUtil` base class:
+Once you've added a migration, it should not change again.
+We use this in the tldraw codebase to make the highlighter shape.
+[a] When transitioning from `pointing_item` to `dragging`, we check if the user has moved their pointer more than 10 pixels from the start position to avoid accidental drags from simple clicks.
+[3] ShapeSizes is a global EditorAtom that stores size information for shapes by their ID.
+An image annotator built with tldraw.
+The tl-svg-container class contains some helpful styles for rendering the svg correctly.
+This template showcases advanced tldraw concepts:
+You can customize how shapes are wrapped in tldraw by creating a custom shape wrapper component and passing it to the Tldraw component.
+We can also override the toolbar function to add our custom tool to the toolbar.
+This example shows how you might use a custom renderer with tldraw.
+Use the `useTranslation` hook in your own components to access translations
+Fix convert-to-bookmark action (#6894)
+We pass our asset store to the `assets` prop of the `Tldraw` component so it becomes part of the store.
+For this example we'll just store them together in localStorage.
+We do this by saving the editor's state to local storage each time it changes.
+We add it to a special shape type that renders the HTML content directly.
+**Text alignment** - Horizontal alignment: `start` (left), `middle` (center), `end` (right)
+This is useful if you want to build your own UI around the editor.
+If you want to preserve the original behavior and add to it, you should store a reference to the original method before replacing it, then call it from your custom implementation when appropriate.
+You can use the `tablePrefix` option to avoid conflicts if you're sharing a database with other data.
+`'hidden'` - The shape will be hidden.
+For rich text, the tldraw editor provides first-class support for TipTap out of the box.
+If they're precise, they can also be exact.
+For example, when a user releases the "Shift" key, `editor.inputs.getShiftKey()` will remain `true` for another 100 milliseconds or so.
+To create, update, or delete actions, provide an `actions` method that receives both the editor and the default actions and returns a mutated actions object.
+`getInfo` - Determine how the action gets displayed in the chat panel UI.
+Each type of shape can have different props.
+When a user opens a room, they connect via Workers to a durable object.
+An object with padding to apply to the `x` and `y` dimensions of the viewport.
+[3] Create a ShapeUtil for the counter shape.
+[g] Standard indicator for selection outline
+We override the `InFrontOfTheCanvas` component to add a tool panel at the top of the screen that allows the user to toggle private drawing mode on and off, and to make private shapes public.
+When a state is active, and if the state has children, one (and only one) of its children must also be active.
+[4] Based on our condition, we add or remove a CSS class from the editor's container.
+Customize the presence data synced between different tldraw instances.
+`pointing_item`: User has pressed down on an item but hasn't started dragging yet
+Allow using `TldrawEditor` without needing `TldrawUiContextProvider` (#7053)
+`dragging`: User is actively dragging an item
+In addition to the Tldraw component itself, you should also import the `tldraw.css` file from the `tldraw` package.
+Read the reference docs for `TLSocketRoom`, and see an example of how to use it in the simple server example.
+A simple custom tool.
+Create a fog of war effect by keeping an HTML canvas in sync with canvas content.
+Using overrides, you can remove a tool from the toolbar, keyboard shortcuts, and other parts of the user interface.
+This renders the `` component and brings in all the customizations the make this a workflow app.
+When the camera is locked, the camera will not move.
+[3] Get the focused editor id and the setter from the context.
+Annotate images and visual content directly on the canvas
+This is where you define the shape's behavior, how it renders (its component and indicator), and how it handles different events.
+The changes will be logged next to the canvas.
+You don't have to define these, and they're only shown here so you know they exist.
+Users can drag this shape, but it will be prevented from leaving the container area.
+You can use incremental derivations to get a specific view of data.
+`editor.batch(() => { ... }, { history: "ignore" })`
+It also removes the selection outline when editing for better appearance as well.
+Refactored line shape handles to be keyed by ID for consistency with other data structures.
+Verify that a spinner appears during the process and a checkmark appears upon completion
+Zoom out and pan around to ensure all shapes remain visible and render correctly without culling artifacts.
+i18n: add Croatian / Hrvatski.
+Verify z-index changes in dotcom and editor
+Zoom in and out.
+Open the debug menu and verify the new content.
+click goes in correct place
+Open tldraw in Safari desktop.
+you couldn't see the external link UI on stickies, not sure when this regresed
+It looks at where the terminal of the arrow ends up, and if it's still over the same shape, it updates the binding to a precise one at that location rather than removing the binding entirely.
+Verify package.json and CHANGELOG.md versions match.
+Followup to URL (although this problem was there before that PR)
+Undo and redo rewind/fast-forward the tape to certain marks.
+Fixed an issue where sync worker source maps were not correctly linked to Sentry environments.
+This has been requested a couple of times for different use-cases:
+Verify extension version in package.json
+Switched code formatter from Prettier to Biome for faster development builds.
+Couple more shapes need the z-index rule enabled, basically the 'draw'-y shapes.
+Open a guest file link in the dotcom app
+Use the arrow tool.
+Create a cloud shape.
+Laser: in multiplayer mode, indicate which shapes are being pointed at.
+Setup a GitHub workflow to automatically close issues that have been inactive for over 6 months.
+Fixed an issue where the minimap would not update correctly due to incorrect throttling.
+I guess we should report it?
+This PR gradually moves our shapes' `toSvg` methods to use DOM parsing instead of manually creating elements.
+Gives more hints about what can be found in the examples app and also highlights that running it locally is the better experience.
+Open the hosted images example in the examples app and verify the annotations are present and correct.
+For Safari desktop it does seem to solve the cursor bug though.
+Verify the custom tool uses an emoji icon
+Make sure these work as well.
+Ensure portrait videos are not cut off.
+This is useful when you have an object of validators (e.g. props for a shape) and want to create the typescript type for an object that will be accepted by it.
+We include the `import 'tldraw/tldraw.css'` import to make our examples more copy and pasteable, but we don't test for this so sometimes it gets missed.
+I'll fix that in a follow-up.
+Mixed values test: different values for bounds and padding are tested implicitly elsewhere in the file.
+I was going to call it EXTREME JAVASCRIPT or XJS for short, but then I noticed that we already wrote the whole of tldraw in this thing called react and a (imo much worse named) version of the javascript xml thing already existed.
+Using URL which is small and respects `prefers-reduced-motion`.
+`useSafariFocusOutFix`: nixed. not necessary anymore because we're not trying to refocus when blurring in `useEditableText`. original PR for reference: URL
+This removes the ids from shape paths so that they can be grouped on our error reporting tool.
+There are a few simplifications to the code due to some DX improvements working with R2 and caches.
+Updated documentation and added license inquiry contact information.
+Internal typing improvements for i18n.
+This PR bumps the template versions to latest.
+Test on android and ios
+Edit a text shape.
+This PR fixes various issues across the bemo-worker, dotcom-asset-upload, and dotcom-worker packages, specifically addressing Sentry integration and worker entry points.
+Added a new share menu UI to the dotcom site.
+The way it works:
+tldraw editor should not remount.
+Verify that the UI components can be overridden via the prop.
+Verify dev-app still runs correctly without bemo worker
+Added a filtered version of current page shapes sorting to improve performance in large documents.
+This also complicated the editor inputs.
+The issue was that text inputs and text elements sometimes have very small differences in how they measure text.
+adding network diffs instead of the current whole-record diffs
+SDK: Adds camera options API for controlling zoom, panning, and constraints.
+`editor.batch` is an alias for `history.batch`.
+Check the color in the people menu.
+Fixed a bug where the user's color scheme was not shown in the menu by default.
+Navigate to the documentation site and verify code links are clickable.
+Fix cursor chat button appearing when not in select tool.
+Disable printing out of licensing messages when running tests.
+Perform a hard reset and verify that the new asset database is cleared.
+Previously, we did `editor.run(fn, opts)`.
+Allow touch li element on mobile
+Improved sync performance by debouncing and aggregating messages.
+Prevents unnecessary fetching of readonly slugs.
+Fixes a broken link in the shapes documentation that was resulting in a 404 error.
+Updated editor.run signature to accept options as the first argument and fixed a bug with forced-ness restoration.
+Open the style panel
+This slightly changes the purpose of our asset handlers: now, extracting asset metadata is the main purpose of the asset handler. it calls out to the store for actually uploading the assets.
+I added a new embed type, for desmos graphing calculator (URL that uses their supported embed URL.
+labelColor w/ highlighted text - steve has a commit here to tweak highlighting
+`registerExternalContentHandler` and `putExternalContent` have an additional generic argument for specifying the type of the embeds that the content handle supports.
+We would otherwise either need to:
+The component now has default dimensions (720x480) and supports style/className props directly.
+Drag the duplication handles to create new notes.
+Remove logging when supabase credentials are not present.
+But I would be very surprised if this case actually still exists!
+Improved touchscreen app room creation logic.
+Updates the tldraw repo README accordingly.
+Could we create a nicer API for creating computed caches?
+Prevent arrows being clipped incorrectly when multiple tldraw instances or exports are present in the dom.
+Added `editor.blur()` method and updated `editor.focus()` to support optional event suppression.
+Drag and drop an image onto the canvas.
+Opening a multiplayer room
+Disable Discord webhook notifications during deployment
+Mentions Jamsocket as an alternative to Durable Objects in the tldraw sync docs.
+Click on the item to select the tool / activate its `onSelect` (on touch start or pointer up).
+Paste a valid URL.
+Fixed an issue where text fields could lose focus or caret position due to pointer capture while editing.
+Verify that culled images do not trigger resize operations.
+Add a text note and start editing it
+this issue on the repo: URL
+Update Romanian translations to improve localization coverage.
+Press spacebar or middle mouse button.
+Fixes a Null Pointer Exception (NPE) occurring on documentation release pages.
+Also, has two drive-by fixes:
+each time the replicator's postgres subscription fails it tries to reboot iself
+One request originates from the paste logic, and the other originates from the `onBeforeCreate` in `BookmarkShapeUtil`.
+Fixed a bug in the VS Code that prevented keyboard shortcuts from working in text labels.
+Our actions and tools overrides have access to certain UI helpers, such as copy, print, or toasts.
+As these examples all require fairly specific configurations of shapes (or are hard to understand without some visual hinting in the case of placing shapes within a circle), I've included a `createDemoShapes` function in each of these which makes sure the examples start with shapes that will quickly show you the side effects in action.
+Improved snapshot loading to better preserve UI state and editor focus.
+It has an argument, `flattenImageBoundsExpand`, which if provided will chunk the given shapes into images based on their overlapping (expanded) bounding boxes.
+Sorry sorry sorry sorry
+Shows a toast when paste fails.
+followup to URL and URL was on my todo list to restore some of the responsiveness, esp. on slower networks
+It should produce a dot / shape / etc
+Right now if you add some dependencies in one of the `package.json` files, but forget to install them, your build will fail since we have a check for that in CI.
+Verify meet.google.com origin is allowed in the dotcom-worker.
+When you start translating stickies, bring them to front.
+Improved performance and stability of the style panel when switching between shapes.
+Previous snapping PRs used a different pattern, keying by index:
+This PR addresses several issues including graceful handling of sync rejections to prevent reconnection loops, fixes for viewport following, and improved WebGL error handling.
+Added a git hook to notify when package dependencies need updating
+Open the editor and verify menu items are displayed correctly.
+After David's Deep links PR URL the camera doesn't get set twice on page load (first at 1, and then at the actual zoom specified by the url).
+Add tp.py script for internal tooling.
+Added a new PDF editor example to demonstrate axis-locked scrolling.
+You no longer need to override components to remove tools & actions from our UI
+the user must have dragged 10 times more than usual for dragging (along the x axis)
+Increase how long we can wait for postgress to boot up.
+`new-page` action was renamed to `move-to-new-page`.
+Verify the tail handle still works as expected
+Open the app in Safari, disconnect wifi, and observe if it crashes.
+Verify only one spinner is visible.
+Fix some asset loading issues.
+V open to suggestions here.
+We'll follow this up with some API refinements, tests, documentation, and examples.
+set mobile sidebar width to max(220px, 100%-100px)
+This improves performance of all of those operations.
+You should not see the above error.
+Smoke test (on a retro?)
+Logged in, published file
+New notes now follow the position / rotation of the note that's being tabbed out of.
+There's still technically potential for breaking changes by people accidentally including the arrow binding util when they might not have arrows in the app, but I don't think that's likely to actually cause any bugs unless they add their own arrow binding type later on.
+It also fixes a bug with pageToScreen and adds a `getSelectionRotatedScreenBounds` method.
+For some reason I very conservatively set this value to two weeks.
+This runs through the search results, and tries to merge close-by small groups together. it works ok, and does a much better job at keeping more relevant results near the top of the list than absolute sorting. still some alternating though...
+This PR adds Line, Text, Arrow, and Highlight tools to the custom-ui example to provide a more comprehensive demonstration of custom UI capabilities.
+Before this PR we updated the camera on a tick during viewport following, but the shapes and cursors were not moving on the same tick (we tried that during the perf work and it was all kinds of problematic).
+Fixes a bug that could cause crashes in React Native webviews.
+Add publishing to botcom.
+Controls are a sort of combined virtual shape / mini state node that render on top of the canvas?
+Open the new side effect examples in the examples app.
+User DOs keep their replica in memory rather than sqlite, since they are so small.
+I'm currently working on a different approach, which I'll put up in a separate PR
+Better reference docs for several APIs around this stuff.
+Discord started responding to these things with 400, need to investigate, but first let's get the bemo deploy working.
+This PR updates the documentation generation scripts and content to ensure links correctly point to the new `/reference` section.
+You should be in pointing_canvas
+Removed the system theme option from the documentation site.
+Open a public room page
+Run local development server and verify debug mode is off by default.
+And, unfortunately, Firefox doesn't support setting `unsanitized` on the ClipboardItem: URL
+Verify that the camera zoom is locked
+In #3628, @steveruizok experimented with moving all our constants into a big object so people can override them.
+I tested this in a few different ways and it works well!
+Prevent changing of certain columns.
+Verify menu interactions work as expected
+(this is a PR redo of URL which got messed up a bit)
+Our undo-redo system before this diff is based on commands.
+This PR fixes the bugs introduced by the editor components for logged out users.
+The export should correctly show the image.
+something for landing page of API
+The `editor` and `app` objects are no longer exposed on the window for readonly rooms to improve security.
+Open the Debug Menu.
+Adds parsing of flags embedded inside the licenses.
+So to fix this I made it so that we can (and do) send presence updates in the same websocket messages as document updates so the server can handle them atomically.
+Make `Minimap` component public and expose it to `@tldraw/tldraw` package for import
+Improved the sharing menu UX and removed the readonly toggle.
+(Extracted from bindings docs - #3812)
+The prop is also available on the `TldrawEditor` component and the constructor parameters of the `Editor` class.
+This PR updates the stale issues workflow to begin closing old issues.
+Disable creating new rooms when tldraw is embedded inside iframes on other websites (we check the referrer and if it's not the same as the iframe's origin we don't allow it)
+Verify the styling in dev-tools reflects the class name change.
+Remove examples app landing page
+Write more unit tests for new bits
+It does this by only triggering re-renders when shape.props or shape.meta change using react.memo.
+Open the documentation site and verify that code blocks are correctly highlighted.
+You can still override it locally in tests using
+0.97 felt just right to me, indicating that this was intentionally translucent without being obvious about it
+Drop large images onto the canvas and verify they process faster without quality loss.
+Paste a GitHub Gist URL
+Drag tools from the toolbar overflow menu onto the canvas.
+Had an alternative approach of setting timeouts and clearing them in dispatch, but since the timeout is 500ms I think this should work as well.
+This looked a bit too much like play/pause in a media player.
+Also includes a driveby removal of `deepCopy`, a function that is strictly inferior to `structuredClone`.
+This is a followup after this focus PR: URL
+Added better support for the `className` prop on the `Tldraw` component.
+Select multiple shapes that include a rotated shape
+Should make it easier to customise the default UI.
+Now duplicate this group.
+fixes URL we shouldn't keep rotate handles around as it's confusing UI - it's not really what's going to happen when the ctrlKey is being pressed.
+I just modify it by hard code for this case, I know it is not elegant enough.
+This diff updates our decorators to support both (and our transpilation/typechecking to use the TC39 version).
+The canvas handles component was rendering every time any shape changed, whether or not that shape had handles.
+We were listening to the `tick` event directly from the state node, rather than passing the event into the state chart at the top.
+I added a new type of handle `text-adjust` that makes the text box the very handle itself.
+Renames `@tldraw/sync` to `@tldraw/sync-core`, and `@tldraw/sync-react` to `@tldraw/sync`.
+He said he'll probably want to play around with things and update them in the end.
+Alternatively, we add a separate menu if we feel that this menu has too many items in it.
+`ensureStoreIsUsable` is marked internal and should probably stay that way?
+Use the flip horizontal / flip vertical shortcuts.
+You don't need to manually wrap each `Tldraw` component in a wrapper anymore.
+For now, let's just expose the API.
+const doSomething = () => {...} won't produce as nice documentation as function doSomething() {}.
+You can override the asset url just for that embed.
+Added GitHub Actions to mirror project templates to external repositories.
+Next: The minimal example is currently the best example we have of a tool with child states.
+Do this by dragging shapes that have arrows bound to them (arrows should uncull), groups (shapes within them should uncull), frames.
+Adds a quick toast to show when image uploads fail.
+Also keyboard shortcuts should also work.
+Fixes an issue with the minimap bugging out after you change the window's height.
+This PR fixes a bug where keyboard shortcuts weren't working in the vs code extension.
+Fix documentation links for simple-example-server.
+This PR removes the examples app landing page, the home route now shows the basic example.
+Verify that .md files are now searchable in VS Code.
+what it says on the tin!
+Assets: make option to transform urls dynamically to provide different sized images on demand.
+Added a new example demonstrating how to implement a canvas mask.
+for the line height issue, we do `Math.floor` to avoid this subpixel wonkiness
+Open the Edit menu in the browser.
+We now batch only `pointer_move`, `wheel`, and `pinch` events.
+Pan the canvas and ensure timeouts are cleared correctly.
+(scroll to the bottom to see it).
+Verify that rooms are correctly created and accessible without 404 errors.
+Connect to a multiplayer room
+You also need to set height and width to auto.
+it IS much, much faster, fast enough to skip any sort of caching
+Edge scroll on the left near the sidebar
+don't throw away the active_user table on sqlite init.
+Click just below the header input.
+Verify the selection UI blinks to indicate the paste occurred.
+Open the export-canvas-as-image example.
+Create a line shape and manipulate its handles.
+Perform a flattening operation involving assets
+Object URL resource management experiment
+It should disappear from the toolbar.
+Not if you select some shapes or a frame.
+Verify that the editor functions correctly in Next.js environments where focus checks previously failed.
+We were abusing the shape beforeDelete callbacks to implement copy+paste, which doesn't work in situations where cascading deletes are required.
+This adds a field to the `StateNode`, which allows the users to customize whether their custom tools should be lockable or not.
+Create a sticky note and verify the shadow appearance.
+View example pages in the docs and verify the layout change.
+Reverted changes related to local storage protection.
+Annotates error boundary example
+It also adds event coalescing for `pointerMove` events.
+Create a text shape, press escape, press enter to re-edit, press escape to blur again.
+However, I felt that the structure of draw shapes and lines is different enough that generalising the function would add complexity and sacrifice readability, and didn't seem worth it just to remove a small amount of repetition.
+The link to the examples page on quick-start in the dev docs was broken.
+Open the keyboard shortcuts menu (? menu in bottom right).
+Should we rate limit something else?
+Fixes an issue with using the Flip horizontal / vertical feature.
+Add authentication keys to the worker deployment script to ensure consistency across environments.
+We can use it in our jest tests or in random scripts, though given the other requirements of our library, benchmarking.
+Change shape styles using the dropdown menus and verify undo/redo behavior.
+We had overrides for `DebugMenu` which is displayed inside the panel, but not for the panel itself.
+Prevent an error cycle.
+Feels like just plus and minus buttons might be enough.
+Made the `fileSize` property of `TLImageAsset` and `TLVideoAsset` optional
+We now hint parents when translating a child inside it.
+Rotate it while holding cmd, should go to brushing and not crash
+add a `data-isediting` property which lets us stay in editing mode and keep the z-indices of the textareas raised when in editing mode.
+Resizing should work as normal
+Verify the "create a GitHub issue" link is blue and underlined.
+Verify the annotations are correct.
+Verify the border is removed and the border radius is tighter.
+Fixed an issue where clicking on text areas would sometimes not place the cursor in the intended position or would click through to shapes behind.
+the computed value was not traversed during the current reaction cycle
+It also lets you style all descendants of a sticky, when you use the style panel (similar to what we do with groups).
+Something was bothering me a bit with the discussion around sqrt's being slow.
+Docs: rework the search to be an inline dropdown.
+Verify the opacity slider is not squished.
+Added a `text-select-all` event to the editor for handling text selection in shapes.
+Right click and select export as SVG or JSON.
+Verify that the application still builds and runs correctly without the deleted debug code.
+Create a sticky note and rotate it in Chrome.
+You should not see the `Edit link` option
+Verify snapping behavior during translation.
+Prevent CSP report-uri from being added in development environments
+This decision tree shows the behaviour before VS after:
+It's kind of ok but it does feel a little odd ¯\_(ツ)_/¯
+It's something that I've been asked for help with in the past, and it's something I wish more consumers would do when using tldraw inline - it would help the editor feel less cramped.
+Create a new arrow and observe performance.
+Draw shapes shouldn't get in the way when going from EditingShape→EditingShape.
+Further investigation is pending, but this PR should fix the release process.
+couple fixes and improvements for the LOD work.
+Our Shape component is set up to, by default, not re-render the actual shape content when the shape's x,y coords or opacity or rotation etc change, since those things don't affect the shape itself but rather how it is composited.
+This PR extracts the invocations Vercel uses into bash scripts, so they can be changed atomically.
+Fixes an issue with copy pasting shapes as svg and png not correctly working for patterned shapes.
+Zooming via the minimap should now correctly go through the zoom steps.
+Remove the `TLAppDurableObject` since it is no longer used.
+Fixed a bug where the snapshot prop was ignored when initializing the editor store.
+This PR fixes the oversight.
+Not sure if this had any other purpose?
+When posting to `/api/new-room` we now send the version string as well as the origin of the top level window.
+We had to adjust our own tests to pass after this change so I marked this as major as it might require the users of the library to do the same.
+This is a followup to #4502 that makes sure we correctly migrate the data.
+Added handle-point snapping for more precise alignment when dragging line handles.
+I think this is going to be a constant footgun unless we switch back to `ignore-by-default` behavior for the store.
+(the exact API of defining and using these is up for debate! i just did the most minimal thing i could for this diff to illustrate the concept)
+We saw this in r/ok
+Verify text editing still works across all shapes (text, geo, arrow, note).
+This should now make the bookmark images and descriptions work again in VS Code.
+Set the bemo URL during build for the examples app
+Found while developing #4622.
+UI: Add severity to toasts.
+These functions were redundant and no longer necessary for grouping operations.
+This PR removes preloading code for assets and icons.
+Switched from Prettier to Biome for faster code formatting.
+Fixed an issue where room IDs with special characters would fail to load in the multiplayer demo.
+The issue was bisected down to URL and can be "fixed" by forcing TypeScript to the previous resolution (5.3.3->4.9.5).
+(This is useful for showing the offline indicator in a case where we _should_ be online but aren't).
+The arrow looks a little bit too much like text, i think?
+Then after a while we can remove all the logic that is gated behind it.
+Fixed an issue where local session state persisted after signing out of the website.
+Add an `onMount` handler to the `Tldraw` component in `develop.tsx`
+Right click on shapes to see the new debugging context menu items.
+Open the indicators-logic example
+This PR makes a few small changes to arrow binding / center snapping.
+Cherry-picking (#3016) to create a patch release for 2.0.x
+This idea came out of @TodePond's #3208 PR.
+This doesn't do anything with customizing the controls yet, which I imagine we'd want to do with Radix icons and all that jazz so it's consistent across browsers.
+Create a sticky note and observe the new skeuomorphic appearance.
+Use the Readme and bg color of elements to make it clearer which menu is being customised.
+React components in docs now list their props, and appear under a new "Component" section instead of randomly under either `Function` or `Variable`.
+Are you ready to go?
+Removed breadcrumbs from documentation and blog pages.
+Fix a bug causing text shape measurement to work incorrectly when using react strict mode
+At this point snappable shapes consists of shape B (we don't allow snapping to selected shapes, so shape A does not apply).
+Restored `useCanUndo` and `useCanRedo` hooks to the public API.
+Huppy was expecting `LICENCE`, while the actual filename is now `LICENCE.md`.
+Open the dotcom editor on desktop
+Perform interactions like resizing or erasing.
+Verify a toast notification appears
+`SnapManager` has had most of the actual snapping logic moved into two properties: `shapeBounds` (for snapping shape bounds on translate and resize) and `handles` (for snapping handles)
+Switch on package publishing for sync libraries so we can start building templates on the canaries.
+Initial report was a problem with Github Gist's not working on dotcom but then as long as I was here I noticed we had some other embed issues.
+This PR makes some changes to the docs site:
+Use text shapes on Chrome.
+Added wheel event passthrough to custom panels in dotcom.
+This makes the experience quite janky.
+to be clear, this is a step-PR - it doesn't finish out things.
+the data is stored as the TipTap stringified JSON, it's lightly validated at the moment, but not stringently.
+It moves the "select tool" state logic up to the new `TldrawShapeIndicators` component.
+Currently, an ImageShape is created even if the upload fails, so users may mistakenly believe that the upload was successful.
+As evidenced by all the tests failing on the other PR.
+To address this, I have modified `editor.updateShape` to allow updating any property within props to undefined as well.
+Verify text labels in arrows and text shapes behave consistently.
+For example, you could use duplicate shape keyboard shortcut when in Hand tool and it would just create a shape out of nowhere (we don't clear selection when changing tools so it would duplicate the last selection).
+Restored the mobile watermark.
+We got an error saying there was a bad request when drag and dropping files.
+As a consequence, every panel has its own `usePassThroughWheelEvents` hook.
+the package.json files in workspace dirs were not forming part of the build task's cache key so it wasn't rebuilding after the code changed since alex's new version number checking thingy.
+Fixed routing configuration and updated touch icons.
+If you want to wipe the db on subsequent commits, add the `reset-preview-db` label to your PR.
+Verify the new annotations/hints are visible.
+Turns out that a couple of years back browsers decided that a service worker is no longer required for a PWA so you can just have the manifest and still install on the user's device.
+These features combine in different ways, so we'll want to write some more tests to find surprises.
+Removed the license-related feature flag.
+Seems like it was caused if I used playwright version 1.48, so I went back to 1.46.
+Open the page menu and hover over items to verify the improved visual feedback.
+Open tldraw.com and verify the top bar alignment and spacing matches the "After" screenshots.
+This starts with making the speech bubble actually have text.
+One solution, which this PR implements, is to use a search parameter that says "if the URL has a `preserveFocus` search parameter, then even if `autoFocus` is true, start unfocused`.
+Select the pen tool
+We could also enable issues on the make real repo instead? @TodePond @mimecuvalo
+we can check this in, just for future reference or just leave as PR, either way
+This is a further iteration on URL This doesn't mean that we necessarily want to keep the `growY` property.
+Fixed an issue where indexedDB videos were not correctly identified by checking for the asset prefix first.
+If something goes wrong the user sees this:
+I was shutting down my DigitalOcean server over the weekend and forgot that I had some cron jobs there to keep the search endpoints "hot".
+Create a new room.
+It was working fine for patch releases, and I guess the reason we only noticed this recently is because we shipped our first forwards-incompatible backend change in aaages last week.
+While intended to prevent snapping handles to text labels, it is currently non-functional.
+When an edge is inset, we extend the edge scrolling distance outside of the component, so that dragging PAST the edge of the component will scroll.
+the regular hook is just a pass-through function
+Make sure you can see the submenu button on each page (icon is three dots).
+Verify that attempting to update protected fields (email, createdAt, ownerId) via the sync-worker results in no change or an error.
+The minimap now uses faster sharp rectangles for shapes.
+Verify sticky note text editing
+Use minimap in various ways to make sure it still works correctly.
+For paste within an application though, some browsers (only chromium-based browsers as of Nov 2024) support custom clipboard formats starting with "web " which are unsanitized.
+style panel: lock down size, alignment and see if being locked in bothers us
+Interact with shapes (erase, select).
+Open the **Image snapshot** example.
+Drop a .tldr file into the app and verify it creates a file on the server.
+Improved auto-generated documentation for Tldraw and TldrawEditor components.
+There's also a new `getCulledShapes` function in `Editor`, which uses the non visible shapes computation as a part of the culled shape computation.
+use new library cloudflare-workers-unfurl
+Duplicate a file without a name and verify it shows the duplication time.
+Test the shit out of uploading/downloading video/image assets, locally+multiplayer.
+Only send the changed columns when doing update mutations.
+This PR improves the appearance of the signed-out layout on mobile.

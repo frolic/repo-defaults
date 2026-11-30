@@ -46,6 +46,7 @@ export const lint = {
         // Every if, else, and loop body needs braces, so a reader always sees where the body ends.
         curly: ['error', 'all'],
         'no-console': 'error',
+        'defaults/comment-structure': 'warn',
         'defaults/import-extension': 'error',
         'defaults/no-enum': 'error',
         'defaults/optional-undefined': 'error',

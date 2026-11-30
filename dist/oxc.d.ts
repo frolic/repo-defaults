@@ -42,6 +42,7 @@ export declare const lint: {
     rules: {
         curly: ["error", "all"];
         'no-console': "error";
+        'defaults/comment-structure': "warn";
         'defaults/import-extension': "error";
         'defaults/no-enum': "error";
         'defaults/optional-undefined': "error";

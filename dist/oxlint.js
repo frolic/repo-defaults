@@ -1,3 +1,15 @@
+var __rewriteRelativeImportExtension = (this && this.__rewriteRelativeImportExtension) || function (path, preserveJsx) {
+    if (typeof path === "string" && /^\.\.?\//.test(path)) {
+        return path.replace(/\.(tsx)$|((?:\.d)?)((?:\.[^./]+?)?)\.([cm]?)ts$/i, function (m, tsx, d, ext, cm) {
+            return tsx ? preserveJsx ? ".jsx" : ".js" : d && (!ext || !cm) ? m : (d + ext + "." + cm.toLowerCase() + "js");
+        });
+    }
+    return path;
+};
+// oxlint loads this file with Node, which can't resolve a relative `.js` import to a `.ts` file,
+// so the rules are defined here instead of in their own modules. The writing linter is a bundled
+// `.mjs` file, so Node loads it as it is, from a checkout, a copy, or `node_modules`.
+const writing = (await import(__rewriteRelativeImportExtension(new URL('../skills/writing-standards/linter/lint.mjs', import.meta.url).href)));
 const isNode = (value) => typeof value === 'object' && value !== null && 'type' in value;
 // `unknown`, `unique symbol`, `Record<…>` (alone or in `Partial` or `Readonly`), a mapped type, or
 // a type literal with an index signature.
@@ -235,6 +247,62 @@ const noEnum = {
         TSEnumDeclaration: (node) => context.report({ node: node.id, messageId: 'noEnum' }),
     }),
 };
+// JSDoc tags and their text aren't prose that the structure rules apply to.
+const jsdocTag = /^\s*@\w+/;
+/**
+ * Reports a comment of four or more sentences whose structure score from the writing-standards
+ * linter is above the human limit. Consecutive line comments count as one comment. The score is
+ * for the whole comment, because a flag on one sentence is only a hint.
+ */
+const commentStructure = {
+    meta: {
+        type: 'suggestion',
+        messages: {
+            commentStructure: 'This comment reads like agent prose (structure score {{score}}). Rewrite it with the writing-standards skill.',
+        },
+    },
+    create: (context) => ({
+        Program: () => {
+            const blocks = [];
+            for (const comment of context.sourceCode.getAllComments()) {
+                if (comment.type === 'Block') {
+                    blocks.push({
+                        text: comment.value.split('\n').map((line) => line.replace(/^\s*\*\s?/, '')),
+                        start: comment.range[0],
+                        end: comment.range[1],
+                    });
+                    continue;
+                }
+                const last = blocks.at(-1);
+                const between = last ? context.sourceCode.text.slice(last.end, comment.range[0]) : '';
+                if (last && /^[ \t]*\r?\n[ \t]*$/.test(between)) {
+                    last.text.push(comment.value.replace(/^\s/, ''));
+                    last.end = comment.range[1];
+                }
+                else {
+                    blocks.push({
+                        text: [comment.value.replace(/^\s/, '')],
+                        start: comment.range[0],
+                        end: comment.range[1],
+                    });
+                }
+            }
+            for (const block of blocks) {
+                const result = writing.lint(block.text.filter((line) => !jsdocTag.test(line)).join('\n'), writing.defaultRules);
+                if (result.failures.length) {
+                    context.report({
+                        loc: {
+                            start: context.sourceCode.getLocFromIndex(block.start),
+                            end: context.sourceCode.getLocFromIndex(block.end),
+                        },
+                        messageId: 'commentStructure',
+                        data: { score: String(result.score) },
+                    });
+                }
+            }
+        },
+    }),
+};
 /**
  * The oxlint rules under the `defaults` prefix. The `lint` settings in `oxc.ts` load the plugin and
  * turn on every rule.
@@ -242,6 +310,7 @@ const noEnum = {
 const plugin = {
     meta: { name: 'defaults' },
     rules: {
+        'comment-structure': commentStructure,
         'import-extension': importExtension,
         'no-enum': noEnum,
         'optional-undefined': optionalUndefined,

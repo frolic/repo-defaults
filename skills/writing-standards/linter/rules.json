@@ -1,0 +1,59 @@
+{
+	"minSentences": 4,
+	"sentence": {
+		"verbLateAfterWord": 7,
+		"longSentenceWords": 25,
+		"firstSentenceMaxWords": 18,
+		"denseDetailTokens": 3
+	},
+	"score": {
+		"metrics": {
+			"S1 verb in first 3 words %": {
+				"mean": 59.98,
+				"sd": 20.66,
+				"direction": -1
+			},
+			"S3 two main clauses %": {
+				"mean": 2.61,
+				"sd": 7.12,
+				"direction": 1
+			},
+			"S5 long %": {
+				"mean": 12.0,
+				"sd": 16.35,
+				"direction": 1
+			},
+			"H1 first sentence words": {
+				"mean": 12.98,
+				"sd": 7.78,
+				"direction": 1
+			},
+			"C1 length swing median": {
+				"mean": 6.39,
+				"sd": 4.51,
+				"direction": 1
+			},
+			"H2 words before first detail": {
+				"mean": 44.74,
+				"sd": 36.66,
+				"direction": -1
+			},
+			"H3 detail per 100 words": {
+				"mean": 2.94,
+				"sd": 3.0,
+				"direction": 1
+			},
+			"H4 parentheses per 10 sentences": {
+				"mean": 1.08,
+				"sd": 1.59,
+				"direction": 1
+			},
+			"H5 list item words median": {
+				"mean": 5.75,
+				"sd": 9.55,
+				"direction": 1
+			}
+		},
+		"threshold": 0.57
+	}
+}

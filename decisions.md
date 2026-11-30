@@ -2,6 +2,24 @@
 
 Choices made in this repo, with the options considered and the reason for each. Newest first.
 
+## One writing skill, and writing.md keeps only the short form
+
+- **Options:** keep writing.md, prose-review, and writing-standards side by side; merge them into one skill and delete writing.md; merge them into one skill and keep a short writing.md.
+- **Trade-offs:** all three aim at clear writing without the habits of agent prose. Two review skills split one review, and their rules disagreed: writing.md asked for varied sentence lengths and a cause and its effect in one sentence, which the rule book's C1 and S3 flag. Host repos import writing.md into CLAUDE.md, so it is the only text that every session and subagent reads, and the prose checks and `check-commit-message` name it. It also cost every session about 2,700 words, most of them in the table, which only a review uses.
+- **Chosen:** the word rules and the table move to `skills/writing-standards/words.md`, prose-review's review pass moves into writing-standards, and prose-review is removed. The tells and Global English rules from pstack's `unslop` and `technical-writing` that words.md lacked move into it, and those two skills are no longer linked by default; technical-writing's "mix sentence lengths" disagreed with C1. writing.md keeps about 600 words: the short form of the rules; the rules for docs and pull requests; and a pointer to the skill. The two rules that disagreed now follow the rule book.
+
+## The writing linter runs on comments as a warning
+
+- **Options:** no lint rule; a rule that reports each flagged sentence; a rule that scores each comment as a document.
+- **Trade-offs:** measured on the comments in two packages of a large, mostly human-written TypeScript codebase, 30 to 33% of sentences get at least one per-sentence flag, so a warning per sentence would bury the real cases. Only comments of four or more sentences get a score, about 3% of comments there, and about a third of those fail. In this repo's own `src/`, which agents wrote, 7 of 10 such comments fail. The failing comments in the large codebase that we read were agent-written. The human limit comes from docs and PR descriptions, not comments, so it may be strict for comments.
+- **Chosen:** `defaults/comment-structure` scores each comment, with consecutive line comments joined and JSDoc tags left out, and warns when the score is above the limit. It stays a warning until it has run on more host repos.
+
+## writing-standards ships as a plugin, and its linter as one bundled file
+
+- **Options:** keep the skill only in `skills/`, where repos that include repo-defaults get it; add a plugin marketplace to this repo; a separate repo for the plugin. For the linter, which needs compromise: run it with the package installed; bundle it into one file; drop the linter.
+- **Trade-offs:** a skill in `skills/` loads only in host repos. A user-scope plugin loads in every local project, and a marketplace here needs no second repo. Measured with `claude plugin details`: a plugin entry with `"source": "./"` and `"skills": ["./skills/writing-standards"]` loads only that skill, not the rest of `skills/`, though the install copies the whole repo. Cloud sessions load neither plugins nor `~/.claude/skills`, only the skills saved to the claude.ai account, and an account skill holds only its SKILL.md. A plugin install has no `node_modules`, so the linter can't import compromise there. The bundle with compromise and the limits is about 350 KB.
+- **Chosen:** the marketplace in `.claude-plugin/marketplace.json`, and `linter/lint.mjs` built by `pnpm build:lint` and committed, like `dist/`. `test/writingStandards.test.ts` fails when it doesn't match a fresh build. SKILL.md downloads the rule book and the linter from `main` when they aren't next to it, so the same SKILL.md works as an account skill in cloud sessions.
+
 ## Every task starts with the staff-engineer skill, and workflow.md holds the principle triggers
 
 - **Options:** leave the principle skills to trigger on their own descriptions; link pstack's `poteto-mode`; write a playbook skill here and name it in workflow.md; also put the triggers table in workflow.md, which every host imports into CLAUDE.md.

@@ -8,7 +8,7 @@ Include it as a copy committed at `repo-defaults/`, or as a git dependency. With
 
 **Rules for agents and people**
 
-- [writing.md](writing.md): docs, comments, commit messages, and PR text, with a table of sentences to avoid.
+- [writing.md](writing.md): the short form of the writing rules, and rules for docs and pull requests. The `writing-standards` skill holds the full rules.
 - [typescript.md](typescript.md): TypeScript style, API shape, comments, and file names.
 - [principles.md](principles.md): how to design a change.
 - [workflow.md](workflow.md): pull requests, which check runs where, and agent work.
@@ -18,7 +18,7 @@ Include it as a copy committed at `repo-defaults/`, or as a git dependency. With
 - `tsconfig/strict.json`: strict compiler options.
 - `tsconfig/library.json`: `strict.json` plus declaration output, for a published library.
 - `src/oxc.ts`: `fmt` and `lint` settings for `vite.config.ts`.
-- `src/oxlint.ts`: five lint rules under `defaults/`: `import-extension`, `no-enum`, `optional-undefined`, `prefer-satisfies`, and `type-parameter-name`.
+- `src/oxlint.ts`: six lint rules under `defaults/`: `comment-structure`, `import-extension`, `no-enum`, `optional-undefined`, `prefer-satisfies`, and `type-parameter-name`. `comment-structure` warns on a comment whose sentence structure scores as agent prose in the writing-standards linter.
 
 **Checks and commands**
 
@@ -36,9 +36,20 @@ Include it as a copy committed at `repo-defaults/`, or as a git dependency. With
 
 **Skills**
 
-- `skills/`: `staff-engineer`, `setup-repo-defaults`, `prose-review`, `pr-review`, `codebase-review`, and `walkthrough`. `staff-engineer` holds the playbook for each kind of task, and the "Starting a task" section of workflow.md holds the triggers that say which principle skill applies when.
+- `skills/`: `staff-engineer`, `setup-repo-defaults`, `writing-standards`, `pr-review`, `codebase-review`, and `walkthrough`. `staff-engineer` holds the playbook for each kind of task, and the "Starting a task" section of workflow.md holds the triggers that say which principle skill applies when.
 - `vendor/`: whole skill sets from [pstack](https://github.com/cursor/plugins/tree/main/pstack), [Matt Pocock](https://github.com/mattpocock/skills), and [HumanLayer](https://github.com/humanlayer/skills), copied unchanged by `pnpm vendor`.
 - `vendor.json`: where each set comes from, its upstream commit, and the skills linked by default.
+
+## Use writing-standards in every session
+
+The `writing-standards` skill also installs as a Claude Code plugin, so it loads in every project on your machine, not only in repos that include repo-defaults:
+
+```sh
+claude plugin marketplace add frolic/repo-defaults
+claude plugin install writing-standards@repo-defaults
+```
+
+Turn on auto-update for the marketplace in `/plugin`, under Marketplaces, to get new commits. Cloud sessions don't load plugins. They load the skills saved to your claude.ai account, so save the skill there too. Its linter is one file that needs only Node, and the skill downloads the rule book and the linter from this repo when they aren't next to its SKILL.md.
 
 ## Change the defaults
 

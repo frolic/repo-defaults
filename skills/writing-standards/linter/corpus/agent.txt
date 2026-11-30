@@ -1,0 +1,800 @@
+If nothing is reported within 10s, it logs a warning and returns.
+This PR adds automated issue triage and improves the issue template system.
+Desktop `test:release` has two pre-existing `actool` failures on my machine (icon-catalog compile needs full Xcode) — unrelated to this diff.
+**Desktop app components:** `DesktopSharePanel.tsx`, `DesktopMainMenu.tsx` and `DesktopLauncherPreferencesGroup.tsx` become `SharePanel.tsx`, `MainMenu.tsx` and `LauncherPreferencesGroup.tsx`, and their parts lose the prefix (`HostSharePanel`, `RemoteSharePanel`, `BoardMainMenu`, `FileSubmenu` and others).
+Running contacts in parallel lanes: #2712, which uses this controller.
+Previously, `Cmd+Shift+F` could only remove frames.
+SPEC.md (Native menus, Preferences & theme) and localisation-spec.md say language and theme are reachable from the menu bar with no file open.
+The page is otherwise a constant: no share id, no board name, nothing distinguishing a live share from a fabricated one, since the route cannot authenticate and must not reveal.
+Dropped or imported `.tldr` uploads failed when the app closed, then showed a sticky "unknown error" toast in the new session.
+Phil remains the default selection.
+In order to make shapes dragged from the toolbar respect dynamic sizing (matching the behavior of click-to-create), this PR applies the same `scale` calculation to each toolbar `onDragStart` callback and centralizes the scale factor logic into a new `editor.getResizeScaleFactor()` method.
+Nobody has done feature work on them for months.
+**The first view of a large photo**: unchanged.
+The file-exists check happens before the dialog; a dialog over a phantom path helps nobody.
+Inside a provider nothing changes.
+This PR makes **intel the single internal "Meetings layer"** that owns the provider connection and the canonical store, and exposes one stable, provider-agnostic contract (`GET /api/meetings`) that every other app reads.
+One-off version-conflict harness: five attempts with four 30-second waits and final error propagation.
+Added `Cmd+Shift+V` / `Ctrl+Shift+V` shortcut to paste clipboard content as plain text
+`parseDeepLink` routes, `index.ts` has one dispatch point, and an unrecognized path is refused as an unsupported link rather than misread as a broken invitation.
+The handle and arrow binding hint overlays still show while `edit-shapes` is rejected.
+The probe also confirmed the premise the spec rests on, which had not been re-checked: a custom-format write *does* raise a `clipboard-read` permission request in Electron 43, while `navigator.clipboard.read()` inside a paste event raises nothing.
+With the variable unset, as it is now, nothing changes for visitors.
+Each trial emits a grading.json and its output board; the run reports pass@k and pass^k.
+A comment-only viewer gets comments through its actor instead.
+In order to measure the three movement helpers #1621 lists as untaught-by-eval (`onShapeTranslate`, `translateShapes`, `renderEphemeral`), this PR adds two durable-script cases to `agent-evals` in the shape #1701 set.
+Google does not document the spend cap's error, so a refusal the app does not recognise holds runs after 15 minutes, and the provider's message is shown.
+Production services were not accessed.
+Repeat with the file list's **Sign in** button and with a recent server: same result.
+`Editor.ts` goes 11,730 → about 11,030 lines (method-body code lines 4,878 → 4,518).
+Test `editor.setSnapThreshold(newValue)` updates the threshold dynamically
+Snapshots written in the meantime stay in the table and do no harm.
+Local site on real data: blog post, blog index, RSS feed and team page render.
+**Duplicate code removed.** The 27 local copies of `isRecord` are gone, along with the dead CSS left behind by all of the above.
+Added `canRead`, `TLCanReadCheck` and `TLCanReadChecks`.
+**Legacy writes:** there were three modes.
+Setup-only changes now trigger the jobs that depend on the setup action, so a broken setup can't merge green.
+`yarn typecheck` (desktop): clean.
+The banner wording is corrected to describe a slow/degraded upstream rather than asserting an API outage.
+This was hidden until the Vector error was allowed, because the test checks uncaught errors before failed requests.
+The desktop workspace's `postinstall` now runs `install-electron` before `electron-builder install-app-deps`, and the README's install section says why.
+"Alice can edit" off: Alice's canvas turns read-only at once.
+**`?v=`, not a new digest-keyed route.** A board's owner edits `main.js` in place, so the path alone can't promise permanence — the URL has to name the content.
+Recent canvases have saved previews, filenames, and last-opened times
+The portal team must implement the customer API contract and ownership checks.
+The `os.userInfo()` throw path is untested; only the empty-string state it produces is covered.
+That blueprint stamped **one shared date on every match in a round** (`scheduleByStage`).
+A resend that lands in a second tab while the first tab's copy waits to reconnect then writes the same records instead of a second set.
+Every hook gets the user's id in `ctx.userId` (D29), so the same hook code runs in the room and in the editor.
+Atomicity for readers is unchanged (temp file + rename).
+Arrow terminal updates now fall back to stored `arrow.props.start/end` when computed points are invalid.
+The original keyless email is kept as a fallback in case interim minting ever fails.
+`no-restricted-imports`: the root entry file and `src/common` import only `src/common`.
+A request from a non-focused window — a background window's renderer, a focus race — landed on the wrong window's file.
+sync and acknowledgement ordering;
+`tldraw_home`: app-only entrypoint tool declaring global and thread entrypoints with fullscreen preferred
+`GroupShapeUtil.component()` renders the group view from `shapeViewSlot`.
+The API is typed locally rather than through the `webmcp-types` package because it is still changing.
+85 focused tests pass: Google POC, stored ARR, mid-cycle upsell, renewal timing, currencies, missing data, pagination, formatting, webhook, invoice, and deduplication
+The term grammar from that harness's `grade.ts` (whole-word by default, `*` wildcards on purpose) ported into `harness/checks.ts` as `assertAnswerMentions`/`assertAnswerOmits`, replacing the weaker regex `assertMentions`.
+**Not in v1:** UI, permissions (`server:manage` for everyone, as today), shape types, durable storage for the server half.
+"use a sub-agent to draw a cat in tldraw").
+Added `'center'` as an `Editor.alignShapes` operation.
+Fairies are positioned in page coordinates inside it, so a pan or zoom only changes the layer's transform.
+This PR adds a new documentation page for handles in tldraw, covering how to create and customize interactive control points on shapes.
+**No "only unread" filter.** Read receipts are tldraw.com account data the view can't read, so `isCommentUnread` is left unset and the package hides that filter.
+`Dialog` is now `DialogOverlay` + `DialogPanel`.
+contacts already in flight neither lengthen a hold nor reopen a lifted one;
+Keep the billing tables and history.
+Added `handleSocketResume()` to `TLSocketRoom` — restores a session from a `SessionStateSnapshot` without re-attaching event listeners (hibernation environments deliver events via class methods)
+With #10898 on staging, refresh the staging app's tool list.
+Historical record, correct to leave alone.
+The pre-commit typecheck hook was skipped: `apps/public/dotdev` is red in a fresh worktree because its gitignored generated `lib/sanity/sanity.types.ts` is absent.
+`### Needs sign-off` follows: kind, choice, what was ruled out, cost to undo.
+Stack: this PR → #10615 (persist path, config, dual-write) → #10616 (read paths, delete sweep, verifier).
+`src/widget/scripts/runtime.test.ts`: Runtime API and event handling
+A server needs this build before the next Nightly app reaches people; otherwise its windows still freeze on Google.
+A hash mismatch cuts a keyframe.
+**Where ChatGPT desktop opens an `URL link from `ui/open-link`** (its built-in browser tab, or the default browser) isn't documented.
+Its ICP scoring is superseded by the GTM pipeline in `packages/gtm`, and nothing imported it.
+The page reads the global instead of fetching.
+This is the full review of the 15 remaining Tier 1 locales: ar, de, fr, hi-in, it, ja, ko-kr, pt-br, pt-pt, ru, th, tr, vi, zh-cn and zh-tw (es was done in #11675).
+Connecting to a coworker's self-hosted board server should feel like a dotcom workspace: punch in an address, see every board, click in and out of them in one window.
+Racing screenshotted PRs conflict on the file — git is the coordination: rebase, re-label, regenerate.
+Immediate unblock without waiting for merge: dispatch the workflow with force=true.
+Every failed response counted, except Next.js prefetches.
+Unit test `sdkAssetUrls.test.ts`: the offline glyph is a `data:` URL.
+"Share answers with Alice": the page appears in Alice's page menu, not in Bob's.
+**Avoid double `Map.get` lookup** — cache the result of `Map.get()` instead of calling `has()` then `get()`
+The route still makes them on request for older images and failed makes.
+Its only output is a diff in the working tree.
+The Matches tab rendered a **descending** "recent results" block followed by an **ascending** "upcoming" block, so the order read oddly, and finished days were capped at 8 games each.
+Intel frontend: 166 passed, 1 skipped
+Manual: a temporary e2e test against the Pi, which runs server `587c193`.
+`CommandPaletteShell` also works without an editor: the app owns the open state and the shortcut, and passes its own items.
+Formatting and lint for changed files, plus commit hooks and the commenting API build.
+The body rows match the filtered set, in the order they appear in the table.
+The per-provider thinking, effort and budget code is deleted.
+First successful payment still moves the deal to Won and sends the annual key before creating the HubSpot Payment record, setting the billing end date or recording the payment in QuickBooks.
+The spec calls these entries "origins", so a host could reject a bare `https:` scheme source or flag it in review.
+Gemini still writes stiffly ("it is", "let us") despite the prompt rule; expect to apply contractions in review.
+**HubSpot pushes:** process ten contacts per background batch, including database bookkeeping and CRM writes.
+Run at commit time: `typecheck:worker`, `lint`, `wrangler:check` clean; enrich-v2 and v1/orchestrator vitest suites green.
+`visitor-attribution.test.ts` covers source and medium from the referrer, the date, app origin, the outbound rule, and `attributionPatch`: earlier, later and undated first touches, HubSpot dates in epoch milliseconds, and when the suggested source changes.
+`PUT` and `DELETE /api/boards/:id/script/files/*`, conditional on `If-Match: ""` or `If-None-Match: *`; a stale version is refused with the file's current digest, so no write silently overwrites another.
+Legacy mode still rejects them after its QA rewrite.
+**Sidebar rows aren't covered by `CommentByline`.** A sidebar row summarises its thread rather than showing one comment, and `ThreadRow` already lets a host spread a different `author` into `CommentListItem`.
+**Dropped** the speculative isDestroyed guard in hideHomeWindow — only showHomeWindow had an observed crash path (the deferred home-window check timer).
+Counting only user prompts would trust the client's `source`, which a modified client could use to get around the limit.
+The fill is the chrome token the filename plate uses, not the SDK token the Share pill uses, because this is app chrome rather than something inside the editor's themed container.
+`getShapeClusters` drops its `allBounds` return; the core function derives it and every caller is gone.
+`GET` is open to anyone with access to the board, so everyone can see who else has it.
+Select 2+ shapes on the canvas
+**review-docs** — parallel doc evaluation + iterative improvement loop.
+If a directory with that name already exists, appends `-1`, `-2`, etc. — never overwrites
+Existing UTMs and analytics session fragments are removed.
+`curl URL — expect JSON naming the Clerk authorization server.
+Set \`LISTINGS_DIR=...\` in the intel-server \`.env\`
+Out of scope; separate from crash reporting.
+Everything that writes happens afterwards, in shell steps holding the huppy token: configure the git credential, commit and push, sync the draft release, open the PR.
+The e2e suite runs in CI (not locally).
+**Matching:** rows that finish enrichment are matched in the same invocation.
+`search_boards` says again that results come 20 at a time with a `nextCursor`.
+No worker code changes; `DOTCOM_MCP_URL` is unchanged.
+keeps existing dev/component settings untouched while aligning internal/agent templates with the newer date
+Select all shapes and resize from a corner handle
+Only the now-dead `downgrade-client`/`upgrade-client` test routes were removed.
+`none` (typed URL, bookmark) and `same-site` (another tldraw subdomain, which `isAllowedOrigin` already trusts) pass; `cross-site` is rejected.
+Remove unused `size` prop from Switch component (conflicted with HTML input's native `size` attribute)
+Decisions worth a look:
+**A test failure restarts the worker** (standard Playwright behavior), so a failure costs one fresh launch.
+It only imports the type, so the preload bundle gets no file-format runtime code.
+The home watches which cards are on screen in its scrolling area with an `IntersectionObserver` and reports their thumbnail addresses, top to bottom.
+**Unbounded LIST:** `reconstructVersion`, the history snapshot route and restore all loaded the index with `loadChainIndex`, which lists `${roomKey}/` in full.
+Dev note: the browser-served `/app/` is the built `out/renderer`, not the Vite dev server, so verifying page-side changes in a browser needs an `electron-vite build` first.
+The example runs a `TLSocketRoom` in the page with one editor per person, so you see every side at once.
+Deliberately surfacing-only: nothing ever applies an update, a failed check keeps the last known status, and a server started without a provider (embedded/test use) stays a purely local citizen.
+Local notes carried a browser-generated author ID.
+Cost: one more Ubuntu job per run, ~130 s of fixed setup + build (~$0.02).
+Exported from `@tl/file-format` and `@tl/file-format/web`.
+The `--tl-color-success/info/warning` variables are left in place.
+Escape handling spans three layers: the draft composer, the reply box and the tool.
+In order to catch the team up on the week in five minutes, this PR adds the `weekly-brief` skill: a two-host conversation drawn from the latest company-update summary that ends with the week's numbers.
+It runs the plugin's tests, builds, then runs `wrangler deploy --env production`.
+A request that something else scheduled (review, todos, lints) sends the results too.
+Whether a rising `incomplete` count deserves its own alert.
+The exception is a board with something drawn, which opens the saved file, because the drawing is only copied into it when that file is opened.
+Validation: scheduler tests pass (3 tests); repository typecheck, formatting, and lint passed in the commit hooks.
+Common Room sees people's tldraw.dev visits, UTM tags included.
+Every comment icon button shares one class, `tlui-cmt-icon-btn`: `text-3` at rest, `text-1` on hover (only on devices that can hover) or while open, with the standard open gradient.
+The contract no longer says `renderEphemeral` can't run inside `editor.run`, because it can.
+Scanning now defaults **on in production when the existing model key is present**, with `COMPETITIVE_PRICING_ENABLED=false` as an opt-out; previews remain off unless explicitly enabled.
+`connect` response — `isConnectedToRoom` never becomes true, so the client stays offline and never applies server data.
+**Snapshot reconstruction**: New `pierreSnapshot.ts` uses `modern-tar`'s `createTarDecoder()` to stream the gzip-compressed tar archive from Pierre.
+Turn it off for everyone for now.
+An iframe wrapper in the intel UI, which would also stop the page navigating its tab.
+Refresh generated `api-report.api.md` files across editor/state/store/sync-core/tldraw/tlschema/utils/validate.
+**Server:** each file in `GET /api/boards` now carries the caller's `role`.
+Each has a short story, the people involved, the API that solves it, and a "Try it" script (`useCases.ts`).
+**Exa:** the `costDollars.total` Exa reports, with an estimate when it doesn't report one.
+Two in-test comments restating the same stale clause (`paste-url.test.ts:134`, `:165`) were trimmed too; the issue's premise is that the clause is false everywhere we say it.
+Also fixed pre-existing bug in internal/scripts/lib/nicelog.ts that caused infinite recursion.
+Same effect as an owner deleting the file (`isDeleted`, then `cleanup_deleted_file_trigger` drops sidebar links). 404 when missing, 400 when already deleted.
+**Rollout.** Gated on `THUMBNAIL_RENDER_PUSH`: on in dev, previews and staging, off in production until staging's fallback rate is in.
+`yarn vitest run worker/src/trial-extension-linking.test.ts worker/src/trial-abuse.test.ts worker/src/trial-sync.test.ts`
+**The CSS watcher is now the consuming app's bundler.** The `chokidar` watchers only ran in monorepo dev.
+Code examples are syntactically correct and follow tldraw patterns
+Refine shared content components used by the industry pages: 4:3 accordion images with matching mobile backgrounds and expanding active panels, three-line case study descriptions and full-height desktop images, subtle gradient underlays, tighter project-grid spacing, and larger, lighter quotes with more attribution spacing.
+That covers the root boundary in `routes.tsx` and the file, legacy room, snapshot and history pages.
+a duplicate claim while a lease is held, and a reclaim after it expires;
+Main acts on the first three only for a share window.
+A share link is `URL The words name stays the share's mDNS name.
+**`workflow_dispatch` on desktop-e2e.yml** — so the button can start it on any branch.
+Both new behaviors were mutation-checked — removing the every-answer refresh reddens one test, removing the abort checks reddens three.
+Next nightly: the DMG window and the Windows installer show the office lockup.
+Confirm the prior worker behavior and enabled-service state, including the accelerated Cold Opens restart path.
+Combined line counts reconcile with the original (4,242 vs 4,246, Δ = join-boundary blank lines).
+`TLAssetStore` keeps `upload`/`resolve`/`remove` as cross-cutting concerns
+The page uses a paper-and-red-pencil design, three editable playground scenes, a copyable setup command, a React example, and links to starter kits.
+The `jsx-no-literals` file lists in both `.oxlintrc.json` files use the new paths.
+**Launch wait**: replaced the console-listener + poll + timeout trio (~50 lines) with a single bounded state poll via the existing waitFor helper.
+Local reruns with claude-code on Opus after the change: comments-7, diagrams-8, judgment-16 each 2/2 (they were 1/2, 1/2, 1/2 on the baseline sweep).
+`cold-open-validation.test.ts` covers the 130-word Email 1 limit, stable and spread `pickColdOpening` picks, and the `hypothesis` ban.
+yarn typecheck / test:unit green; the satisfies pin makes an undeclared or drifted helper fail typecheck (verified).
+Playwright with synthetic data: private defaults, publishing/unpublishing, uploads from Public, retained errors, and stale-list isolation; light/dark accessibility checks
+Pass the same object to `new TLSocketRoom({ access })` and to `useSync({ access })`.
+No caption buttons until React mounts on Windows and Linux; Alt+F4 and the taskbar close the window. #2334 (stacked) paints the title bar before the SDK downloads.
+StoreSchema.authorize (`StoreSchema.ts:437`): The one entry point.
+Browsers omit `Origin` on top-level GET navigations, so following a link from another site arrives here with no `Origin` and the user's cookies attached — indistinguishable, under this check, from a request the user typed into the address bar.
+A request over the binding's 32 MiB limit now fails the render; no board comes near it (largest pushes are ~14M chars).
+#684 — installed skills don't refresh on app update (duplicated copies drift).
+**`queued`:** the existing provider waterfall runs, with Lemlist submitting and checking once.
+Internal summarizer + `tldraw-discovery` template (needs the 10-step framework text) · `@tl/granola` ingest · summaries UI on teamldraw + a dedicated Recordings section on dotpro · retiring the HubSpot recording-scrape path in proposals.
+**path-to-regexp** 8.x → 8.4.0 (ReDoS via wildcards/optional groups)
+On connect the session gets a filtered `wipe_all` hydration.
+Select a shape and search "delete".
+Add a temporary PostHog vs GA comparison with website filters
+Their error messages differ.
+Document scripts and the local canvas API added to Features, linked to `DESKTOP-CODE-MODE.md` and `canvas-api.md`
+Pre-cutover the save already packs the renderer snapshot (the rescue source), so this only **ADDS** the check + report — normal save is otherwise unchanged.
+One at a time, the default, is today's path unchanged and doubles as the rollback.
+Like Figma's, it stays open while you click on the canvas with shapes selected, so you can work on the selection and then run commands on it, and closes on any other click, which still goes through.
+So a copy gets its own toggles, the key is stable across restarts, and there's no parallel identity to migrate later.
+A `lanDiscovery` test pins mDNS retraction when an interface departs and when a share stops.
+**References fixed to fit this repo** — `write-pr` and `write-issue` are used against tldraw-internal (via `/pr` and `/issue`), so their `tldraw/tldraw` references were adapted: repo name, the Code-changes taxonomy (`packages/`, `apps/private/`, `apps/public/`), labels (this repo's actual label set), and org-level issue types.
+`whyAmIRunning` for effects, computeds, and manual runs
+The base-URL env vars are retired; the internal API keys stay and remain the production-only gate.
+Create two shapes and connect them with an arrow
+Page: the picker sends `lanes` and is remembered; a left-out output loads once by position and shows errors; a failed Stop stays on screen; "Slowed to" shows only while it binds (`cold-opens-page.test.tsx`).
+The series brings that to about 2.5 hours by running up to 20 contacts at once.
+Test the select dropdowns - verify they open, close, and show the check indicator on selected items
+Copy is now in the details block.
+Multi-day snapshot gains are excluded from daily charts.
+Open a document with a script, edit `script/main.js` on disk while the app is fully quit, relaunch, open `/script-workspace` or read `script-status` — state should move to `applied` without a manual re-save.
+The blocker was navigation.
+**Intent-vs-mechanism** reconciled: the old rule exiled all mechanism to a separate doc, but a systems claim often can't be believed without its mechanism.
+Worker routes `/app/:userId/connect` and `/app/replicator-status`, plus the legacy `__test__` routes
+Run `pnpm mcp-web build` and check that `dist/index.html` maps both `mcp.tldraw.com` and `staging-mcp.tldraw.com` to their tokens.
+GitHub requests queue per attempt (`github.test.ts`).
+Wikimedia answers such requests with `403 Please set a user-agent and respect our robot policy`, so the copy failed silently and the bookmark kept pointing at `thumb.wikimedia.org` / `en.wikipedia.org`.
+Retains the singleton Durable Object queue and D1 research table: no new binding or SQL migration.
+**Now:** They shrink when a rule stops reading a record, and empty entries go away.
+Per `internal/grafana/README.md`, the group has to be created through the classic endpoint first so the push can adopt it:
+**Messages are `{ v: 1, runId, position, stage }`.** This is the contract the producer in the routes PR, and any queued messages, will depend on.
+The UI sends one run id for all chunks of a push.
+**The known bad strings** (15 entries): "Copy", "Cut", "Paste", "Rhombus left", "Go back", "Preferences > Accessibility" and dotcom's "Copy", wherever the reviewer proposed a fix.
+**The fairies debug model picker** shows refs instead of the old names.
+If InMail adaptation fails, the reviewed emails are still saved with an InMail-unavailable note.
+Create a dashed arrow while zoomed out — verify it stays dashed, not solid
+**The new `@tl/pr-tour` package adds `incur`, `jsdom`, `marked`, `highlight.js`, and `mermaid` 11.15.0 to the lockfile.** The package pins `mermaid` to 11.15.0, the newest version on cdnjs, so the build check and the page use the same parser.
+Until React mounts, the page is the canvas color and a drag region, so a frameless window (Windows, Linux) can be moved before its caption buttons exist.
+None exist unless a server ran `main` between #2836 and this PR, and they can't be told apart from rows an owner chose.
+Open URL for a synthetic-data preview without backend credentials.
+In order to save maintainers from manually enabling debug mode every time they open `/develop` in a fresh tab, this PR turns it on by default there.
+No new credentials or database migrations: the default view uses the existing `GITHUB_API_KEY` with repository issue read access.
+Warm writing prompts and historical messages are unchanged, covered by snapshots and compatibility tests.
+**Others:** File became "drop off" in fr.
+In Sanity, two reference arrays (`requiredFeatures`, `likelyFeatures`) is the editor-friendly equivalent — anything not listed is Optional.
+e2e: a launch-time link joins with every window hidden, and nothing becomes visible on the way (`deep-link.test.ts`), with a `waitForWindow: 'hidden'` launch mode.
+`pnpm publish` runs the `prepack`/`postpack` lifecycle and no publish path passes `--ignore-scripts`, so a release always gets the inlined file.
+Mapped `BN_INTERNAL_API_KEY → INTERNAL_API_KEY` in the push-step env of all three workflows.
+In the follow-up that turns on RMv2 for staging, check the new RM logs `restoring replica from …/staging/` then `forked the backup at txid …`, not `no suitable replicas to restore from` or an initial sync.
+It uses `composeAuthorize`, which this stack adds in #11527.
+(`arguments` is optional per the MCP spec, and this is the first tool here where every argument is.)
+still terminates quietly on a genuinely empty page (both packages)
+Two decisions worth flagging:
+Writes stay in `/exec` rather than gaining main-process `api.*` helpers: comment mutations need the page's `@tldraw/commenting` instance for their history-ignore policy, and `/api/search`'s vm2 sandbox cannot import page modules.
+**This is an experimental PR** exploring two related ideas:
+**Failed Serper and Exa searches count as agent errors.** This affects what users see: when a search provider fails or runs out of credits, agent pills turn amber or red and the existing "returned no results N contacts in a row" banner can appear.
+Filter by status and repo, and sort by Title.
+A reader who fails `read` gets the record with `hidden` in place of the real value.
+The board's name rides the existing renderer board-state report (main never calls the server), so a board lists under its raw id until the window has fetched the catalog name.
+deleting the queue → `400 11005` — *"still referenced by a binding in a Worker" / "serves as dead letter queue for consumers."*
+The `Deploy dotcom to preview` job has been failing for any PR labeled `dotcom-preview-please` that creates a fresh preview worker.
+Pushed first on its own commit to show red before the fix.
+Help menu > User Manual opens the same page; Develop > Learn More lands on the Develop section.
+Since a real business case is impossible without client internals, it is a *conditional* case with declared assumptions, and every section must survive the boss's two questions: "says who?" and "compared to what?".
+The editor guard makes this rare.
+Adds in support for mind maps as a new diagram type in mermaid.
+The existing sweep only looks at comments the branch adds.
+Closes #11024 and closes #10676.
+**Agent starter kit:** optional `OPENROUTER_API_KEY`.
+Kapture 2026-11-03 at 09.47.37.webm
+`pw:api@53`, a trivial property-read `page.evaluate`, **blocked for 3577ms** — the renderer's main thread was busy capturing the save snapshot
+Apply migration 077 before enabling the following workflow PR; existing callers continue without execution keys.
+Updates `write-issue.md` with clearer type vs label guidance
+Fix hard-deleted files keeping a copy of their version history in the cold archive
+New file and Rename file ask for the name inside the palette.
+Metering for single cold opens, enrichment and email automation, which use the same key.
+The New file quick action (#2192) added two tools without hints, and the submission refuses a tool that doesn't set all three.
+Only the codex-plugin manifest changed.
+Two e2e assertions get simpler — both filtered possibly-public entries out of the picker solely to avoid raising the dialog.
+**`update-tldraw-next.yml` now covers everything except those three workspaces.** The offline SDK version is baked into the shipped artifact and decides which `.tldraw` files the app can open, so it moves as a release decision rather than whenever an internal service wants a newer tldraw.
+The live page gets a new `claude-opus-5 · medium` column beside the `high` one from today's runs.
+Dalila was never in the wonderful roster (no GitHub login), so this file has nothing to change for her.
+Recent tldraw sleep episodes drifted away from their topics.
+Below 640px the workspace switcher is only reachable from the gallery.
+Generate an AI deal summary for a deal with recent calls — meeting rows appear as titled timeline entries without note bodies.
+Rolling back to RMv1 resyncs the replica.
+**The thrown-hook reason is `'error'`**, on both sides.
+`PREVIEW_MAX_EDGE_PX` and `PREVIEW_MAX_BYTES` are exported from `useDocumentPreview` rather than duplicated in `useServerPreviewCatchUp`.
+**Make the Lemlist credits popup useful.** Show the current balance and batch costs at 100% and 75% email coverage, excluding contacts who already have emails.
+The clipboard is cleared between the paste and the copy so the copy's own write is the only image that can appear — the pasted source image would otherwise satisfy the poll immediately.
+The three new lookup-outage cases failed on the previous PR head (`431284b`) before the fix.
+The share host sends the app at `/f/` to a request with `host=desktop`, whether or not `browserShare` is on.
+New `GET /api/c/:slug/forecastpicks` reveals each kicked-off slot's forecast picks — matchup-gated (only counts as a bet on this game if you predicted this matchup), goals oriented to the real home/away, with points from `scoreForecastEntry`.
+Bindings follow the arrow they start from.
+Shipped declarations keep JSDoc rather than moving docs into `description` fields, because script authors read them on hover.
+A perfectly straight horizontal line comes back 1px tall.
+**Write errors** above 0 for 10m.
+In order to avoid running expensive e2e test suites on PRs that can't possibly affect them (e.g.
+While another program holds the remembered port, every bucket reads empty for that launch.
+3:2 landscape: 640×360 → ~588×392 (was 640×427)
+Draft: validated with typecheck, lint, unit tests, and the widget build, but not yet deployed against the live host matrix (Claude web/desktop, ChatGPT, Cursor).
+A fast path returning a cached empty set when all shapes are visible
+Selected personal voices now retain their identity for developer recipients.
+The final run reported one successful exec, one `saveDoc` helper call, no guidance lookup, and no board lints.
+`yarn typecheck` passes (runs across the whole monorepo via the pre-commit hook)
+Tested by hand with two browsers: the teacher adds a page named `sam`.
+CSV History rows render Push to Lemlist next to Download when `leads` are present.
+Final frontend/server type checks, scoped lint, production build, and sample build also pass.
+Adds shared folders to the offline server and its lobby.
+Saving could stop working for the rest of a window's life, leaving the close prompt in a loop it had no way out of.
+The Notion properties must be named exactly `Companies` (Number) and `Actual Launch Date` (Date).
+When a reply is saved as several assistant messages, only the last one shows a footer, and it totals the cost and tool count across all of them.
+`getMcpTokenAuth` is now `verifyOAuthAccessToken` plus `canUseMcpServer`.
+Five deterministic check kinds: the answer mentions, the answer omits, a tool was called, at most _n_ tool calls, no tool errors.
+The runbook and Caddy snippet cover those steps.
+`cold-open-editorial.test.ts` checks that the writer, its repairs and the reviewer all get the rule.
+Add `EditorPortal` for rendering canvas-anchored content above the UI.
+It replaces the `@types` `paths` fallback that #11008 added to four tsconfigs.
+It renders the finance page from mocked `/api/finance`, runs axe in light and dark, and writes desktop and mobile screenshots for each mode.
+Interfaces that just arrived (and therefore just announced) are skipped that tick.
+They no longer close the session on a demotion.
+In order to keep the SDK's icons in one place, this PR moves `@tldraw/libraries` off inline SVG React components and onto the shared icon set, so they render by name through `TldrawUiIcon` like every other SDK icon.
+Paid provider execution is disabled in both the CLI and context factory.
+HubSpot upserts the contact by email, so the property lands on the contact already tied to that persona — **attribution by form/persona falls out for free** (sales said X, trial said Y…).
+If we later drop these browsers, a feature check would belong in this same script.
+Delete comments in `@tl/offline-server` and `@tl/offline-server-core` that restate the code next to them, and keep the ones a reader needs to avoid "fixing" the code wrongly.
+Stale or simultaneous review submissions cannot trigger another send.
+Generated/intermediate artifacts (`tmp/`, `out/`, `video/index.html`, `video/assets|transcripts|renders`) are gitignored.
+Comment records are saved with the editable sketch; they are not included in the image sent to the model.
+Full repository typecheck and staged formatting/lint passed.
+Fix `api-report.api.md` parameter name (`ignoreButtons` → `includeButtonsAndMenus`) to match implementation
+Asset URLs are scoped per window by capability token (ScriptProtocolManager-style), revoked with the board session — a page reaches exactly the blobs of the board it has open, which its editor could already read.
+It adds three icons to `assets/icons/icon/`: `library`, `library-add` and `file`.
+This branch builds on tldraw/tldraw-internal#2967, which has now merged, so the diff here contains only this PR's changes.
+Compile stops at the first bad file, so other languages may have the same problem.
+New `enrichment.window.test.ts` (5 tests): no-key skip, request shape/header/limit, intel-row mapping (resolved content + invitees), null-safety, non-OK → `[]`.
+**The two `ownerId` guards removed from `delete_file_states` were already dead.** `OLD."ownerId" IS DISTINCT FROM fs."userId"`, with `ownerId` NULL on every row, is TRUE for everything — they excluded nobody.
+Remove the blocking worst-case credit preflight, which could reject runs that would not call Lemlist
+Highlighter strokes tint cells.
+GIF carries reliable (hard-edged, 1-bit) transparency — the UI helper text says as much.
+The installed `electron` module's version (not yet on disk in CI fresh installs).
+The per-record hooks of the stack are one layer each: `allow(test)` = `canRead`/`canWrite`, `rewrite(fn)` = `beforeRead`/`beforeWrite`.
+External requests were blocked.
+A labelled geo that is itself panel-sized is not a text candidate here; two panels overlapping is `overlapping-text`'s report.
+`TLSocketRoom`: `commands` option, `actor` in `handleSocketConnect`, `updateSessionActor()`.
+The UI has no role checks: the toolbar asks `tool:`, the bot button asks `bot:run`, the reveal button asks `cards:reveal`, and the comment UI asks `comments:*`.
+**New keys: 2** ("Copy path", "Anonymous").
+A missed hour's activity lands in the next reading, which can move it onto the next day.
+**#8412**: Embed referrer policy tightening (improvement)
+The board is renamed.
+Extend the same hourly worker to populate both fields
+Text-editing keys (Cmd+A, Cmd+Z, Cmd+Shift+Z) were dead in every non-canvas window's text inputs on macOS: the Edit menu's IPC items consumed the chords, and only native role items can deliver them to a text field.
+**Now:** Bindings follow the arrow only; repairs skip arrows you may not change.
+It removes the Yarn fallbacks added in #10995, #11001 and #11004.
+Fathom rate-limits per key (~60 req/min), so the independent limiters can sum past the real cap when they overlap.
+ARR uses HubSpot's stored custom `arr` in company currency (USD), never annualized booked amounts or `hs_arr`.
+**Replace `Object.entries`/`Object.values`/`objectMapValues` with `for...in` loops** — avoids allocating intermediate arrays on every iteration
+Confirm isolation from backups: `data/intel.db` has no `chat_messages` table (so chat is excluded from the R2 backup).
+Undoing it is a CSS revert.
+This is the path that uses the SDK's `reasoning` mapping.
+Counting suggestion-vs-reviewer agreement on the dashboard (#1468).
+**`ai-train=yes` for tldraw.dev is a deliberate policy call and the thing most worth arguing about.** The reasoning: this is SDK documentation, and we already publish `llms-full.txt` precisely so models absorb the API — a model that has read these pages writes tldraw code that works. tldraw.com goes the other way (`ai-train=no`) because the content there is boards people drew.
+Packaged/staging desktop builds show **no type inference** for document scripts — `.script-workspace/script-context.d.ts` is never written.
+The local-network permission wait is part of the attempt: one pending thing, one abort, no phase-guessing Cancel.
+Channel-group uniques add constituent channel counts and can overlap.
+That builder ignores the project's custom `installCommand` and calls `runNpmInstall`, which runs a plain `yarn install` at the repo root.
+Unit tests — the timeout test now asserts both attempts push
+If the server took more than 5s or the connection dropped, the tab returned `apply_failed`: "The browser tab hit an error partway through…".
+`compareDescriptorToSchema` / `compareRemoteRoomSchema` in `@tl/tldr-archive` (re-exported by `@tl/offline-server`): classify a schema disagreement as `remote-newer`, `remote-older`, or `divergent`, with the differing sequence ids kept as log-only detail.
+**A push is a batch, not an operation.** The client batches several operations into one push.
+A portal takes its DOM position from the commit that mounts it, so portaling into the container from a canvas slot landed the node ahead of the UI — and ahead of the skip link, which is only a keyboard route to the canvas while nothing precedes it.
+`.github/workflows/desktop-agent-evals.yml`: add the **`offline-evals-please`** label to a PR to run the eval suites (the label is removed as the run starts, so re-adding it re-triggers), or `workflow_dispatch` on a branch with a `configs` input.
+Two independent guards, both reusing existing helpers:
+`yarn typecheck` and lint clean.
+When a customer fills in the sales form (on tldraw.dev or the Framer site), big-numbers creates a placeholder license whose hosts come from the free-text "domains" field.
+On Node 22 and 24, `node:sqlite` prints a one-time `ExperimentalWarning` at startup.
+Editor windows keep their own debounced registry check (scheduleWelcomeWindowCheck) — that path asks a different question ("no editors remain") and is not part of this bug.
+**New** `lib/forms/how-did-you-hear.ts` — options, HubSpot value map, rollout gate, sessionStorage context, submit helper.
+Other hosts — desktop (which reads its own `dependencies.tldraw`) and a future web/dotcom consumer — keep supplying their own version.
+Not checked: Deny, a full Google sign-in, a failed Google callback in the browser (unit test only), and the e2e suites.
+Almost all predate this change and no workflow enforces it, so I left the lockfile alone rather than churn the whole repo.
+**Parallel-safe harness:** each worker gets its own share-port range (`TEST_SHARE_PORT`), and tests that touch the system clipboard hold a cross-process lock until they end.
+Desktop version 1.2.8 → 1.2.9.
+I couldn't see the Cloudflare side.
+**No first touch for a contact already in the CRM.** A contact HubSpot created more than a minute before the form was submitted found us some other way, such as a sales import or an earlier form without a source, so the visit isn't its first touch.
+Ubuntu's last job drops from 877–1176 s (median ~1050) to 645–731 s.
+`ShapeUtil.canReceiveNewChildrenOfType(shape, _type)` → `ShapeUtil.canReceiveNewChildrenOfType(shape, type)` — removed underscore prefix
+Desktop reports continue through the existing public endpoint, are mirrored best-effort into Intel, and are posted to Discord's `#feedback` channel.
+**Bio on team members:** a new `bio` field.
+New cases cover opening from a mention URI and from a legacy `dotcom:` id.
+Round 0 POSTs `{source, since}` with the production cutoff (only way behind an existing watermark); subsequent rounds POST `{source}` only so the materializer reads the just-advanced watermark and pages forward.
+`isAttributionOnly` moves from desktop into `@tl/offline-server-core`; desktop dirtiness and server recency now share one check.
+PR 4 of the Permissions v1 stack, on top of #11529.
+Collaboration unit tests pass (34).
+When live translation stops on its own, the error message now gives the WebSocket close code and reason, for example "Translation disconnected (1011: Internal error)".
+Local-file consent (`decideScriptTrust`) is untouched; LAN per-visit consent semantics are preserved exactly, now expressed as the join's consent record.
+**`packages/lemlist` change** — `enrich()` gains an optional query-param argument (additive; existing callers unaffected).
+Desktop quit-path unit tests (33) and the offline-server suite (17) pass; both packages typecheck.
+**Knockout detail uses FIFA id (High)** — `assignBracketIds` overwrites a knockout match's `id` with its canonical FIFA slot (73–104), but `enrichScorers` then called the per-match detail endpoint with that remapped id, targeting the wrong resource — so knockout scorers would never load.
+The example has no UI copy of a rule, such as `can('teach')`.
+The start job finds it from the run folders in R2 and the merged PRs' commits on GitHub (`find-base.mjs`).
+The comments case fails, rather than skips, when the build has no comment support: a silent skip would hide a broken flag.
+**The poll loop is now a `do…while`**, so it always checks at least once.
+Root `yarn typecheck` in this worktree shows the same 394 environmental errors as a clean tree.
+A live share now also binds UDP 5353, port-shared with the OS resolver; announcements carry only the ephemeral share name and an address.
+Releases are drafted at release time, and the 1.12.0 entry that names `~/.pi/agent/skills/tldraw-offline` is history.
+`client/chart/WorldCupChart.tsx` — mobile zoom fix (zoomSteps as `baseZoom` multipliers).
+The sync client can put several editor operations into one push (throttling, offline work), so one denied write undoes all of them.
+Attribution is self-asserted: the author id is this install's machine-local preferences id and the name is whatever the user typed, so on a shared board it means "someone on this network running an install that calls itself Ada" — the trust model the presence cursors already have.
+`/view` for public files.
+The repo pins 12.16.1 since #10975.
+A card's actions show on keyboard focus (`:focus-visible`) rather than any focus inside the card, and an open menu's trigger is shaded.
+`TLSYNC_PROTOCOL_VERSION` is 9; rooms with rules reject protocol 8 clients.
+Both `pull_request` triggers now list `ready_for_review`, so marking a PR ready starts the run without waiting for another push.
+Removing `*` → `editor` rows that #2836 copied into boards.
+`script-status` said `applied` while the board script had just failed to import and `error.log` had been written.
+In order to prevent a context menu from briefly flashing when right-clicking to dismiss an already-open context menu, this PR intercepts the browser's `contextmenu` event before it can reach the Radix Trigger.
+Rows open the item on GitHub.
+It approves and merges nothing; `RISK_TRIAGE_MODE` (`dry-run` | `live`) in `src/config/pr-risk.ts` is the switch. tldraw gets rules for its API reports (`decide`), `packages/tlschema/**` and `yarn.lock` (blockers).
+`defineLoader.ts` — a react-router data-loader helper; the app's routes never used loaders.
+Lemlist currently charges 5 credits for a successfully found verified email.
+Screenshot a cluster wider than 30,000 units.
+**Reuse saved research.** Until now the v2 research step ran fresh research for every contact.
+Locally a treeless clone took about 6 s and the diff about 1 s.
+They have no committed key to narrow, and marketing-assets documents a Vercel deploy that the canonical grant would not cover.
+One comment, the `occupied === 0` forced delete, is new: that branch never had a comment.
+SPEC.md and feature-flags-spec.md both move: no Connected/Disconnected pill, the offline glyph in presence's place, and a guest's Invite tab that does not follow the `lan` flag.
+Save-and-reopen is proven at the archive layer, not through the app's own save path — the e2e stops at "the room accepted it and the pin rendered".
+**Dashboard.** A `client` variable (`all`, `codex-plugin`, `direct`, or one family) filters the tool call panels and the comment panels.
+Open a board with `open_board` and call `screenshot` with no arguments: the reply gives the page area the shapes span.
+`CollaborationManager.joinInvitation` still dials and checks the board, including the loopback swap for a self-join.
+DB migrations: `worker/migrations`, `supabase`
+Real Cloudflare scheduling, memory at 16 lanes and a deploy mid-run are the staging steps below.
+Retries don't re-send the customer's accounts-payable intro email.
+Desktop typecheck (node + web) clean; workflow/action YAML parse-checked.
+**A host that stopped sharing is told apart from a link that went quiet.** A transport shutting down on purpose closes its sockets with a distinct code, so a real stop-share is asked about immediately while a dropped link settles first — a modal raised over an eight-second blip is worse than the loss it warns about.
+So the relay returns 502, the mask fails, and the circle has no glyph.
+Because the DO already completes ~177s ticks fine and `cpu_ms` is 300s (and the work is I/O-bound, so it barely touches CPU), there is plenty of headroom to just let the agents finish.
+Server-wide like favourites, so a rename on one board renames the person on every board; outside every board directory, so an export never carries it.
+A shot has the wrong size: the width check throws before the write, and the old image stays.
+A browser on an offline server or a shared file now shows the link that was opened in its address bar.
+Revert this PR; the portal redeploys from main on Vercel.
+This affects only Intel's authenticated notes page and read endpoints.
+Open a saved board, have a local agent edit it over the HTTP API, save and reopen — both your edits and the agent's persist.
+The Notion marketing calendar on the same page: week grid with campaign, pillar, product and platform filters, piece detail modals, and a campaigns table with briefs, success criteria and linked content.
+Boards get a preview from an app that has them open, or from an app's next lobby visit.
+Adding `run-e2e` starts a run, and the label keeps later pushes to that draft running too.
+**Clean up `reparenting.ts`**: Removed redundant `getShapePageTransform` call, removed stale todo comment
+**Role changes apply live.** Sockets on that board close without a fatal reason, so people reconnect with their new role.
+The terms line should sit clear of the card, with its two lines about even.
+Also: `FairyAgentUsageTracker` uses shared `DEFAULT_MODEL_NAME`; `AgentService` assistant prefill skip for Opus 4.7; GPT reasoning effort mapping updated for 5.4 model ids.
+`@tldraw/commenting`: no signature changes.
+Removed fairy teaser UI.
+A binding's parent is its `fromId`, and its `toId` must be readable.
+This PR halves daily X API lookups so the X sync stays inside the existing $50 monthly recurring budget.
+When the input crop didn't have `isCircle` set, this produced `{ isCircle: undefined }` — and `Object.keys()` includes keys with `undefined` values.
+Overlapping writes to one path in a process now run one after another, in call order (a promise chain keyed by the resolved path).
+The historical rotation uses at most $30 per 30 days at the conservative $0.005/post estimate; recent-post checks and discovery share the monthly cap.
+Buttons (normal, primary, danger, disabled, icon buttons)
+An error is a 5xx or a thrown handler; a 401 from `/mcp` is the sign-in challenge, not a failure.
+Offering both lets you grab whichever fits.
+Blueprint knockout matches — used for every round whose teams aren't decided yet, i.e.
+The one thing a corpus has to get right is that each level says several times more than the one above it, since that is what makes its type smaller and its handoff land; that constraint is written down on `Corpus` rather than left to be discovered.
+By default it lists the shapes it created, updated or deleted.
+**Type** — Fraunces (soft serif) as the display face for the wordmark, canvas panel labels, and record names; Instrument Sans for UI; IBM Plex Mono reserved for record data (field labels, counts, the ledger grid).
+A report becomes **Resolved** when GitHub confirms its linked PR merged; closing a PR without merging leaves it unresolved.
+Product Feedback and Mentions disappear from big-numbers navigation, routes, APIs, and scheduled jobs.
+The dialog's Advanced panel now shows both toggles for every SKU, pre-filled from the license.
+Dark mode isn't handled.
+Its open state is an editor atom rather than an open menu in `editor.menus`, since an open menu covers the canvas with the editor's click capture and turns off shortcuts.
+Added `TLInstance.cameraState: 'idle' | 'moving'` - tracks whether the camera is currently moving or idle
+**Other mistranslations.** For example, "board" became a circuit board (zh) or a game board (ro), and pt "Finish in your browser" became "finish the purchase".
+The comment now says which rule wins, and a test pins it.
+Main is merged in, reconciling YouTube with the shared sync-config gate (#1889) and X analytics with the single @tldraw account (#1893).
+**Screenshot + port discovery** — a runnable `api.getScreenshot` example in the shared use-this-first block, and a port-recovery one-liner in the skill's Server section.
+Upgrading from main preserves existing rows and migration history, and a second migration run is a no-op.
+`'*'` means all permissions.
+RMv2 gives each RM its own slot and change log, and drops old slots on its own.
+A Copy server link icon button sits beside it.
+a mismatched countdown raised "chunks received in wrong order"
+When a rescore does run, its `inputs_changed` step lists the keys that changed.
+`pnpm dedupe --check` passes on it.
+Big Numbers TypeScript check, changed-file lint, formatting, and diff whitespace checks pass.
+`@tl/offline-core` tests (370), offline-server tests (201) and desktop unit tests (986).
+Every Actions run currently warns that actions targeting Node.js 20 (checkout@v4, upload-artifact@v4, download-artifact@v4) are being forced onto Node.js 24.
+When no page has content, the consumer skips the capture, deletes the board's image (whatever its kind), clears the pending marker and acks.
+Results are normalized and cached in memory for 60 seconds per query, so open tabs do not use up GitHub's shared search rate limit.
+Verify that snapping occurs at the custom threshold distance
+Cross-checked all 32 knockout matches against the published FIFA/Sky Sports schedule — every date/time matches the feed exactly.
+The backend HubSpot app needs native Payment read/write permissions.
+Closes #1461 and #1463 in one follow-up, per Kostya's ask.
+They also fail on main.
+Edits reach the working copy through the authoritative room, which writes every change it accepts into the leased SQLite.
+**One definition.** `definePermissions({ rules, canRead, mutators, stamps })` holds all the permission logic.
+Repeat with nothing selected, two shapes selected, an embed selected, and two links on the clipboard: a bookmark appears each time.
+The new-chat draft now reads "Open [board] in [@tldraw] and".
+Because of that, no `onUsage` callback is threaded through `runResearch`, `generateColdOpen` or the 4 research agents, and v1 code, which runs without a meter, records nothing.
+Probe: fast exec behind a 3s snippet returned in ~400ms; 40 concurrent increments → 40.
+One right-click context menu on every board surface — cards, list rows, sidebar favourites — with Rename…, Add/Remove favourite, Copy link, and Delete…; the per-card "…" button is removed entirely.
+Add a command palette: press Cmd/Ctrl+K to search and run commands.
+Any resolving install could move it to a new major.
+vitest: file-format 247/247, offline-server-core 47/47, offline-server 125/125
+Convert LinkedIn's hardcoded `#0A66C2` brand-blue to `currentColor` so it stays monochrome and inherits theme colors (also satisfies the `no-raw-color` lint rule).
+**Old refs work**: the harness is overlaid from the workflow's own commit onto whatever ref it screenshots, so before/after works against refs that predate it.
+There is a new `packages/pr-tour` package (`build.ts`, `mermaid.ts`, and an incur CLI in `cli.ts`), and the template moved there from the skill.
+`file.owningGroupId` becomes `NOT NULL`.
+**No early cutoff.** lazy skipped a package's dependents when an edit left its public types unchanged.
+`defineMessages` takes a `const` type parameter so ids keep their literal types, which is what lets a declared id satisfy the `TLUiTranslationKey` that `TLUiActionItem['label']` expects — 140 casts, or one word.
+Needs a `SENTRY_AUTH_TOKEN` plus org / project slug.
+A viewer sees an empty image box until its step arrives, instead of the original first.
+Read rules that read other records do not re-run when only those records change.
+Unblocks reuse of the email prompt across automated pipeline and manual AE dashboard "Generate Email" button
+The "Signed in" page just says you're signed in and stays put.
+The sweep's default suite concurrency is `min(suite files, os.availableParallelism())`; `TLDRAW_EVALS_CONCURRENCY` still overrides it.
+With `browserShare` on, the share host answers `/f/` with a page that sends the browser into the app the host already serves, on the shared file.
+Later commits are review fixes, a design pass (row styling, the canvas behavior and the bottom default), and the example from #11160, merged in.
+`OLD_VERSION` in the PR body now matches the base the branch is built on.
+Select a card — the inspector opens with the full record; the selection outline is spruce, not tldraw blue.
+Licenses created in the meantime keep their extra `req_metadata` keys, which nothing reads.
+This is the client version of the server partial-apply problem. #11361 fixes it for writes that its editor `canWrite` option blocks: the whole operation rolls back.
+Grouped views are thin configs over a shared `createGroupedView` factory; adding another arrangement is a config + a one-line registry entry.
+Share a file over LAN, then open the invite link in a browser set to French (or Arabic).
+Re-opening an invitation the app is already joined to surfaces that editor rather than stacking a second window on the same room.
+`apps/public/dotdev/lib/sanity/types.ts` — view-model + section row types.
+Opening the file at all stays a decision of the host, before `handleSocketConnect`.
+Test-only: the parser already handles the portless shape correctly (`URL default port from the scheme), so no implementation change is needed.
+The hard part is not the file format.
+Stacked on #864 (step 2); review that first.
+Check the `mcp_tab_render` events, and compare their durations with `browser_run_session`.
+**Every desktop release now pushes its `v` tag to this repo**, patches included; before, only `.0` releases did.
+(Recovering the actual `v4.0.x` / `v4.5.x` releases will still need a one-off cleanup of the orphaned `[skip ci]` bump commits/tags — that's a separate follow-up.)
+What the comments pinned is in the code:
+The desktop remembers one mirror port per server origin (as #1981 does for its own loopback host), so the mirror's origin, and Chromium's cache for it, survive a relaunch.
+The `/* @vite-ignore */` directives in `script/configRuntime.ts` and `script/runtime.ts` stay.
+Fix Delete not working when the keyboard shortcuts preference is off, matching Enter, Tab, and the arrows
+Test-pinned across both workflows.
+What is left is a one-character inconsistency.
+The Common Room 403 may mean it is rejecting the site (wrong site ID or allowed domain), in which case its tracking data is being lost.
+Checked on the preview: the signed-in consent form renders on our origin for the Claude Code CIMD client, and Allow returns a staging token that the staging MCP server accepts.
+The backup is now `CREATE TABLE IF NOT EXISTS`, and `campaigns_new` is created unguarded so a resumed run fails loudly rather than dropping the only surviving campaigns data.
+Replace the download button on mobile with a "Available for Mac, Windows, and Linux." notice and a "View downloads on GitHub" link, since mobile visitors can't use the desktop installers.
+A re-sent 5xx on `createLead` could create the same lead twice.
+**Typecheck is incremental.** `build-types` is cached per package, so an edit rechecks only that package and its dependents.
+Added `userId` to `handleSocketConnect`, `handleNewSession`, `handleResumedSession`, `getSessions`, `SessionStateSnapshot` and `TLSyncAuthorizerSession`.
+One new test covers the crumb turning a board window into the lobby.
+Sizes from measurement: steps for a 12MP photo are 0.1–0.8MB, and 3.4MB for 24MP. 1GB holds thousands of images.
+Open the "more actions" (kebab) menu in the card header → click **Copy as Markdown**.
+A chunk that fails outright is recorded as failures for its own leads; the remaining chunks still go.
+Storage keys are unchanged.
+The highest version wins, so a stray draft can't hide the real one.
+The last two carry `{ comment }`.
+`api.getScreenshot` filenames hash the doc id (12-hex sha256) instead of embedding it — the base64url id embeds the board's full file path and blew past NAME_MAX on deep trial dirs (ENAMETOOLONG).
+**Now:** `editor.run` is one unit (`Store.withPolicyScope`).
+`'job'` now holds only lean progress (cursor, counts, per-contact `state`/`confidence`/`error`).
+Additive; the mirror stays as the safety net.
+1.5s later, with the loop still running, the document is **still clean**;
+MCP token verification goes back to how it worked before #10965: signature, `sub`, lifetime, token type and the allowlist, with no audience check.
+renderer/pages/editor.tsx — onMount stash
+The list now refreshes at the backfill cadence while any match is live (~4 list calls/min + 20 detail/min, still well under the plan's 30/min).
+**dotdev schema or query changes** — commit the regenerated file.
+**Server-side write.** `add_image` calls a new `writeMcpImage` on the file durable object, modelled on `writeMcpComment`: one storage transaction writes the asset record and the image shape.
+The headless worker doesn't diff images of different sizes, so a size mismatch shows up as both drew with no diff, split out on the outcome chart.
+Pipes are escaped, newlines collapsed to spaces, and `align: 'end'` columns get a right-aligned `---:` separator.
+`TLFileDurableObject.revokeSessionsForUser` re-runs the access check for that user and closes what's left
+After: only the quick-actions button, at the left of the toolbar next to undo/redo (the app keeps quick actions in the toolbar).
+**Fold the script-workspace serial lane onto the window owner.** Contained but touches the agent-facing script-workspace apply/status path (agent-server e2e), repurposes the window owner's generic `pending()` as the `pendingApply` signal, and threads a new `windows.runOnWindowOwner` dependency through ~7 type-erased test stubs.
+**Top bar:** the logo didn't line up with the sidebar text on desktop.
+Verify original pages in batches of six, at most two batches concurrently; skip invalid URLs individually and preserve the completed digest if optional image retrieval times out
+`reconcileExternalUpdate` needs the caller to hold the operations lane.
+A role is a list of permissions.
+Corrected `GTM-SCORING.md`: documented the new gate and the resolved-label trap, and fixed a stale claim that `ScoringJobOrchestrator` had been deleted (it's still live and still chains a contacts rescore).
+Adds a desktop-e2e workflow that runs the desktop app's Playwright+Electron e2e suite in CI on macOS, Windows, and Linux — all three green as of run 28789353352.
+The downside here is that it requires API and plumbing changes outside the arrow binding util.
+It is a harness redesign with isolation trade-offs, and I will look into it next.
+Both historical boards fail it; no other saved board in the corpus trips that grader.
+`packages/sync-core`: `readRules.test.ts` (6), `readRulesEdgeCases.test.ts` (10), `objectStore.test.ts` (`rejects the whole push when the authorizer denies one of its ops`)
+says which tldraw version the packages move from and to
+Env prefixes such as `ENVIRONMENT=production` stay in front of `node`.
+**This uses Gemini credits** (one reclassify, all v3 changes folded in).
+On a preview, call `get_page_info` on a board, then `get_cluster_screenshot` for one cluster.
+Vendor error bodies are omitted from form/REO logs to avoid echoing that context.
+Hit tests and moves follow it.
+Before, the store obeyed it.
+Native **File** menu (`MenuManager.ts`)
+Verify execution state is properly tracked (loading, success, error states)
+In testing, twelve parallel read-only tasks ran against one account.
+The /notes-testflight page showed two Apple failures.
+An address outside `allow` gets a 403.
+HubSpot-side workflow marks that flag when `Amount in company currency` changes.
+The geometry is the decision the dead fairies rule (`textShapeIntersectsGeoEdge`) makes — collide, edges intersect, not fully contained — taken at page-bounds level, which is what this file's other rules and its test harness already work in.
+The check waits for the reload, like the test's other checks do: `await waitFor(async () => expect(await keyNamed('github')).toBeUndefined())`.
+Toggle dark mode — verify deep magenta backgrounds with glowing pink text
+In a desktop server window opened from `URL Copy link gives an `URL link.
+View switches frame the camera on the layout's *target* bounds, not the mid-animation shapes.
+The identifier layer above is still `board*`.
+Fix untitled documents losing their content when the app is quit immediately after an edit.
+Merging redeploys `mcp-web` through `deploy-mcp-web.yml`.
+Packaging locally needs the same opt-out (documented in AGENTS.md).
+**New business:** counts from its start date.
+Delay over a hidden-iframe launch: an iframe also lets the favicon load (the page never navigates), but custom-scheme launches from iframes are treated less uniformly across browsers than top-level navigations.
+Clicking a board in an offline-server workspace opens it in a window of its own instead of navigating the lobby.
+Resolved threads take no replies, as on tldraw.com.
+Blast radius: one new authenticated route; existing file routes do not change.
+`'self'` is left out on purpose: inside the host's sandbox it would mean the host's content origin, not tldraw.com. tldraw.com board embeds are already covered by `https:`.
+Instrumenting `prime()` in a packaged build:
+`license-service.ts` doesn't pass `oxfmt --check`, so the Lint and format check fails on `main` and on every open PR.
+New files and files already comment-free must stay that way.
+Phil prototyped a *Build vs.
+Browser checks: native comment placement and replies, comment-only attachment handling, thread persistence after attaching/reopening a sketch, and toolbar layout at 375px and 320px widths.
+In order for an agent to write a document script that behaves on a board other people are on, this PR gives scripts a way to tell which editor they are running in, and teaches the agent surfaces what a shared board changes.
+A student cannot move their own shape into a frame when another user's arrow is bound to it, because the arrow changes too and the arrow is not theirs.
+The race is timing-dependent: on staging it failed more often than not, while the local dev build and jsdom never lost it.
+**Real results let the model fix its work.** With a count result of 3, Claude, Gemini and GPT each drew 3 circles (tldraw/tldraw-internal#2707).
+`#877` had removed the renderer-side id-equality tripwire, so nothing caught the crossed pairing.
+One that needs sign-in opens the browser, not an error dialog, and its window opens once you're done.
+That relies on `message`, whose protocol type is `@internal`, and on every outgoing message passing through the check.
+The twelve `?since=` whole-table reads become `routes/lists.ts`.
+The only local override is `pointer-events`, because the SDK's UI layer is inert by default and this glyph never opts back in, which left its tooltip unhoverable here.
+This fixes the four docs-side causes.
+`pnpm dev` regenerates it, and CI catches a stale copy.
+A page unit is still one pixel; larger areas shrink to fit, and small ones are never enlarged.
+History reads up to 100 changes per path; the backtest mirrors that.
+The reverse direction was the latent danger: a cache **miss** on the larger runner would have *saved* a `C:\`-built tree under the shared key, which `release-offline.yml` / `release-offline-nightly.yml` (restore-only consumers of the same key) would restore onto `D:\` — the same breakage, in the release pipeline.
+With this PR, forms can't put `*` there, but a placeholder edited to include `*` would still skip the guard.
+Regression tests for missing CRM backend, reload recovery, read-only preview behavior, save/retry, and association selection.
+PLAN.md records the auth rollout (identity × authorization halves; shared-token → proxy-identity → grants/invites; SSO is never in-appliance).
+In order to allow SDK users to persist and synchronize domain-specific data that doesn't fit into shapes, bindings, or assets, this PR adds support for custom record types in the tldraw store.
+Per-PR macOS CI jobs regularly sit queued while every Windows/Linux job in the same run is already executing — the org keeps hitting the standard macOS concurrency cap.
+Other plugins list it in `requires` or `optional` and read it with `ctx.get`.
+This adds one line so the model knows it happened, without describing what changed:
+An explicit column list freezes the column set at the moment of writing, so `enabled` — added later by 045 — falls back to its DEFAULT of `1` and every deliberately paused sequence silently resumes sending.
+Only Haiku 4.5 needs one (`anthropic/claude-haiku-4.5`).
+No application database migration is required; the opt-in CRM export requires HubSpot property setup described above.
+**tea card** (4/4) — "match the style" is not asserted.
+Store side effects that return `prev` still block per record (#11353).
+Explain the LinkedIn connection-request note beside both email-count choices
+Changed `activeElementShouldCaptureKeys(allowButtons?)` → `activeElementShouldCaptureKeys(ignoreButtons?)` (param rename, `@internal`)
+Verify: Query deals by `deal_type = 'renewal'` should match HubSpot
+**Reading the deployed SSH build fails.** The deploy stops rather than redeploying the SSH Worker and ending sessions.
+It still flags two bad machine translations (he plural branches, ko placeholder), which get fixed in Lokalise, not here.
+The model reads `review-principles.md` but restates any open question in the PR's own terms; readers never need to know the principles.
+However, `getCropBox` was unconditionally copying it onto every result crop via `isCircle: crop.isCircle`.
+Live Gemini generation has not been exercised; API tests use mocked responses.
+`0007_mushy_nitro` (#1097) was the first with a bare `CREATE TABLE`.
+This renames it to **origin**, after Vite's `server.origin`, which is the same idea: the external origin for generated URLs, beside the bind `host`/`port`.
+`classroom.ts` is the one rule function.
+Lock order, also from review.
+#11160 example (merged into this PR)
+**Machine artifacts.** Hebrew niqqud is removed from every label, and du/Sie and tú/usted mixes are made consistent.
+Evaluation licenses now require and retain contact identity, associate with the correct HubSpot contact, and appear in Trial Monitor immediately.
+Any other result hides it.
+It now compares the version *inside* the descriptor: a patch wraps one exact version, so both the alignment and exact-version rules still apply, and a patch outliving a version bump still has to be re-targeted — which is the drift the rule exists to catch.
+Visibility changes preserve attribution and download counts, reject destination conflicts, and handle failed storage operations.
+Windows Desktop e2e (CI) is the real coverage; the race can only be exercised on the Windows runner.
+So `trigger-sdk-hotfix.ts`, `didAnyPackageChange.ts` and `publish-templates.yml` read `packageManager` from the checked-out `package.json` and switched to Yarn: `yarn install --immutable` after deleting every `node_modules`, `yarn pack`, `yarn tsx`, and workspace globs from `package.json` when `pnpm-workspace.yaml` was missing.
+Scoped to Copy path; the issue's other candidates (Copy file name, Reveal in Finder, Copy as file) wait for demand — Show in Finder already lives in the File menu.
+Open a deleted file's URL on a preview deploy, check the "Not found" page renders and no Sentry event is sent.
+**Re-cased links**: the file ID is case-sensitive.
+Adds a reusable `big-numbers-test` composite action and runs the full `@tl/big-numbers` Vitest suite before the PR-preview and staging deploys, so failing tests block infra provisioning and `wrangler deploy`.
+The deploy and publish workflows restore the one Checks saved, so they no longer rebuild types from scratch.
+Examples seen in production:
+Verified with ten real local-history contacts that the button retains the same width, height and page position in both toggle states.
+`TLSocketRoom.handleSocketConnect` throws if it still gets `isReadonly` or `objectAccess`.
+**Polyline2d** — Inline edge math in `nearestPoint` (N allocs → 1).
+**Editor.** The teacher's note already looks locked to Sam: `isShapeOrAncestorLocked` asks the same policy.
+**Server:** every response, refused ones included, sends `X-Offline-Server-Version:  `.
+#2906 does this on `main` with the session's comment gate.
+They now return staging data.
+On tldraw.com the unfurl endpoint also accepts only http(s).
+Keep the CNAME to `*.cdn.cloudflare.net` and point the proxied Cloudflare record's origin at Vercel, as `www.tldraw.com` does.
+A prototype to read beside tldraw/tldraw#11615 and tldraw/tldraw#11616.
+The output goes to Gemini.
+One comment can mention at most 10 people.
+The repo uses none of these: it records with `recordVideo` and doesn't use device descriptors.
+Every native menu click and keyboard press now focuses the target window, polls until Electron confirms it, then restores the editor's DOM focus.
+Runs on macOS only.
+This is what makes the server usable in a browser (the goal being to open a server from, say, an iPad over the tailnet), and it's the natural finish of the browser-served stretch.
+Its first broadcast sends every hooked record as a whole record or a remove, and then only changes.
+Three more tests (a superseded socket's late `handleSocketClose` / `handleSocketError` leaves the new session connected, and a reconnect detaches the old listeners) fail without the close/error change and pass with it.
+After #1702 changed labels to carry effort and context window, the live page shows three columns: the new `claude-opus-5 · high · 200k ctx` plus two stale ones (`claude-opus-5` and `claude-opus-4-7[1m]`) that nothing will ever refresh, because no run will ever carry those labels again.
+Desktop's `BoardManager.commitLiveScript` hand-built the script manifest — `sha256: computeScriptDigest(files)` plus conditional copies of `author` / `description` / `targetTldrawSdkVersion` — duplicating the shaping inside `@tl/file-format`'s `setBoardScript`.
+Open the sidebar and check its rows line up with the thread view.
+Whether to report sweep failures to Sentry alongside the log.
+The board then mounted on stock config, `main.js` ran cleanly, and the runner reported `ok`.
+Before, the pre-commit typecheck failed with TS2322 errors in a fresh worktree because the file was gitignored.
+After merge (staging auto-deploys): `curl -i URL should answer the plugin worker's plain-text `Not found` instead of the sync-worker's JSON `{"error":"Not found"}`.
+**Change.** After its own checks, `dropUnshippableTranslations` asks `i18n-check`'s `checkInvalidTranslations` (same package and options the workflow step uses) about what it kept, and leaves those out too, with the problem listed in the bot PR's table.
+From 22.13 it works without a flag.
+`yarn desktop evals:test`: 26 unit tests (graders, geometry edge cases, fixture freshness, JSON/archive round-trips)
+Any other move is judged as an edit.
+That is a follow-up, once this is deployed everywhere: #10592.
+A failed CRM load in writable environments keeps the cards visible with a reload action.
+**The renderer's web storage resets once.** The origin string changed, so anything under the old file: origin is abandoned: the feedback draft/email, plus whatever a document script kept in localStorage.
+`/api/hubspot/companies/recent`) — works; trigger a scoring writeback — fails fast with `HubSpotKeyError` naming `HUBSPOT_READ_AND_WRITE_KEY`
+An automatic pause for research quality, deliberately: drafts are reviewed before they go to Lemlist, and degraded contacts already show in the agent pills and the warning banner.
+`contact-forms-service.test.ts`: an approved applicant gets no interim key or review email.
+In order to make boards easier to find and manage, this PR adds a single-column workspace home behind the `ui_v3` flag, with a large search bar, thumbnail gallery, list view, and favorites.
+Repository typecheck, including app and worker; changed-file lint, formatting and diff checks.
+In order for a server window that reloads (Cmd+R) onto a failing server to show the app's error screen instead of the server's raw JSON, this PR checks the status of every page load in a server window, not only the loads main starts.
+**Board ids are tldraw.com ids.** The `dotcom:` prefix and `BoardSummary.live` only told tldraw.com boards apart from the plugin's own.
+**Slice 2 — save / save-as / rename ownership.** `session.save` / `saveAs` / `rename` own the orchestration that was `ActionManager.handleSaveResponse` / `handleSaveAsResponse` / the rename path — renderer roundtrip, collision prompt, disk write via `BoardManager`, store rekey, and the #657 save-honesty rules.
+`Copy as PNG` — and every PNG/SVG export — replaced any image on the canvas with the platform's **broken-image placeholder**.
+On `wipeAll`, stale record files in Pierre are cleaned up via `repo.listFiles()`.
+Turbo's default inputs now include it, so the file is deleted.
+`ENRICH_V2_QUEUE_NAME` is a required render value; production's is in `wrangler.production.json`, and `wrangler.toml` is regenerated.
+This can't show up yet, because X history only starts in September 2026.
+Surfacing/clearing standing consents in UI.
+Unit tests cover the workflow control flow: one step per contact + finalize; step failure after retries → skip and continue; resume skips completed contacts; needs-review propagation; completion notification with permalink.
+The new height is the old one minus exactly the row the form lost, so this is unchanged rather than introduced.
+The e2e now fails on the SDK's multiple-instances warning, because neither the build nor the single-instance verifier catches that — both passed while the app was broken.
+Google does not document the spend cap's error.
+Both hibernation hosts pass the socket on close and error.
+"Copy {network} link" and "· possibly public" are now messages with placeholders, not string concatenation.
+**Packaged** binary e2e flows (23 tests, incl. crash/durability) pass — confirms the pruned `node_modules` + bundled Sentry work in the real `.app`.
+**The deploy that ships this.** Workers deploy before the client, so for a few minutes the old render page answers tight jobs with its margin and 200–1600px limits, and those images are cached until each board next changes.
+The recipes now teach the same patterns with explicit placeholders — a `BUTTON_LABELS` constant "read from the canvas", and a generic connection-dependent-behavior recipe with `SOURCE_ID`/`TARGET_ID` and a note to adapt the connection condition to the task.
+**Fix typos**: "quadradic" → "quadratic", "elemnets" → "elements", "Beacuase" → "Because", "unfortuantly" → "unfortunately", "in behind of" → "behind"
+Revert this PR and redeploy the frontend and worker.
+Comment list rows end with the same 6px a thread card's text does, so notifications, the comments sidebar and an open thread all space their comments the same way.
+Fixed a bug where streaming partial shapes with empty or invalid `textAlign` values could cause a validation error due to an invalid `align` property.
+Before: the Windows offline test job often failed.
+**Streaming geo shapes:** a cut-off `textAlign`, such as `"midd"`, falls back to `middle`.
+A paused backfill preserves retries for unfinished recurring work.
+**Bug:** the bracket cascade fills each next-round slot from the player's *predicted* winner of the feeding game.
+Verified with the intel server typecheck, lint and MCP tests, plus a new test for the reapplicant and other-role cases.
+The tag parser in `should-release-staging.mjs` still reads old `-staging.` tags (both formats end in `.`), so the release gate keeps working across the boundary; a backward-compat test covers it.
+`allow` is required: `@domain` admits verified addresses there, anything else is one exact address.
+Daily jobs self-heal on the next run; proposal enrichment fails at request time if intel is down.
+Also removed three vestigial app-store `userPreferences` fields (`isGridMode`/`isToolLocked`/`exportBackground`) that were persisted but never read back to the editor.
+Runs of `update-tldraw-offline.yml` from this branch updated #2615:
+Delete-file dialog: one `DeleteBoardDialog` (new `server/DeleteBoardDialog.tsx`) for both windows, built on a new `DialogPanel`.
+The next scheduled nightly's Windows log should show `AZURE_CERTIFICATE_PROFILE_NAME: tldraw-public-release`, and a fresh install of that build should then auto-update on the following night.
+Use `?state=empty`, `loading`, `error`, `partial` or `missing-launch` to inspect those states
+`AgentService.test.ts`: an invalid call reaches the client with its error, for a schema failure and for input that is not JSON.
+The incremental HubSpot sync runs every 5 minutes and only re-pulled deals that were newly created, had new activity, or changed stage.
+`HighlightShapeUtil.toSvg()` and `toBackgroundSvg()` now require `SvgExportContext` parameter
+`@tldraw/sync-core`: `TLSyncRoom` and `TLSocketRoom` take `rules`; `handleSocketConnect` takes `user`; new `updateSessionUser(sessionId, user)` and `updateRules(rules)` on both, and `TLSyncRoom.getSessionAccess()`.
+Same change as tldraw/tldraw#11269 for the agent starter kit.
+Verify both extension workflows use a 10-minute publish-step timeout and 20-minute job timeout.
+Camera moving + no current hover → lock immediately
+The join window's link field and the feedback form get working Cmd+A/Z/Shift+Z, and Cmd+Z while editing a shape label is a text undo of the typing rather than dying on a gated canvas item.
+Links the public Notion changelog (`tldraw.notion.site/Changelog-…`) — the same page the download site's "See the Changelog" button uses, and the same host as its User Manual / Legal Summary menu peers.
+**The reset asserts a clean start** and fails the test otherwise, so a leak shows up as a failure in the next test, not as a silent difference.
+Its Google file uploads use URLs that the version 7 Google provider still accepts.
+Wire format: no change.
+**Real accelerator keystrokes were never covered.** Playwright input bypasses the native menu bar in both modes.
+tlrepo's `lint` task declares `runsAfter: typecheck`, so today the Lint step has been doing the whole repo-wide typecheck without saying so.
+The canvas API reports whether a local board is currently shared to LAN, and which host a joined board came from.
+ctrl+click on macOS — the OS-translated `contextmenu` after a `pointerdown` with `button=0` (closes #8771)
+The run used the existing Big Numbers Gemini credential; the Intel development credential returned `API_KEY_INVALID`.
+**A push is all or nothing.** A veto throws `TLSyncRollback` inside the storage transaction, so the storage rolls back.
+Paused → `ConflictError` (409), so the user sees the reason.
+Split: colleagues share a lane, lanes are balanced, large companies split, missing names and not-found IDs (`cold-open-lanes.test.ts`).
+The `.tldraw` fixtures churned identically — 65 distinct blobs across 80 commits — because zip timestamps and sqlite page layout aren't deterministic.
+**macOS still shows Apple's own crash dialog** ("quit unexpectedly" / "cannot be opened…") on native crashes.
+`_headers` caches `social-twitter.png` like the other fixed-name assets; README notes the second image.
+That needs the comment author and the sign-in to share an id.
+Canvas focus is unchanged, so the same shortcut still selects all shapes, with spec and end-to-end coverage for both paths.
+Every worker on a machine therefore wrote to the same series.
+A persist that does not move the fingerprint writes no version at all, so the ratio should sit below the flag percentage — but this cannot distinguish that from the flag evaluating low.
+Improve installed agent skills: escape-free raw JavaScript request bodies on the canvas API, a `richTextToPlainText` helper, generalized recipes, correct `server.json` paths on all platforms, and a single source of truth between the skill and `/readme`.
+Failure reporting is structured end to end: a missing key throws `HubSpotKeyError` naming the env var, the caller, and an ISO timestamp (and `console.error`s it so unattended crons leave a trace); `@tl/hubspot` failures are now typed `HubSpotApiError`s carrying status, method+endpoint, key label, timestamp, and parsed `requiredScopes`, logged one line per failure tagged with the key label.
+`COLD_OPEN_OUTPUTS.md` and `COLD_OPEN_CAMPAIGN_BRIEFS.md` document the opening and the length rules.
+**No temperature:** `supportsTemperature` is gone, because no model in the list took a temperature.
+Add a link to a geo shape: `vscode://file/x` opens straight away.
+No other consumers or patches were touched.
+`scheduled-jobs.test.ts` cron/wrangler parity ✅
+In an Electron window that peer is the main process; in a browser there is none, and CSP blocks the scheme, so every renderer error send failed — a burst of console errors on load.
+a 501-row CSV export with escaping.
+**Run view.** Adds Rename and "Retry N failed" buttons.
+In order to fix #8305, this PR adds an `editor.inputs.getIsPointing()` guard to the three paste handlers in `useClipboardEvents.ts`.
+\`generateLicenseKey\` / signing infrastructure — untouched
+The toggle was left out of the v2 page (#2900) because the v2 backend never passed `beta` to the writer: runs had no column for it, so generation always ran with beta off.
+`lanJoinLaptop.ts` was 24KB of a single string literal, and `lanJoinLogo.ts` turned out to be a byte-identical copy of the lockup SVG the renderer already imports — 7,324 bytes, base64'd, duplicated.
+Sources and dates already written to contacts stay in HubSpot.
+`packages/shared/src/text-cleanup.ts` — a provenance comment noting that helper moved *out* of research-sales into `@tl/shared`.
+The overlay stays above the window chrome when reopening sketches from sent messages.
+In order to cut desktop e2e setup time, five more spec files share one app per worker: `offline-server`, `guest-close`, `file-preview`, `offline-server-expiry`, `offline-server-error`.
+It shows "Signed in as " and Sign out.
+`@tldraw/tlschema`: `TLStoreProps.collaboration` gets `refusals` and `userId`.
+Edit a text shape and type `"hello" -- it's 1/2 done...` — the quotes curl, the dashes become an em dash, and the ellipsis collapses.
+A "Saved Drafts" panel on the home/dump step lists all saved drafts with date, and Resume/Delete actions.
+The installed guidance names only the public tracker and says nothing about tldraw-internal or the `desktop` label routing — that guidance (#1600) is for agents working inside the private repo, which end users can neither see nor file into.
+**Client** (`TlaFileSyncHost`): a `computed` source over Zero (`app.getFilePermissions(fileId)`), passed to `createPermissions({ source })`.
+Building drives a real tldraw editor in Chromium, for the three things a Worker cannot answer: migrating the file into a snapshot, measuring every shape's real bounds and text, and exporting a PNG per cluster.
+If we want this scannable across the whole table, the follow-up is a batch/backfill job — happy to do that next if it's useful.
+Fix file asset copies silently failing on files with many assets.
+Desktop e2e shards: one cached ~100MB download per OS.
+Before: shapes only hit if within ~2.8px (`√8`) of the eraser stroke
+New `src/renderer/src/utils/scriptApi.test.ts` pins the contract with the SDK's own `Mat` math: page-space movement for a child of a 90°-rotated frame, the page-space delta report, the report-then-follow round trip across two differently-rotated parents, and the reparent filter.
+Console patching over touching ~30 call sites: one mechanism, and every future `console.error` is captured for free.
+Ran the example: zero axe violations in light and dark, and the screenshots show both themes
+New tests cover migration from a pre-manifest install, migration from a manifest that recorded the old name, old-name vendor symlinks, keeping a user file at an old-name path, uninstall of both names, and the old name in the descriptions.
+Unit tests (`StoreSideEffects.test.ts`, `packages/tldraw/src/test/cleanup.test.ts`)
+Flagging it because a future rebuild of `initiatives` would hit precisely the bug fixed here, with real orphans on top.
+Port `3333:3333` in the committed file, not `80:3333`: matches the manual and keeps `OFFLINE_PUBLIC_URL` obviously in step with the mapping; the comment says how to change both.
+Without it, opening a folder reset the theme.
+`rejectAllFor(ownerId, error)` settles exactly the dead window's invokes, immediately, with an error naming the cause.
+`connect()` is only called when the token changed.
+The room checks `isReadonly` before `checkDiff` and there's no way to lift it on a live session, so `checkDiff` saying yes isn't enough.
+The access gate has two arms with nothing in common but their answer, so there are two queries, merged in JS through `compareBoardSearchOrder` rather than unioned.
+The app-wide `documentScript*` terminology is untouched — separate follow-up PR.
+The quit capture does write the content.
+`skills/pr/SKILL.md` step 4 points to the new step.
+**A read rule that reads other records needs extra work.** A change to a page re-runs reads for the page's subtree, but other dependencies need `room.reauthorize()`.
+**For us** — seven more specs now hold the clipboard lock: `paste-image`, `menu-actions`, `media-assets`, `guest-save-flow`, `guest-offline-copy`, `guest-chrome`, `drop-board-file`.
+Stable releases were cut from whatever main happened to contain, including changes no nightly build had ever exercised; this makes stable default to the last commit that actually shipped as a nightly.
+upload-artifact's hidden-file default changed back in v4.4; the v7 archive param defaults to previous behavior.

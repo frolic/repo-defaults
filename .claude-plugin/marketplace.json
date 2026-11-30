@@ -1,0 +1,14 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "repo-defaults",
+  "owner": { "name": "frolic" },
+  "plugins": [
+    {
+      "name": "writing-standards",
+      "description": "Checks and rewrites prose so its sentence structure reads like human writing, with a rule book and a structure linter.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/writing-standards"]
+    }
+  ]
+}
