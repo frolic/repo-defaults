@@ -1,6 +1,6 @@
-# Maintaining writing-standards
+# Improving writing-standards
 
-These steps change the skill itself. Make them in a clone of frolic/repo-defaults.
+Use these steps when the rules or the linter miss a case. Make the change in a clone of frolic/repo-defaults, so every repo and session gets it.
 
 ## Adding examples and rules
 
@@ -17,6 +17,8 @@ When a sentence reads like an agent wrote it and the linter passes it:
 5. Measure the new check on both corpus files. Keep it only if it flags agent sentences at least twice as often as human sentences. `test/writingStandards.test.ts` enforces this for every per-sentence rule.
 6. Add the rule to `rulebook.md` with its human and agent rates and a before and after example, then remove the `todo`.
 7. Run `pnpm build:lint` to rebuild `lint.mjs`, the bundle of `lint.ts` and its dependencies. The test fails when `lint.mjs` is stale.
+
+When the linter flags a sentence that is already the clearest way to say it, add the sentence to `examples.json` with `expect` set to `pass` and a `note` on why it reads well. Then change the check as steps 4 to 7 say, and make sure that both corpus tests still pass.
 
 Keep the corpus files as a fixed sample. If you replace them, measure every rule again.
 

@@ -65,6 +65,10 @@ Then read each finding. Dismiss a rewrite that drops a fact or a reason, or read
 - If a rule conflicts with what the user asked for, follow the user and say which rule you broke.
 - A flag is a hint. If a flagged sentence is already the clearest way to say it, keep it.
 
-## Changing this skill
+## When the rules miss something
 
-If a review finds a pattern that no rule or example covers, add it as [MAINTAINING.md](MAINTAINING.md) says. That file also covers new linter rules and the limits. You don't need it to write or review prose.
+The rules and the linter improve only from real misses. Record a miss as soon as you see one, as [improving.md](improving.md) says:
+
+- A sentence reads like an agent wrote it, and the linter passes it.
+- The linter flags a sentence that is already the clearest way to say it.
+- A review finds a word pattern that no row of the table in words.md covers.
