@@ -6,7 +6,7 @@ Choices made in this repo, with the options considered and the reason for each. 
 
 - **Options:** keep writing.md, prose-review, and writing-standards side by side; merge them into one skill and delete writing.md; merge them into one skill and keep a short writing.md.
 - **Trade-offs:** all three aim at clear writing without the habits of agent prose. Two review skills split one review, and their rules disagreed: writing.md asked for varied sentence lengths and a cause and its effect in one sentence, which the rule book's C1 and S3 flag. Host repos import writing.md into CLAUDE.md, so it is the only text that every session and subagent reads, and the prose checks and `check-commit-message` name it. It also cost every session about 2,700 words, most of them in the table, which only a review uses.
-- **Chosen:** the word rules and the table move to `skills/writing-standards/words.md`, prose-review's review pass moves into writing-standards, and prose-review is removed. writing.md keeps about 600 words: the short form of the rules, the docs and pull request rules, and a pointer to the skill. The two rules that disagreed now follow the rule book.
+- **Chosen:** the word rules and the table move to `skills/writing-standards/words.md`, prose-review's review pass moves into writing-standards, and prose-review is removed. writing.md keeps about 600 words: the short form of the rules; the rules for docs and pull requests; and a pointer to the skill. The two rules that disagreed now follow the rule book.
 
 ## writing-standards ships as a plugin, and its linter as one bundled file
 
