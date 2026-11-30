@@ -64,17 +64,11 @@ Be ambitious. Do not stop at "this could be a bit cleaner". Look for a restructu
 - Give each finding a `file:line`. Start it with **Blocking** (a bug, a security problem, or a doc that is now wrong) or **Design** (items 1 to 7). Report at most three small items, marked **Small**.
 - For each finding, give the evidence. For a bug, give the caller or input that causes it and the steps from there to the failure. For a Design finding, say what is wrong, what a simpler design is, and what it removes.
 - If you think a finding is real but you cannot show the path, say so. Do not state a guess as a fact.
-- Write by `writing.md`.
+- Write by `writing.md` and the `writing-standards` skill.
 
 ## Prose pass
 
-The design reviewer reads prose last and only in passing, so a second agent reads nothing else. Start it with the Agent tool and `model: "fable"`, and give it:
-
-- the base and head of the change, and the pull request number if one exists
-- the whole of `writing.md`, with its table, and any writing rules the repository's own CLAUDE.md or AGENTS.md adds
-- this instruction: "Read only the prose that the change adds or edits: docs, READMEs, JSDoc, comments, the commit messages, and the pull request title and body. Do not judge the code. For each sentence that matches a row of the table or breaks a rule above it, give the `file:line`, the sentence, the rule or row it breaks, and a rewrite in plain words. A rewrite keeps every fact and reason. Report at most twenty sentences, worst first, and say how many more there are. Do not edit files, commit, or post to GitHub."
-
-Judge its findings like any other. Dismiss a rewrite that loses a fact or reads worse. When it finds a pattern that the table lacks, add a row to the table in `writing.md` and commit it to repo-defaults.
+The design reviewer reads prose last and only in passing. Run the review pass of the `writing-standards` skill on the change as well, and judge its findings like any other.
 
 ## Judge the findings
 

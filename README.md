@@ -8,7 +8,7 @@ Include it as a copy committed at `repo-defaults/`, or as a git dependency. With
 
 **Rules for agents and people**
 
-- [writing.md](writing.md): docs, comments, commit messages, and PR text, with a table of sentences to avoid.
+- [writing.md](writing.md): the short form of the writing rules, and rules for docs and pull requests. The `writing-standards` skill holds the full rules.
 - [typescript.md](typescript.md): TypeScript style, API shape, comments, and file names.
 - [principles.md](principles.md): how to design a change.
 - [workflow.md](workflow.md): pull requests, which check runs where, and agent work.
@@ -36,7 +36,7 @@ Include it as a copy committed at `repo-defaults/`, or as a git dependency. With
 
 **Skills**
 
-- `skills/`: `staff-engineer`, `setup-repo-defaults`, `prose-review`, `writing-standards`, `pr-review`, `codebase-review`, and `walkthrough`. `staff-engineer` holds the playbook for each kind of task, and the "Starting a task" section of workflow.md holds the triggers that say which principle skill applies when.
+- `skills/`: `staff-engineer`, `setup-repo-defaults`, `writing-standards`, `pr-review`, `codebase-review`, and `walkthrough`. `staff-engineer` holds the playbook for each kind of task, and the "Starting a task" section of workflow.md holds the triggers that say which principle skill applies when.
 - `vendor/`: whole skill sets from [pstack](https://github.com/cursor/plugins/tree/main/pstack), [Matt Pocock](https://github.com/mattpocock/skills), and [HumanLayer](https://github.com/humanlayer/skills), copied unchanged by `pnpm vendor`.
 - `vendor.json`: where each set comes from, its upstream commit, and the skills linked by default.
 

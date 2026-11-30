@@ -14,10 +14,11 @@ import {
 
 const root = join(import.meta.dirname, '..');
 
-// writing.md quotes the patterns it rules out in the first column of its table, and lists the
-// ruled-out words in its rules.
+// words.md quotes the patterns it rules out in the first column of its table, and the writing
+// rules list the ruled-out words.
 test('the prose in this repo follows writing.md', () => {
   const writing = join(root, 'writing.md');
+  const words = join(root, 'skills/writing-standards/words.md');
   // prose.ts and this file quote the patterns in code and in their tests.
   const files = walk(root, {
     skip: [join(root, 'vendor'), join(root, 'src/prose.ts'), join(root, 'test/prose.test.ts')],
@@ -30,8 +31,8 @@ test('the prose in this repo follows writing.md', () => {
   expect(
     check(files, {
       root,
-      tables: [writing],
-      skip: { 'ruled-out-word': [writing, ...writingStandards] },
+      tables: [words],
+      skip: { 'ruled-out-word': [writing, words, ...writingStandards] },
     }),
   ).toEqual([]);
 });

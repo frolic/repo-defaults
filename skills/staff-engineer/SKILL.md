@@ -48,5 +48,5 @@ Every playbook that changes code ends the same way:
 
 1. Prove it on the real thing (`principle-prove-it-works`): run the feature, read the stored value, or drive the flow. A passing type check or a subagent's report is not proof.
 2. Shape the commits so each one ends in a state you can check (`principle-sequence-verifiable-units`): a deletion, then the change, then the cleanup; for a bug, the failing test before the fix.
-3. Run `prose-review` if the change adds prose, then `pr-review`. For a small change you don't trust, run `blast-radius` too.
+3. Run the review pass of `writing-standards` if the change adds prose, then `pr-review`. For a small change you don't trust, run `blast-radius` too.
 4. Open the pull request as the "Pull requests" section of writing.md says, and list in its trade-off section the principles that changed a decision.

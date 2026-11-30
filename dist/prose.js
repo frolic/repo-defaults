@@ -58,7 +58,7 @@ export function findMissingSerialComma(line) {
     }
     return undefined;
 }
-// Matches an em dash, a word from the AI vocabulary list, or a figurative word from writing.md. `findRuledOutWord` removes code spans and double-quoted text before
+// Matches an em dash, a word from the AI vocabulary list, or a figurative word from the writing rules. `findRuledOutWord` removes code spans and double-quoted text before
 // matching, so a rule can quote these words.
 const ruledOut = /—|\b(?:delve[sd]?|crucial|leverage[sd]?|lands|landed|absorbs?|rides along|stands on|seams?)\b/iu;
 /** Returns the first ruled-out word in `line`, or `undefined` if it has none. */

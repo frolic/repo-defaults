@@ -65,7 +65,7 @@ export declare namespace check {
         /** The directory that each `Finding.file` is relative to. */
         root: string;
         /**
-         * Files whose tables hold sentences to avoid in the first column, as writing.md does. The
+         * Files whose tables hold sentences to avoid in the first column, as the writing rules do. The
          * checks skip that column.
          */
         tables?: readonly string[] | undefined;

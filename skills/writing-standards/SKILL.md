@@ -1,13 +1,17 @@
 ---
 name: writing-standards
-description: Checks and rewrites prose so its sentence structure reads like human writing, with a rule book and a structure linter. Use when drafting or editing PR descriptions, docs, READMEs, specs, or other prose, or when asked to make writing read less like an agent wrote it.
+description: Writes and reviews prose so it reads clearly and without AI slop, with rules for word choice and sentence structure and a structure linter. Use when drafting or editing docs, READMEs, comments, commit messages, pull requests, or specs, for "prose review" or "review the writing", and before finishing a change that adds or edits prose.
 ---
 
 # Writing standards
 
-Agent prose differs from human prose more in how sentences are built than in which words they use. [rulebook.md](rulebook.md) lists the rules, with the human and agent rates they come from. The linter in `linter/` measures the rules it can check without a full parser.
+The goal is clear writing without the habits of agent prose. Agent prose differs from human prose in its words, and even more in how its sentences are built. The skill has three parts:
 
-This skill and its linter live in `skills/writing-standards/` of the public repo frolic/repo-defaults. If `rulebook.md` or `linter/lint.mjs` isn't next to this file, download them from `https://raw.githubusercontent.com/frolic/repo-defaults/main/skills/writing-standards/` to a temporary folder and use those copies.
+- [words.md](words.md): rules for word choice, with a table of sentences to avoid.
+- [rulebook.md](rulebook.md): rules for sentence structure, with the human and agent rates they come from.
+- `linter/lint.mjs`: a structure linter for the rules it can check without a full parser.
+
+This skill lives in `skills/writing-standards/` of the public repo frolic/repo-defaults. If a file it names isn't next to this SKILL.md, download it from `https://raw.githubusercontent.com/frolic/repo-defaults/main/skills/writing-standards/` to a temporary folder, at the same path, and use that copy.
 
 ## Workflow
 
@@ -15,7 +19,7 @@ The workflow has three passes. You follow every rule while you write. Then the l
 
 ### 1. Write
 
-Follow these while you draft:
+Follow words.md and these structure rules while you draft:
 
 - Put the verb in the first few words, after a short subject (S1, S2).
 - Write one main clause per sentence. Make a reason or a purpose a subordinate clause (S3, P1).
@@ -38,10 +42,21 @@ Rewrite only the flagged sentences, using the fix for each rule in the rule book
 
 ### 3. Review
 
-The review covers what the linter can't see: S2 for subjects without a relative clause, S4, S6, P1, and G1. Do it as a separate pass, and read the text as a new reader, not as its writer. The writer added each detail because it seemed useful, and tends to keep it. If you can, give this pass to a subagent that gets only the text and the rule book.
+The review covers what the linter can't see: the rules in words.md, and S2 for subjects without a relative clause, S4, S6, P1, and G1. Give it to a separate agent with read-only instructions, because the writer added each detail on purpose and tends to keep it. If you can't start an agent, do the pass yourself and read the text as a new reader.
 
-- Read each sentence for S2, S4, S6, and P1.
-- Do the deletion test for G1. In every sentence, find each clause or phrase attached to a noun: a relative clause ("an error that names the plugin"), a participle ("a file containing …"), an appositive, or a parenthesis. Delete it and ask what the reader loses. If the reader would assume the detail anyway, leave it out. Keep it if it is the point of the sentence or a surprise.
+To review a change, collect the prose it adds or edits. Diff it against its base branch, usually `main`, and include uncommitted edits (`git diff main...HEAD` and `git diff`). Keep the prose: Markdown files, comments in code, the commit messages on the branch, and the PR title and body if they exist. Skip generated tables. Label each passage with its `file:line`, or with `commit <sha>` or `PR body`. If no prose is left, say so and stop.
+
+Give the reviewer words.md, rulebook.md, any writing rules the repo's own `AGENTS.md` adds, and the prose. Don't paste the code or the rest of the diff: the reviewer opens the code around a comment only to find its actor, so it reads the prose as a reader of the docs does. Add these instructions verbatim:
+
+> For each sentence that breaks a rule or matches a row of the table in words.md, give the file:line; the sentence; the rule or row it breaks; and a rewrite in plain words. A rewrite keeps every fact and reason. Report at most twenty sentences, worst first. Do not edit files.
+>
+> Check the structure of each sentence before its words. A rewrite that keeps the original sentence's shape and only replaces words is not a fix. When the actor matters and the sentence hides it, make the actor the subject. Rewrite clauses in an unnatural order the way a person would say them.
+>
+> Flag every sentence built around a made-up actor, such as "an app that supports older browsers adds its own", including in commit messages and the PR title and body. Rewrite it to talk to the reader or to name the real thing that acts.
+>
+> Do the deletion test. In every sentence, find each clause or phrase attached to a noun: a relative clause, a participle, an appositive, or a parenthesis. Delete it and ask what the reader loses. If the reader would assume the detail anyway, cut it, unless it is the point of the sentence or a surprise.
+
+Then read each finding. Dismiss a rewrite that drops a fact or a reason, or reads worse than the original. When a rewrite keeps the original shape and only swaps words, write the sentence again from scratch. Apply the rest, and run the linter again.
 
 ## Rules for rewriting
 
@@ -52,7 +67,9 @@ The review covers what the linter can't see: S2 for subjects without a relative 
 
 ## Adding examples and rules
 
-Make these changes in a clone of frolic/repo-defaults. `linter/examples.json` holds real sentences with the result a reviewer expects. `linter/corpus/` holds 800 human sentences (2025 docs and 2024 PRs) and 800 sentences from agent-marked 2026 PRs. `pnpm test` runs both against `linter/lint.ts`.
+Make these changes in a clone of frolic/repo-defaults. When a review finds a pattern about words that no row of the table in words.md covers, add a row with the original sentence and the rewrite. An example shows a pattern more clearly than a rule does.
+
+For sentence structure, `linter/examples.json` holds real sentences with the result a reviewer expects. `linter/corpus/` holds 800 human sentences (2025 docs and 2024 PRs) and 800 sentences from agent-marked 2026 PRs. `pnpm test` runs both against `linter/lint.ts`.
 
 When a sentence reads like an agent wrote it and the linter passes it:
 
