@@ -8,6 +8,12 @@ Choices made in this repo, with the options considered and the reason for each. 
 - **Trade-offs:** all three aim at clear writing without the habits of agent prose. Two review skills split one review, and their rules disagreed: writing.md asked for varied sentence lengths and a cause and its effect in one sentence, which the rule book's C1 and S3 flag. Host repos import writing.md into CLAUDE.md, so it is the only text that every session and subagent reads, and the prose checks and `check-commit-message` name it. It also cost every session about 2,700 words, most of them in the table, which only a review uses.
 - **Chosen:** the word rules and the table move to `skills/writing-standards/words.md`, prose-review's review pass moves into writing-standards, and prose-review is removed. The tells and Global English rules from pstack's `unslop` and `technical-writing` that words.md lacked move into it, and those two skills are no longer linked by default; technical-writing's "mix sentence lengths" disagreed with C1. writing.md keeps about 600 words: the short form of the rules; the rules for docs and pull requests; and a pointer to the skill. The two rules that disagreed now follow the rule book.
 
+## The writing linter runs on comments as a warning
+
+- **Options:** no lint rule; a rule that reports each flagged sentence; a rule that scores each comment as a document.
+- **Trade-offs:** measured on the comments in two packages of a large, mostly human-written TypeScript codebase, 30 to 33% of sentences get at least one per-sentence flag, so a warning per sentence would bury the real cases. Only comments of four or more sentences get a score, about 3% of comments there, and about a third of those fail. In this repo's own `src/`, which agents wrote, 7 of 10 such comments fail. The failing comments in the large codebase that we read were agent-written. The human limit comes from docs and PR descriptions, not comments, so it may be strict for comments.
+- **Chosen:** `defaults/comment-structure` scores each comment, with consecutive line comments joined and JSDoc tags left out, and warns when the score is above the limit. It stays a warning until it has run on more host repos.
+
 ## writing-standards ships as a plugin, and its linter as one bundled file
 
 - **Options:** keep the skill only in `skills/`, where repos that include repo-defaults get it; add a plugin marketplace to this repo; a separate repo for the plugin. For the linter, which needs compromise: run it with the package installed; bundle it into one file; drop the linter.

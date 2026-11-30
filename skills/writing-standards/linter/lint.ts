@@ -10,6 +10,8 @@ import nlp from 'compromise'
 // The build inlines the limits, so lint.mjs runs on its own after a download.
 import limits from './rules.json' with { type: 'json' }
 
+export const defaultRules = limits as Rules
+
 export interface Rules {
 	minSentences: number
 	sentence: {
@@ -370,7 +372,7 @@ if (isMain) {
 		console.error('usage: node lint.js FILE|- [--json] [--keep-template]')
 		process.exit(2)
 	}
-	const rules = limits as Rules
+	const rules = defaultRules
 	const md = readFileSync(file === '-' ? 0 : resolve(file), 'utf8')
 	const res = lint(md, rules, !args.includes('--keep-template'))
 	const print = (line: string) => process.stdout.write(line + '\n')
