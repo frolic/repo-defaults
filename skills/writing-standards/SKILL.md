@@ -1,6 +1,6 @@
 ---
 name: writing-standards
-description: Writes and reviews prose so it reads clearly and without AI slop, with rules for word choice and sentence structure and a structure linter. Use when drafting or editing docs, READMEs, comments, commit messages, pull requests, or specs, for "prose review" or "review the writing", and before finishing a change that adds or edits prose.
+description: Writes and reviews prose so it reads clearly and without AI slop, with rules for word choice and sentence structure and a structure linter. Use when drafting or editing docs, READMEs, comments, commit messages, pull requests, or specs, for "prose review" or "review the writing", before finishing a change that adds or edits prose, and when asked to improve these writing rules or the linter.
 ---
 
 # Writing standards
@@ -56,7 +56,7 @@ Give the reviewer words.md, rulebook.md, any writing rules the repo's own `AGENT
 >
 > Do the deletion test. In every sentence, find each clause or phrase attached to a noun: a relative clause, a participle, an appositive, or a parenthesis. Delete it and ask what the reader loses. If the reader would assume the detail anyway, cut it, unless it is the point of the sentence or a surprise.
 
-Then read each finding. Dismiss a rewrite that drops a fact or a reason, or reads worse than the original. When a rewrite keeps the original shape and only swaps words, write the sentence again from scratch. Apply the rest, and run the linter again.
+Then read each finding. Dismiss a rewrite that drops a fact or a reason, or reads worse than the original. When a rewrite keeps the original shape and only swaps words, write the sentence again from scratch. Apply the rest, and run the linter again. Then check the findings and the linter output for misses (see the last section).
 
 ## Rules for rewriting
 
@@ -65,10 +65,12 @@ Then read each finding. Dismiss a rewrite that drops a fact or a reason, or read
 - If a rule conflicts with what the user asked for, follow the user and say which rule you broke.
 - A flag is a hint. If a flagged sentence is already the clearest way to say it, keep it.
 
-## When the rules miss something
+## Notice and fix misses
 
-The rules and the linter improve only from real misses. Record a miss as soon as you see one, as [improving.md](improving.md) says:
+The rules and the linter improve only from real misses, so watch for them each time you use this skill. A miss is one of these:
 
 - A sentence reads like an agent wrote it, and the linter passes it.
 - The linter flags a sentence that is already the clearest way to say it.
 - A review finds a word pattern that no row of the table in words.md covers.
+
+When you find a miss, tell the user at the end of your reply. Quote the sentence, name the case, and propose the fix. If the user asks you to improve the skill, or you are already working in frolic/repo-defaults, make the fix as [improving.md](improving.md) says, in its own commit.
