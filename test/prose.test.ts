@@ -22,9 +22,18 @@ test('the prose in this repo follows writing.md', () => {
   const files = walk(root, {
     skip: [join(root, 'vendor'), join(root, 'src/prose.ts'), join(root, 'test/prose.test.ts')],
   });
-  expect(check(files, { root, tables: [writing], skip: { 'ruled-out-word': [writing] } })).toEqual(
-    [],
-  );
+  // The writing-standards rule book and linter quote the em dash as a pattern to find.
+  const writingStandards = [
+    join(root, 'skills/writing-standards/rulebook.md'),
+    join(root, 'skills/writing-standards/linter/lint.ts'),
+  ];
+  expect(
+    check(files, {
+      root,
+      tables: [writing],
+      skip: { 'ruled-out-word': [writing, ...writingStandards] },
+    }),
+  ).toEqual([]);
 });
 
 test('check reports each rule with its file and line', () => {

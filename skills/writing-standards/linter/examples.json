@@ -1,0 +1,139 @@
+[
+	{
+		"text": "A method that needs a missing plugin throws an error that names the plugin.",
+		"expect": "fail",
+		"rules": ["S2", "S7"],
+		"source": "agent doc, 2026",
+		"note": "States a rule about a class of methods. The relative clause in the subject pushes the verb back."
+	},
+	{
+		"text": "If a method needs a plugin that is not installed, it throws an error that names the plugin.",
+		"expect": "fail",
+		"source": "reviewer rewrite",
+		"note": "Good structure, but \"that names the plugin\" tells the reader what they can assume (G1).",
+		"todo": "G1 has no structural check yet."
+	},
+	{
+		"text": "If a method needs a plugin that is not installed, it throws an error.",
+		"expect": "pass",
+		"source": "reviewer rewrite"
+	},
+	{
+		"text": "Each util that uses a view has one-line render methods that call it.",
+		"expect": "fail",
+		"rules": ["S2", "S7"],
+		"source": "agent PR, 2026"
+	},
+	{
+		"text": "A comment-only viewer gets comments through its actor instead.",
+		"expect": "fail",
+		"rules": ["S7"],
+		"source": "agent PR, 2026"
+	},
+	{
+		"text": "Every hook gets the user's id in `ctx.userId` (D29), so the same hook code runs in the room and in the editor.",
+		"expect": "fail",
+		"rules": ["S3", "S7"],
+		"source": "agent PR, 2026"
+	},
+	{
+		"text": "Lemlist push responses gain `runId`; results are unchanged.",
+		"expect": "fail",
+		"rules": ["S3"],
+		"source": "agent PR, 2026"
+	},
+	{
+		"text": "Google does not document the spend cap's error, so a refusal the app does not recognise holds runs after 15 minutes, and the provider's message is shown.",
+		"expect": "fail",
+		"rules": ["S3", "S5"],
+		"source": "agent PR, 2026"
+	},
+	{
+		"text": "Interfaces that just arrived (and therefore just announced) are skipped that tick.",
+		"expect": "fail",
+		"rules": ["S2"],
+		"source": "agent PR, 2026"
+	},
+	{
+		"text": "The file-exists check happens before the dialog; a dialog over a phantom path helps nobody.",
+		"expect": "fail",
+		"rules": ["S3"],
+		"source": "agent PR, 2026",
+		"todo": "S3 needs a subject before the verb on the left side, and the tagger reads \"check\" as a verb here."
+	},
+	{
+		"text": "A 429 on the typing indicator no longer blocks posting the reply.",
+		"expect": "fail",
+		"source": "agent PR, 2026",
+		"note": "Heavy subject. S7 catches it through the generic \"A\"; S2 alone would not, because there is no relative clause.",
+		"rules": ["S7"]
+	},
+	{
+		"text": "The reply now posts even when the typing indicator gets a 429.",
+		"expect": "pass",
+		"source": "reviewer rewrite"
+	},
+	{
+		"text": "Add a new listener to the store.",
+		"expect": "pass",
+		"source": "docs, 2025"
+	},
+	{
+		"text": "We simulate this scenario by creating a shape that always throws an error when it renders.",
+		"expect": "pass",
+		"source": "docs, 2025"
+	},
+	{
+		"text": "You can create different types of binding that do all sorts of different things with relationships between shapes.",
+		"expect": "pass",
+		"source": "docs, 2025"
+	},
+	{
+		"text": "For the purposes of this demo, we're also hiding the UI and adding some helpful text to the canvas.",
+		"expect": "pass",
+		"source": "docs, 2025"
+	},
+	{
+		"text": "The basic example will show any changes you've made to the codebase.",
+		"expect": "pass",
+		"source": "docs, 2025"
+	},
+	{
+		"text": "Fix a typo in clipboard events that broke older versions of Firefox.",
+		"expect": "pass",
+		"source": "PR, 2024"
+	},
+	{
+		"text": "But that caused diffs in every file, which is unfortunate.",
+		"expect": "pass",
+		"source": "PR, 2024"
+	},
+	{
+		"text": "A zoom can occur when the user pinches or scrolls the mouse wheel.",
+		"expect": "pass",
+		"source": "docs, 2025",
+		"note": "Docs define concepts with a generic subject. S7 is a rate rule, so this flag is expected now and then.",
+		"todo": "S7 cannot tell a definition from a rule about behaviour."
+	},
+	{
+		"text": "`@tldraw/sync-core`: `TLSyncRoom` and `TLSocketRoom` take `rules`; `handleSocketConnect` takes `user`.",
+		"expect": "fail",
+		"rules": ["H3"],
+		"source": "agent PR, 2026",
+		"note": "Opens at the most specific level: every noun is an API name."
+	},
+	{
+		"text": "Sync rooms can now check each change against rules for the user who made it.",
+		"expect": "pass",
+		"source": "reviewer rewrite",
+		"note": "A general version that a reader can stop after. The API names can follow later, in the code changes."
+	},
+	{
+		"text": "I added `VSCE_PAT` secret (my own personal access token from the dev.azure.com), which will expire in 1 year.",
+		"expect": "fail",
+		"rules": ["H4"],
+		"source": "PR, 2024",
+		"note": "Humans use parentheses too. H4 is a rate rule.",
+		"todo": "Human sentence: expected to be flagged now and then."
+	}
+]

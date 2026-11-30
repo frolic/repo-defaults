@@ -2,6 +2,12 @@
 
 Choices made in this repo, with the options considered and the reason for each. Newest first.
 
+## writing-standards ships as a plugin, and its linter as one bundled file
+
+- **Options:** keep the skill only in `skills/`, where repos that include repo-defaults get it; add a plugin marketplace to this repo; a separate repo for the plugin. For the linter, which needs compromise: run it with the package installed; bundle it into one file; drop the linter.
+- **Trade-offs:** a skill in `skills/` loads only in host repos. A user-scope plugin loads in every local project, and a marketplace here needs no second repo. Measured with `claude plugin details`: a plugin entry with `"source": "./"` and `"skills": ["./skills/writing-standards"]` loads only that skill, not the rest of `skills/`, though the install copies the whole repo. Cloud sessions load neither plugins nor `~/.claude/skills`, only the skills saved to the claude.ai account, and an account skill holds only its SKILL.md. A plugin install has no `node_modules`, so the linter can't import compromise there. The bundle with compromise and the limits is about 350 KB.
+- **Chosen:** the marketplace in `.claude-plugin/marketplace.json`, and `linter/lint.mjs` built by `pnpm build:lint` and committed, like `dist/`. `test/writingStandards.test.ts` fails when it doesn't match a fresh build. SKILL.md downloads the rule book and the linter from `main` when they aren't next to it, so the same SKILL.md works as an account skill in cloud sessions.
+
 ## Every task starts with the staff-engineer skill, and workflow.md holds the principle triggers
 
 - **Options:** leave the principle skills to trigger on their own descriptions; link pstack's `poteto-mode`; write a playbook skill here and name it in workflow.md; also put the triggers table in workflow.md, which every host imports into CLAUDE.md.
