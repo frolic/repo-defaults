@@ -4,7 +4,7 @@ import { join } from 'node:path'
 
 export interface Task {
 	id: string
-	kind: 'pr' | 'commit' | 'comment' | 'doc'
+	kind: 'pr' | 'commit' | 'comment' | 'doc' | 'report'
 	// write: draft new text from the notes and code. edit: fix an existing agent draft.
 	mode: 'write' | 'edit'
 	prompt: string
@@ -38,6 +38,10 @@ const inputs = [
 	join(here, 'tasks.json'),
 	join(here, 'generate.ts'),
 ]
+// DRAFTS_CLAUDE_MD names a file that the writer gets as its CLAUDE.md, to test an instruction such as
+// a line from a user's own CLAUDE.md. Set it for both generate.ts and the uphill run.
+export const claudeMd = process.env.DRAFTS_CLAUDE_MD
+if (claudeMd) inputs.push(claudeMd)
 const hash = createHash('sha256')
 for (const f of inputs) hash.update(readFileSync(f))
 export const runDir = join(here, 'runs', hash.digest('hex').slice(0, 12))

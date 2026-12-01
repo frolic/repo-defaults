@@ -6,7 +6,7 @@ import { spawn } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { runDir, skillDir, tasks, type Task, type Verdict } from './harness.ts'
+import { claudeMd, runDir, skillDir, tasks, type Task, type Verdict } from './harness.ts'
 
 const arg = (name: string, fallback: string) => {
 	const i = process.argv.indexOf(`--${name}`)
@@ -55,6 +55,7 @@ async function write(task: Task) {
 			filter: (src) => !src.includes('/corpus') && !src.endsWith('examples.json'),
 		})
 		writeFileSync(join(dir, 'input.md'), task.input + '\n')
+		if (claudeMd) cpSync(claudeMd, join(dir, 'CLAUDE.md'))
 		const prompt = `${task.prompt}\n\nThe input is in input.md. Use the writing-standards skill in .claude/skills/writing-standards. Save the final text, and nothing else, to out.md.`
 		const { turns } = await claude(prompt, {
 			cwd: dir,
