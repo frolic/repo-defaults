@@ -1,0 +1,30 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 13,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "Because of that crash, standalone components in `@tldraw/commenting` could not use the shared icons.",
+			"rule": "words.md: write package names as plain text, never in a code span (tldraw/commenting)"
+		},
+		{
+			"sentence": "These are the defaults `<Tldraw>` starts from.",
+			"rule": "words.md, One reading only: \"These\" has no clear antecedent, and the trailing relative clause with the figurative \"starts from\" adds detail the reader can assume or get from the code"
+		},
+		{
+			"sentence": "This lets the commenting package drop its inline icons without requiring a provider.",
+			"rule": "words.md, One reading only: \"This\" points at the whole preceding change, not one thing; the trailing \"without requiring\" phrase repeats what the fallback already says (G1)"
+		}
+	]
+}

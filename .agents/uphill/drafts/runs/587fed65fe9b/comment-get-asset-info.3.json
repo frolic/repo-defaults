@@ -1,0 +1,18 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 9,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "If you don't pass an asset id, the function makes one from a hash of the file contents, so the same file always gets the same id.",
+			"rule": "S3: one main clause per sentence. The \", so\" joins two full clauses. Write two sentences, or make the reason a subordinate clause (words.md: no cause-and-effect chains with \"so\")."
+		}
+	]
+}

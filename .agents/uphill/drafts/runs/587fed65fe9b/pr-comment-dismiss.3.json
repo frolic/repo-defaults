@@ -1,0 +1,47 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 12,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "It used to move it.",
+			"rule": "One reading only: each \"it\" must point at one thing, and here the two \"it\"s refer to different things. It is also a short fragment beside a long sentence (C1)."
+		},
+		{
+			"sentence": "`PendingComposer` listens for `pointerdown` in the capture phase and cleared `pendingComment` on any outside press.",
+			"rule": "Mixed tenses (\"listens\" and \"cleared\") make the sentence unclear. It also packs three code tokens into one sentence (H3)."
+		},
+		{
+			"sentence": "So the composer moved and you stayed in the comment tool.",
+			"rule": "words.md: no \"X. So Y.\" chains. Put the cause in a subordinate clause with its effect (row: \"The read misses. So the device asks the host.\")."
+		},
+		{
+			"sentence": "`CommentIdle.onPointerDown` switches to the select tool, and the tool's `onExit` drops the composer.",
+			"rule": "S3: two full clauses with their own subjects in one sentence. Write two sentences."
+		},
+		{
+			"sentence": "The dismiss listener now ignores presses inside the editor's `.tl-canvas`, so the tool can see the composer was open.",
+			"rule": "S3 (\", so\" joins two full clauses). Also words.md: don't personify code, since a tool doesn't \"see\". Say what the tool reads or what state it checks."
+		},
+		{
+			"sentence": "Right-click and middle-button or spacebar pans on the canvas no longer close the composer, because those presses don't reach the tool's `onPointerDown`.",
+			"rule": "S2/S4: the subject is long, and the mixed \"and\" and \"or\" list inside it is ambiguous (words.md: separate items that contain their own and/or). Name the actions plainly, then give the reason in a separate sentence."
+		},
+		{
+			"sentence": "Unit tests: the updated test in `comment-tool.test.ts` fails on `main`, where the second click re-places the composer.",
+			"rule": "words.md: use a colon only before a list or an example. S3: the colon joins two full clauses."
+		}
+	]
+}

@@ -1,0 +1,34 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 14,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "The standalone components in the commenting package could not use the shared icons for that reason, so they drew their own inline SVGs.",
+			"rule": "S3: two main clauses joined by \", so\". Write two sentences, or state the reason as a subordinate clause (P1)."
+		},
+		{
+			"sentence": "The icon looked up its URLs with a hook that fails when no provider exists.",
+			"rule": "G1: the trailing relative clause repeats what the error message in the previous sentence already says, so the reader would assume it."
+		},
+		{
+			"sentence": "These are the same URLs that `<Tldraw>` starts from.",
+			"rule": "words.md: \"starts from\" is a vague figurative verb. Say what `<Tldraw>` does with the URLs, for example \"uses as its defaults\"."
+		},
+		{
+			"sentence": "Now the commenting package can switch to the shared icons, and its users don't have to wrap anything in a provider.",
+			"rule": "S3: two full clauses joined by \", and\". Split into two sentences."
+		}
+	]
+}

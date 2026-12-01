@@ -1,0 +1,31 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 11,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "The `rename` op said it worked, but the frame kept its old name.",
+			"rule": "S3 (two full clauses joined with \", but\") and words.md: don't personify code (an op \"said\" something). Write \"The `rename` op returned success, but the frame kept its old name\" as two sentences."
+		},
+		{
+			"sentence": "It was telling the truth.",
+			"rule": "words.md: don't personify code (a tool \"tells the truth\"). The \"It\" is also ambiguous between `get_cluster_info` and the op, and this 5-word fragment sits next to 12 to 13 word sentences (C1)."
+		},
+		{
+			"sentence": "Frames keep their label in `props.name`, so a rename had no effect on them.",
+			"rule": "S3 and P1 (\"X, so Y\" with two full clauses). Use a subordinate clause or two sentences, such as \"A rename had no effect on frames because they keep their label in `props.name`.\""
+		}
+	]
+}

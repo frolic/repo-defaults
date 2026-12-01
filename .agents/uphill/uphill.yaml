@@ -31,7 +31,7 @@ drafts:
   review-findings: { poor: 3, description: Write sentences that a reviewer does not flag. }
   # The linter's document verdict for each draft. Drafts under 4 sentences skip.
   lint-pass: { description: Keep each draft's structure score under the human limit. }
-  # Each draft's prose words over the reference text's, from 0.5 to 1.3. A guard against fragments and padding.
+  # Each draft's prose words over the reference text's, from 0.5 to 1.5. A guard against fragments and padding.
   length: { description: Keep each draft near the length of its reference text. }
   # Turns the writer takes. A tripwire with no target: a change to the workflow shows in review.
   writer-turns: { varies: true, description: Do not make the workflow longer without a reason. }

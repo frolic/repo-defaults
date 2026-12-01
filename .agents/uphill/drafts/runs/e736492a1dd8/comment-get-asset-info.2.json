@@ -1,0 +1,22 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 8,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "If you don't pass an asset id, the function hashes the file contents to make one, so the same file always gets the same id.",
+			"rule": "S3: one main clause per sentence. \"X, so Y\" joins two full clauses. Split it, or turn the result into a subordinate clause (see P1)."
+		},
+		{
+			"sentence": "Assets that have no width and height, such as bookmarks, skip this check.",
+			"rule": "S2/S7: the subject carries a relative clause (\"Assets that have …\"), which makes it a rule for a class. Name the case directly, for example \"Bookmarks and other assets without a width and height skip this check.\""
+		}
+	]
+}

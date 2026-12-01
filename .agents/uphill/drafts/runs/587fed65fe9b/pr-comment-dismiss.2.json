@@ -1,0 +1,47 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 17,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "Pressing outside the composer cleared `pendingComment` in a `pointerdown` listener in `PendingComposer`.",
+			"rule": "H3: three code tokens in one sentence, and the listener sits inside a stacked 'in a … in …' phrase. Say first that a listener closed the composer, then name the symbols."
+		},
+		{
+			"sentence": "Then the same press reached `CommentIdle.onPointerDown`, and that started a new placement at the click point.",
+			"rule": "One reading only: 'that' points at a whole clause. Also S3: two full clauses joined with ', and'. Say 'which started' only if it has one antecedent, or write two sentences."
+		},
+		{
+			"sentence": "So the composer jumped to the click, and you stayed in the comment tool.",
+			"rule": "words.md 'X. So Y. So Z.' chain: the cause is a separate sentence starting with 'So'. Write it as a subordinate clause in the sentence with its effect. Also S3 (two clauses joined with ', and') and the figurative verb 'jumped'."
+		},
+		{
+			"sentence": "Clicks on the UI still close the composer, as they did before.",
+			"rule": "G1: 'as they did before' repeats what 'still' already says, so the reader loses nothing when it is deleted."
+		},
+		{
+			"sentence": "Click empty canvas elsewhere: the composer closes and the select tool is active.",
+			"rule": "S3 and words.md colon rule: the colon joins two full clauses and does not introduce a list or an example. Write 'Click empty canvas elsewhere to see the composer close and the select tool become active.' or use two sentences."
+		},
+		{
+			"sentence": "Pick the comment tool again: the draft text is restored.",
+			"rule": "S3 and words.md colon rule: the colon joins two full clauses and does not introduce a list or an example."
+		},
+		{
+			"sentence": "Unit tests: the updated test in `comment-tool.test.ts` fails on `main` (the second click re-places the composer)",
+			"rule": "S3 (colon between clauses), H4 (a parenthesis holding detail), and H5 (a long list item). Write 'The updated test in `comment-tool.test.ts` fails on `main` because the second click re-places the composer.'"
+		}
+	]
+}

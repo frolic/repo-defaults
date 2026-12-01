@@ -1,0 +1,35 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 12,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "Before, it said it had worked when it hadn't.",
+			"rule": "words.md: don't personify code, and make each \"it\" point at one thing. The first \"it\" could be the server or the op, and \"said\" is figurative. Write \"Before, it returned success even though the name did not change.\""
+		},
+		{
+			"sentence": "It only wrote text to `props.richText` and quietly skipped any shape without that prop.",
+			"rule": "words.md, One reading only: put \"only\" next to the word it changes. Here \"only\" should sit next to \"to `props.richText`\"."
+		},
+		{
+			"sentence": "The new name was thrown away, and the stamp was added anyway.",
+			"rule": "S3: one main clause per sentence. Two full clauses are joined with \", and\". Write two sentences, or make one a subordinate clause."
+		},
+		{
+			"sentence": "Any other shape without a label throws \"This shape cannot contain a text label\", the same error `duplicate` already gives.",
+			"rule": "S7: a class-rule subject starting with \"Any\". Also words.md, don't invent an actor: the shape doesn't throw, `update_shape` does. Write \"For any other shape without a label, `update_shape` now throws ...\"."
+		}
+	]
+}

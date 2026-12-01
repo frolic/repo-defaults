@@ -1,0 +1,26 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 10,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "CI is failing because of the `pnpm dedupe --check` step in the Checks workflow, and I opened https://github.com/tldraw/tldraw/pull/11400 to remove it.",
+			"rule": "S3: two full clauses joined by \", and\". Also the self-contained rule in words.md: it links to another repo's pull request, and the repo doesn't depend on that repo."
+		},
+		{
+			"sentence": "That is why it fails on every branch.",
+			"rule": "One reading only: \"That\" points at a whole preceding sentence, and \"it\" could be the check or the lockfile. Words.md also rejects the \"X. So Y.\" chain, which this sentence continues. Write the cause as a clause with its effect."
+		},
+		{
+			"sentence": "That costs some disk space and bundle size, but the code still runs correctly.",
+			"rule": "One reading only: \"That\" stands for a whole clause. Also S3: two main clauses joined by \", but\"."
+		}
+	]
+}

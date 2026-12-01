@@ -1,0 +1,22 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 12,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		false,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "On 2026-11-09 this turned every branch red in one of our other repos until someone committed a dedupe.",
+			"rule": "words.md: keep each repo self-contained. Don't name, link to, or quote another repo or project. Describe the use case instead, and justify the change by what it does, not where it came from. \"This\" also points at a whole clause rather than one thing (One reading only)."
+		}
+	]
+}

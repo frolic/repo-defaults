@@ -1,0 +1,26 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 14,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "Renaming a frame through the MCP server reported success, but the frame kept its old name.",
+			"rule": "S3: two full clauses joined by \", but\". Also, the act of renaming \"reported\" success, which gives an action an actor that does not exist. Say what the server returned."
+		},
+		{
+			"sentence": "It skipped shapes without that prop and didn't tell anyone.",
+			"rule": "words.md, made-up actor: \"tell anyone\" names no real recipient. Say what the action returned, for example \"and returned no error\". The sentence also ends on a bare verb phrase (S6)."
+		},
+		{
+			"sentence": "Frames store their label in `props.name` instead, so the rename never reached them.",
+			"rule": "S3 and P1: \", so\" joins two full clauses. \"Reached them\" is also a figurative verb in words.md. Write \"The rename never changed frames, because they store their label in `props.name`.\""
+		}
+	]
+}

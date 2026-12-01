@@ -1,0 +1,26 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 16,
+	"facts": [
+		true,
+		false,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "The worker sent none, and nothing reported the failure.",
+			"rule": "S3: one main clause per sentence. Two full clauses are joined with \", and\". Write two sentences, or make one clause subordinate."
+		},
+		{
+			"sentence": "Other sites that require a user agent should work too.",
+			"rule": "S2: keep the subject short. The subject holds a relative clause (\"that require a user agent\"). Also words.md, hedging: this is the second \"should\" in the paragraph, and the rule allows one hedge, \"may\"."
+		},
+		{
+			"sentence": "If it doesn't, images that go through resizing may still fail.",
+			"rule": "S2: keep the subject short. The subject holds a relative clause (\"that go through resizing\"). Name the thing in 1 to 3 words, for example \"resized images\"."
+		}
+	]
+}

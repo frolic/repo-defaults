@@ -1,0 +1,56 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 14,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "`NodeSqliteWrapper` supports both, so each template changes only its import and constructor.",
+			"rule": "S3: two full clauses joined with \", so\". Write two sentences, or put the cause in a subordinate clause."
+		},
+		{
+			"sentence": "I removed `better-sqlite3` and `@types/better-sqlite3` from both, and the `better-sqlite3: true` entry from `allowBuilds`.",
+			"rule": "words.md: package names are plain text, never in a code span (better-sqlite3 and @types/better-sqlite3 are packages)."
+		},
+		{
+			"sentence": "`NodeSqliteWrapper` and the sync docs still mention `better-sqlite3`, because the SDK still supports it.",
+			"rule": "words.md: package names are plain text, never in a code span."
+		},
+		{
+			"sentence": "Both templates used a native SQLite addon, `better-sqlite3`.",
+			"rule": "words.md: package names are plain text, never in a code span."
+		},
+		{
+			"sentence": "This PR switches the simple server and socket.io templates from `better-sqlite3` to Node's built-in `node:sqlite`.",
+			"rule": "words.md: better-sqlite3 is a package name and must be plain text. (`node:sqlite` is a module specifier and stays code.)"
+		},
+		{
+			"sentence": "The repo root allows `>=22.12.0`, but on 22.12 `node:sqlite` still needs `--experimental-sqlite`, and from 22.13 it works without a flag.",
+			"rule": "S3/S5: three clauses chained with \"but\" and \"and\" in one long sentence. Split it into separate sentences."
+		},
+		{
+			"sentence": "On every newer Node the flag would do nothing, and it would break if a later release drops it.",
+			"rule": "S3: two joined clauses. \"It\" is ambiguous (the flag or the dev script) (One reading only)."
+		},
+		{
+			"sentence": "I couldn't run Node 22.13 or 24 locally, so the warning behavior there comes from Node's docs.",
+			"rule": "S3 and P1: two clauses joined with \", so\". Write two sentences or use a subordinate clause."
+		},
+		{
+			"sentence": "The Node and socket.io sync server templates now use Node's built-in `node:sqlite` instead of `better-sqlite3`, so they no longer need a native module.",
+			"rule": "words.md: better-sqlite3 is a package name and must be plain text. S3: \", so\" joins two clauses."
+		}
+	]
+}

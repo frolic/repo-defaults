@@ -1,0 +1,51 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 11,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "You stayed in the comment tool, and the composer only moved.",
+			"rule": "S3: one main clause per sentence (two full clauses joined with \", and\")"
+		},
+		{
+			"sentence": "`CommentIdle.onPointerDown` switches to the select tool, and the tool's `onExit` drops the composer.",
+			"rule": "S3: one main clause per sentence (two full clauses joined with \", and\")"
+		},
+		{
+			"sentence": "That lets the tool see that a composer was open.",
+			"rule": "One reading only: \"That\" points at a whole clause, not one thing. Also words.md: don't personify code (\"lets the tool see\"). Say what the code does, for example that the tool keeps the composer state until the press reaches it."
+		},
+		{
+			"sentence": "Right-click and middle-button or spacebar pans on the canvas no longer close the composer, because those presses don't reach `onPointerDown` in the tool.",
+			"rule": "S2/S4: the subject is long and the weight comes before the verb. One reading only: \"Right-click and middle-button or spacebar pans\" can be read two ways. Split the list into separate items."
+		},
+		{
+			"sentence": "It doesn't select a shape under the pointer or clear the selection.",
+			"rule": "G1: \"under the pointer\" is a detail the reader assumes, because a click selects the shape at the pointer."
+		},
+		{
+			"sentence": "Click empty canvas elsewhere: the composer closes and the select tool is active.",
+			"rule": "S3 and words.md colon rule: a colon joins two full clauses and does not introduce a list or example. Write two sentences."
+		},
+		{
+			"sentence": "Pick the comment tool again: the draft text is restored.",
+			"rule": "S3 and words.md colon rule: a colon joins two full clauses and does not introduce a list or example. Write two sentences."
+		},
+		{
+			"sentence": "Unit tests: the updated test in `comment-tool.test.ts` fails on `main` (the second click re-places the composer)",
+			"rule": "H4: side detail in parentheses. Also the colon rule and H3 (dense code tokens). Write a sentence such as \"The updated test in `comment-tool.test.ts` fails on `main` because the second click re-places the composer.\""
+		}
+	]
+}

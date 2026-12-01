@@ -1,0 +1,13 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 16,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": []
+}

@@ -1,0 +1,26 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 22,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		false,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "This happened in a private repo on 2026-11-09.",
+			"rule": "words.md: keep each repo self-contained and justify a change by what it does, not where it came from. This points to an outside private repo as the source. \"This\" also stands for the whole previous sentence, which breaks \"One reading only\"."
+		},
+		{
+			"sentence": "This happens after a clean merge of two branches, after a commit made with `--no-verify`, or after an edit on the web.",
+			"rule": "words.md, One reading only: \"This\" points at a whole clause (\"some duplicates can still get in\") instead of one thing. The sentence is also a forced list of three. Write \"Duplicates can get in after ...\" to name the subject."
+		}
+	]
+}

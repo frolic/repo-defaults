@@ -1,0 +1,32 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 12,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "It sanitizes room ids before they become file names, which keeps a room id from reaching a path outside `.rooms`.",
+			"rule": "words.md: \"which\" refers to a whole clause (One reading only). Also S3/G1: the trailing purpose clause states what the reader already assumes from \"sanitizes\"."
+		},
+		{
+			"sentence": "You have no native module to install or compile, because the server uses the `node:sqlite` module built into Node.js.",
+			"rule": "G1/deletion test: the participle \"built into Node.js\" is the reason no install is needed, but the sentence also states the fact twice (no native module, uses built-in module). Reword to say it plainly, e.g. \"The server uses the `node:sqlite` module in Node.js, so nothing needs installing.\""
+		},
+		{
+			"sentence": "The server needs Node.js 22.13 or later, and on 22.12 you have to start it with the `--experimental-sqlite` flag.",
+			"rule": "S3: two full clauses joined by \", and\"; also contradicts itself (22.13 or later needed, then 22.12 works with a flag), which makes the reading unclear."
+		},
+		{
+			"sentence": "Node.js 22 and 24 also print a one-time ExperimentalWarning when the server starts, and you can ignore it.",
+			"rule": "S3: two main clauses joined by \", and\". Also G1: \"one-time\" and \"you can ignore it\" are details the reader can assume or that add only filler."
+		}
+	]
+}

@@ -1,0 +1,22 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 8,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "If you don't pass an asset id, the function makes one from a hash of the file contents, so the same file always gets the same id.",
+			"rule": "S3: one main clause per sentence. The \"X, so Y\" pattern joins two full clauses. Write two sentences, or make the result a subordinate clause (P1)."
+		},
+		{
+			"sentence": "@throws If the asset has a width or height that is not a finite positive number, for example an audio-only video file.",
+			"rule": "One reading only: \"for example an audio-only video file\" follows \"number\", but a file is not a number. Say that the width or height is 0 or NaN, for example for an audio-only video file."
+		}
+	]
+}

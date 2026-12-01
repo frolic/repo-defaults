@@ -1,0 +1,30 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 9,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "I found the cause and opened https://github.com/tldraw/tldraw/pull/11400 to fix it.",
+			"rule": "H1: the first sentence says who did what instead of what the change does, and it links to a PR. Keep the description blameless and neutral (words.md)."
+		},
+		{
+			"sentence": "The `pnpm dedupe --check` step in the Checks workflow fails on lockfiles nobody changed.",
+			"rule": "S2 and H2: the subject is long and puts a code token before any plain context."
+		},
+		{
+			"sentence": "When a new npm release clears `minimumReleaseAge`, the check can try to collapse versions in an unchanged lockfile.",
+			"rule": "words.md hedging and figurative verb: \"can try to\" is a hedge (use \"may\" at most), and \"clears\" is figurative for \"passes\" or \"becomes older than\"."
+		},
+		{
+			"sentence": "They cost disk space and bundle size, but they don't break anything.",
+			"rule": "S3: two full clauses joined with \", but\". Write two sentences."
+		}
+	]
+}

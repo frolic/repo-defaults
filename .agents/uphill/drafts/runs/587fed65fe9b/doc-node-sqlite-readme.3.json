@@ -1,0 +1,20 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 12,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "This keeps a room id from reaching a path outside `.rooms`.",
+			"rule": "One reading only: \"This\" points at the whole previous sentence instead of one thing. Name the subject, for example \"The replacement keeps a room id from reaching a path outside `.rooms`.\""
+		}
+	]
+}

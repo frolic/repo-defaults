@@ -1,0 +1,32 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 14,
+	"facts": [
+		true,
+		false,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "I found this while working on the ChatGPT/Codex plugin.",
+			"rule": "words.md: keep each repo self-contained. Don't name another project, and justify a change by what it does, not by where it came from."
+		},
+		{
+			"sentence": "Its sandboxed view loads images only from tldraw's own hosts.",
+			"rule": "words.md: keep each repo self-contained. This describes the other project's internals and explains the change by its origin."
+		},
+		{
+			"sentence": "There, a failed copy looked like a missing preview.",
+			"rule": "words.md: justify a change by what it does, not by where it came from. This sentence only continues the other project's story."
+		}
+	]
+}

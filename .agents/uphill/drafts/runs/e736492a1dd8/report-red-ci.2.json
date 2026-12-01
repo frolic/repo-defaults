@@ -1,0 +1,26 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 12,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "Every branch fails CI because of the dedupe check.",
+			"rule": "S7: the subject \"Every branch\" states a rule for a whole class, where a sentence about what happens in a specific case would do."
+		},
+		{
+			"sentence": "I opened https://github.com/tldraw/tldraw/pull/11400 to remove that step from the Checks workflow.",
+			"rule": "words.md, keep each repo self-contained: don't link to or name another repo or PR, and say what the change does instead of where it came from."
+		},
+		{
+			"sentence": "Because of that, it can fail when nobody changed the lockfile.",
+			"rule": "One reading only: \"that\" points at a whole clause, and the sentence is a cause-then-result chain (P1). Write the cause as a clause in the same sentence as its effect."
+		}
+	]
+}

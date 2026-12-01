@@ -1,0 +1,35 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 17,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		false
+	],
+	"findings": [
+		{
+			"sentence": "I found this when a rename left `get_cluster_info` showing the old name, even after four tries.",
+			"rule": "words.md: justify a change by what it does, not by where it came from. This tells how the bug was found, not what the change does."
+		},
+		{
+			"sentence": "The action never wrote it, but it still stamped `agentEdit` and reported success.",
+			"rule": "S3: two full clauses joined by \"but\". Also, \"it\" points at both the label and the action."
+		},
+		{
+			"sentence": "Any other shape with no label throws \"This shape cannot contain a text label\", the same error `duplicate` gives.",
+			"rule": "S7: a generic \"any\" subject states a rule for a class. The sentence is also built oddly, because a shape \"with no label\" is not what throws. Say that `update_shape` throws when the shape can't hold a label."
+		},
+		{
+			"sentence": "The other renames a line and checks that it gets the error and is unchanged.",
+			"rule": "One reading only: \"it\" could mean the line or the op. Also S5/S3: two checks are chained in one clause."
+		}
+	]
+}

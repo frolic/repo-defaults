@@ -1,0 +1,30 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 14,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "Wikimedia rejects requests that come without a user agent, and tldraw's fetch sent none.",
+			"rule": "S3: two full clauses joined with \", and\" in one sentence; write two sentences."
+		},
+		{
+			"sentence": "So Wikipedia links got no preview image.",
+			"rule": "words.md: \"X. So Y.\" chain; write the cause as a subordinate clause in the same sentence as its effect."
+		},
+		{
+			"sentence": "Nothing reported the error, so the preview simply had no image.",
+			"rule": "S3 and P1: two clauses joined with \", so\"; also \"simply\" is filler."
+		},
+		{
+			"sentence": "Other sites that require a user agent should work too.",
+			"rule": "S2/S7: relative clause inside the subject; write it as a condition, such as \"If a site requires a user agent, the fetch should now work.\""
+		}
+	]
+}

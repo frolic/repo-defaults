@@ -1,0 +1,22 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 8,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "If you don't pass an asset id, the function makes one from a hash of the file contents, so the same file always gets the same id.",
+			"rule": "S3 (one main clause per sentence): the \"X, so Y\" form joins two full clauses. Write the reason or effect as its own sentence or a subordinate clause, for example \"…from a hash of the file contents, which gives the same file the same id every time\", or split it in two (P1)."
+		},
+		{
+			"sentence": "Assets without a width and height, such as bookmarks, skip the size check.",
+			"rule": "S2 and S4 (short subject, weight after the verb): the subject is 10 words long and the verb comes late. Write \"The size check skips assets without a width and height, such as bookmarks.\""
+		}
+	]
+}

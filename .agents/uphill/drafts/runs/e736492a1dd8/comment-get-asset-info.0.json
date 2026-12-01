@@ -1,0 +1,22 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 7,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "If you don't pass an asset id, the function makes one from a hash of the file contents, so the same file always gets the same id.",
+			"rule": "S3: two full clauses joined with \", so\" (the cause-and-result pattern P1 discourages). Make the second part a subordinate clause or a separate sentence, and the sentence is also over 25 words."
+		},
+		{
+			"sentence": "The editor that provides the asset utils.",
+			"rule": "G1 (deletion test): the relative clause \"that provides the asset utils\" repeats what the reader already knows from the description above. \"The editor.\" is enough."
+		}
+	]
+}

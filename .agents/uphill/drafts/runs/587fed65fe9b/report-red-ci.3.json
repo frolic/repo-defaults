@@ -1,0 +1,34 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 12,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "I found the cause and opened a PR that removes the failing step: https://github.com/tldraw/tldraw/pull/11400",
+			"rule": "H1 (first sentence is long and joins two actions), S3 (colon before a link joins two clauses), and S2/G1 (the relative clause 'that removes the failing step' on 'a PR' adds detail the reader would assume from the link)"
+		},
+		{
+			"sentence": "Because it resolves version ranges against the registry again, it can fail even if nobody touched the lockfile.",
+			"rule": "words.md: made-up actor ('nobody touched the lockfile' describes nobody); S5/S1 (the main verb comes after the long leading 'Because' clause)"
+		},
+		{
+			"sentence": "When a new npm release clears `minimumReleaseAge`, the check wants to collapse versions in the lockfile as it stands.",
+			"rule": "words.md: personifies code ('the check wants'); figurative phrase 'as it stands'; also fails the deletion test, since 'in the lockfile as it stands' adds nothing the reader would not assume"
+		},
+		{
+			"sentence": "After the PR merges, duplicates that land without a resolving install will stay until the next install writes the lockfile.",
+			"rule": "words.md: figurative verb 'land' (use 'are added' or 'appear'); S7 (relative clause in a generic subject 'duplicates that land…'); S2 (relative clause in subject)"
+		},
+		{
+			"sentence": "They cost disk space and bundle size, but they don't break anything.",
+			"rule": "S3 (two full clauses joined with 'but'); 'They' refers loosely to the duplicates after a long sentence (One reading only)"
+		}
+	]
+}

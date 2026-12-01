@@ -1,0 +1,51 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 11,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "Pressing outside the composer cleared `pendingComment` in the capture-phase `pointerdown` listener of `PendingComposer`.",
+			"rule": "H3: three code tokens in one sentence, and S2: the subject \"Pressing outside the composer\" is four words long. Describe the behaviour, then name the listener in the code changes."
+		},
+		{
+			"sentence": "That started a new placement at the click point.",
+			"rule": "One reading only: \"That\" points at the whole previous clause, not one thing."
+		},
+		{
+			"sentence": "`CommentIdle.onPointerDown` does the switch, and the tool's `onExit` drops the composer.",
+			"rule": "S3: two full clauses in one sentence. Write two sentences."
+		},
+		{
+			"sentence": "The dismiss listener skips presses inside the editor's `.tl-canvas` so the tool can see the composer was open.",
+			"rule": "words.md: personifies code (\"the tool can see\"). Say what the tool checks, for example that the composer is open."
+		},
+		{
+			"sentence": "Right-click and middle-button or spacebar pans on the canvas no longer close the composer.",
+			"rule": "S2: long subject, and One reading only: \"Right-click and middle-button or spacebar pans\" can be read two ways. Put the condition after the verb."
+		},
+		{
+			"sentence": "Click empty canvas elsewhere: the composer closes and the select tool is active.",
+			"rule": "S3 and words.md: a colon before a full clause, not before a list or an example. Write two sentences or use \"to\" or \"and\"."
+		},
+		{
+			"sentence": "Pick the comment tool again: the draft text is restored.",
+			"rule": "S3 and words.md: a colon before a full clause, not before a list or an example."
+		},
+		{
+			"sentence": "Unit tests: the updated test in `comment-tool.test.ts` fails on `main` (the second click re-places the composer)",
+			"rule": "S3: a colon between two clauses, and H4: a parenthesis that holds side detail. Give the detail its own sentence."
+		}
+	]
+}

@@ -1,0 +1,26 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 22,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "The standalone components in `@tldraw/commenting` render without one, like `CommentsList`, `SendButton` and `ReactionPicker`.",
+			"rule": "words.md: the scoped package name `@tldraw/commenting` is in a code span and should be plain text; the list of three items is also missing the comma before \"and\" (`SendButton`, and `ReactionPicker`)."
+		},
+		{
+			"sentence": "It unblocks moving `@tldraw/commenting` off its inline icons without requiring a provider for its standalone components.",
+			"rule": "words.md: the scoped package name is in a code span and should be plain text; \"unblocks\" is also a figurative verb, so say what the hook allows or lets the package do."
+		}
+	]
+}

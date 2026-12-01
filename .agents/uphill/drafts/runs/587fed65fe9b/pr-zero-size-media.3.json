@@ -1,0 +1,40 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 12,
+	"facts": [
+		true,
+		true,
+		true,
+		false,
+		true,
+		true,
+		true,
+		true,
+		true,
+		false,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "Audio-only .webm, .mp4, and .mov files have no video track, so the browser reports a size of 0×0.",
+			"rule": "S3: two full clauses joined by \", so\". Write a subordinate clause or two sentences (P1)."
+		},
+		{
+			"sentence": "We didn't catch decode failures, and we pointed the shape at the new asset before the upload finished.",
+			"rule": "S3: two full clauses side by side. Split into two sentences."
+		},
+		{
+			"sentence": "`video/webm` is an allowed type, and the file only lacks a video track.",
+			"rule": "S3: two full clauses joined by \"and\". Also \"only\" is not next to the word it changes (One reading only): \"lacks only a video track\"."
+		},
+		{
+			"sentence": "It used to resolve `{ w: 0, h: 0 }` for audio-only files, and now it rejects.",
+			"rule": "S3: two full clauses joined by \"and now\". Write two sentences. The sentence also ends on a bare verb (S6)."
+		},
+		{
+			"sentence": "I added tests for dropping audio-only files and a zero-size image, for `createShapesForAssets` skipping an empty asset, and for replacing media with an audio-only file or after a failed upload.",
+			"rule": "S5: too long and has several parts. Also words.md list rule: an item contains its own \"and\"/\"or\", so separate the items with semicolons or reword. H3: dense with concrete tokens."
+		}
+	]
+}

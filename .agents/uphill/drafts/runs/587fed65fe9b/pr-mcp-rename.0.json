@@ -1,0 +1,31 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 15,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "It was correct, because nothing had changed.",
+			"rule": "One reading only: \"It\" could mean the tool, the old name, or the output. Name the thing, for example \"The tool was reporting the actual state, because nothing had changed.\""
+		},
+		{
+			"sentence": "The `update_shape` canvas action caused this.",
+			"rule": "One reading only: \"this\" points at a whole situation (the false success) and not at one thing. Say what it caused, for example \"The `update_shape` canvas action reported success without changing the name.\""
+		},
+		{
+			"sentence": "A line, an image, or any other shape with no label now throws \"This shape cannot contain a text label\".",
+			"rule": "S2 and S7: the subject is a long generic class (\"A line, an image, or any other shape with no label\") and reads like a rule for a class. Write the condition instead, for example \"If you rename a line, an image, or another shape without a label, `update_shape` now throws ...\""
+		}
+	]
+}

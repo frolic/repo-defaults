@@ -1,0 +1,26 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 20,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "The standalone components in `@tldraw/commenting` have no provider.",
+			"rule": "words.md: write package names as plain text, never in a code span (a scoped name in a code span is rejected by the prose checks)"
+		},
+		{
+			"sentence": "This affects `CommentsList`, `SendButton` and `ReactionPicker`.",
+			"rule": "words.md: put a comma before the `and` that ends a list of three or more items (also, \"This\" points at the whole previous clause instead of one thing)"
+		}
+	]
+}

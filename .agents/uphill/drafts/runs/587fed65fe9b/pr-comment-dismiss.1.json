@@ -1,0 +1,39 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 19,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "When you press the canvas with a composer open, `CommentIdle.onPointerDown` switches to the select tool, and the tool's `onExit` drops the composer.",
+			"rule": "S3: two full clauses with their own subjects and verbs are joined by \", and\". Write two sentences. It also packs two code tokens into one sentence (H3)."
+		},
+		{
+			"sentence": "The dismiss listener now skips presses inside `.tl-canvas`, which lets the tool see that a composer was open.",
+			"rule": "One reading only: \"which\" points at the whole clause, not one thing. It also personifies code (\"lets the tool see\"), and S3 applies. Name the mechanism, for example \"so `onPointerDown` can tell that a composer was open\"."
+		},
+		{
+			"sentence": "On the canvas, right-clicks and middle-button or spacebar pans no longer close the composer, because those presses never reach `onPointerDown`.",
+			"rule": "S2: the subject is long, \"right-clicks and middle-button or spacebar pans\", and it delays the verb. S3 also applies, because the reason is a second full clause. Split it or shorten the subject."
+		},
+		{
+			"sentence": "Click empty canvas elsewhere: the composer closes and the select tool is active.",
+			"rule": "Words: the colon goes only before a list or an example. S3: two clauses are joined by a colon. Write \"Click empty canvas elsewhere. The composer closes and the select tool becomes active.\""
+		},
+		{
+			"sentence": "Unit tests: the updated test in `comment-tool.test.ts` fails on `main` (the second click re-places the composer)",
+			"rule": "H4: a parenthesis holds side detail. H3: three code tokens in one line. S3: a colon joins two clauses. Put the detail in its own sentence."
+		}
+	]
+}

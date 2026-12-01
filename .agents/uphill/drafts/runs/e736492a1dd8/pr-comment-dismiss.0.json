@@ -1,0 +1,79 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 17,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "A click outside the composer cleared `pendingComment` through a capture-phase `pointerdown` listener in `PendingComposer`.",
+			"rule": "H3 (too many concrete tokens in one sentence); G1 (the deletion test: 'through a capture-phase listener in PendingComposer' is detail the reader can assume)"
+		},
+		{
+			"sentence": "Then the same click reached `CommentIdle.onPointerDown` and started a new placement at that point.",
+			"rule": "H3 (detail density); S3 (two clauses joined by 'and')"
+		},
+		{
+			"sentence": "The composer moved to the click, and you stayed in the comment tool.",
+			"rule": "S3 (two full clauses joined with a comma and 'and')"
+		},
+		{
+			"sentence": "`CommentIdle.onPointerDown` switches to the select tool, and the tool's `onExit` drops the composer.",
+			"rule": "S3 (two main clauses); H3 (two code tokens in one sentence)"
+		},
+		{
+			"sentence": "Your draft text is still kept in the draft store.",
+			"rule": "G1 (the reader assumes a draft is kept somewhere, and 'in the draft store' adds nothing); words.md ('still kept' is a vague passive)"
+		},
+		{
+			"sentence": "That lets the tool see that the composer was open.",
+			"rule": "words.md (\"That\" points at a whole clause, so it breaks 'One reading only'; 'lets the tool see' personifies the tool)"
+		},
+		{
+			"sentence": "Clicks on the UI or on comment pins still close the composer as before.",
+			"rule": "G1 (the trailing phrase 'as before' is assumed from 'still')"
+		},
+		{
+			"sentence": "Pins render through `EditorPortal`, outside `.tl-canvas`.",
+			"rule": "S3/H3 (two code tokens, written as a bare fragment of explanation); words.md ('render through' is figurative)"
+		},
+		{
+			"sentence": "The dismissing click is consumed, so it doesn't select a shape under the pointer or clear the selection.",
+			"rule": "S3 (two clauses joined by ', so'); P1 (cause and result stated as 'X, so Y'); words.md ('consumed' is figurative)"
+		},
+		{
+			"sentence": "Right-click and middle-button or spacebar pans on the canvas no longer close the composer.",
+			"rule": "S2 (a long subject of 4 or more words before the verb); words.md (the 'and' and 'or' in one list item leave the items unclear)"
+		},
+		{
+			"sentence": "Those presses don't reach the tool's `onPointerDown`.",
+			"rule": "words.md ('reach' is figurative, and 'Those presses' names no clear antecedent); C1 (a short sentence after a longer one)"
+		},
+		{
+			"sentence": "Unit tests: the updated test in `comment-tool.test.ts` fails on `main` (the second click re-places the composer)",
+			"rule": "H4 (a parenthesis that holds side detail); words.md (use a colon only before a list or an example)"
+		},
+		{
+			"sentence": "Click empty canvas elsewhere: the composer closes and the select tool is active.",
+			"rule": "S3 (a colon joining two full clauses); words.md (a colon is only for a list or an example)"
+		},
+		{
+			"sentence": "Clicking the canvas while writing a new comment now cancels it and returns to the select tool, instead of moving the comment.",
+			"rule": "S5 (a long sentence with several parts); S2 (a long gerund subject)"
+		},
+		{
+			"sentence": "Clicking the canvas while you write a comment now closes the composer instead of moving it.",
+			"rule": "S2 (a subject of 4 or more words before the main verb); H1 (a first sentence longer than the human median)"
+		}
+	]
+}

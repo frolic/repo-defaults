@@ -1,0 +1,28 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 24,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		false,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "The server turns any character that isn't a letter, digit, underscore, or hyphen into an underscore, so a room id can't point outside `.rooms`.",
+			"rule": "S3 (two full clauses joined by \", so\"; write two sentences or make the reason a subordinate clause, such as \"so that\" or \"to keep room ids inside `.rooms`\"). It is also long with four parts (S5), and its second clause has a generic \"a room id\" subject (S7)."
+		},
+		{
+			"sentence": "Node.js 22 and 24 print an `ExperimentalWarning` once at startup, and you can ignore it.",
+			"rule": "S3 (two full clauses joined by \", and\"; split them into two sentences, or state the condition with an \"if\" clause)."
+		},
+		{
+			"sentence": "The server closes a room's database when the last client leaves, and it opens the file again when someone rejoins.",
+			"rule": "S3 (two full clauses joined by \", and\"; write two sentences)."
+		}
+	]
+}

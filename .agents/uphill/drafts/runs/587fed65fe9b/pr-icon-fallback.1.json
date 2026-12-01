@@ -1,0 +1,30 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 16,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "The standalone components in `@tldraw/commenting` render this icon, including `CommentsList`, `SendButton` and `ReactionPicker`.",
+			"rule": "words.md: write package names as plain text, never in a code span (`@tldraw/commenting` should be tldraw/commenting in plain text, or the package's short name)."
+		},
+		{
+			"sentence": "The standalone components in `@tldraw/commenting` render this icon, including `CommentsList`, `SendButton` and `ReactionPicker`.",
+			"rule": "words.md: put a comma before the `and` that ends a list of three or more items (`SendButton`, and `ReactionPicker`)."
+		},
+		{
+			"sentence": "This unblocks moving `@tldraw/commenting` off its inline icons without requiring a provider for its standalone components.",
+			"rule": "words.md: write package names as plain text, never in a code span."
+		}
+	]
+}

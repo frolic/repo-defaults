@@ -1,0 +1,39 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 10,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "Before, the `rename` op in `apply_ops` said it succeeded, but the frame kept its old name.",
+			"rule": "S3: one main clause per sentence. Two full clauses are joined with \", but\". Split them, or write \"the op reported success, yet the frame kept its old name\" as separate sentences."
+		},
+		{
+			"sentence": "We tried four times and `get_cluster_info` still returned the old name, because that was the true data.",
+			"rule": "Words: justify a change by what it does, not by where it came from. This tells the story of the debugging attempts instead of stating a fact. It also joins two clauses with \"and\" and a reason (S3), and \"that was the true data\" uses \"that\" for a whole clause and adds a detail the reader would assume."
+		},
+		{
+			"sentence": "Because of that, the rename had nothing to change.",
+			"rule": "One reading only: \"that\" points at a whole clause (the previous two sentences) instead of one thing. Also the \"X. So Y.\" chain pattern. Put the cause in the same sentence as its effect."
+		},
+		{
+			"sentence": "A rename of a line or an image, or a `place` with `text` on one, now returns an op error and not a false success.",
+			"rule": "S7: generic \"A …\" subject that states a rule for a class. Also \"on one\" has no clear antecedent, and \"not\" is not next to the word it changes (write \"returns an op error instead of a false success\")."
+		},
+		{
+			"sentence": "A renamed frame now shows its new name on the canvas and in `get_cluster_info`.",
+			"rule": "G1 and S7: restates the opening sentence, so the reader loses nothing if it is deleted. It also has a generic \"A …\" subject."
+		}
+	]
+}

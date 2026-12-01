@@ -1,0 +1,80 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 17,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "Both templates used `better-sqlite3`, which is a native addon.",
+			"rule": "G1 / deletion test: the appositive 'which is a native addon' is the point, but 'native addon' is repeated in the title as 'native module'; also words.md: call each thing by one name everywhere (native module vs native addon)"
+		},
+		{
+			"sentence": "The Node sync starters no longer need a native module.",
+			"rule": "One reading only: call each thing by one name everywhere (native module here, native addon in 'Before')"
+		},
+		{
+			"sentence": "I removed `better-sqlite3` and its types from both templates. I also removed its entry from `allowBuilds`.",
+			"rule": "H3/words.md: 'its entry' is unclear; and the pair of short sentences is better joined (C1 rhythm). Minor: 'allowBuilds' is introduced without context after the earlier 'install script in pnpm-workspace.yaml'"
+		},
+		{
+			"sentence": "Nothing else in the repo used it.",
+			"rule": "C1: short sentence next to long sentences; also G1 (reader can assume once removed)"
+		},
+		{
+			"sentence": "`NodeSqliteWrapper` and the sync docs still mention `better-sqlite3` because the SDK still supports it.",
+			"rule": "S3/P1: reason clause is fine, but 'it' is ambiguous between `better-sqlite3` and the wrapper (One reading only)"
+		},
+		{
+			"sentence": "On every newer Node the flag would do nothing, and it would break the scripts if a later release dropped it.",
+			"rule": "S3: two full clauses joined with 'and'; 'it' points at two different things (the flag and the release), One reading only"
+		},
+		{
+			"sentence": "I didn't suppress it, because `--no-warnings` or a `process.emitWarning` override would also hide unrelated warnings in a starter that people copy.",
+			"rule": "words.md: made-up actor ('a starter that people copy'); S2/S7 relative clause; G1 deletion test"
+		},
+		{
+			"sentence": "Each template needs only a new import and constructor.",
+			"rule": "S7: a subject starting with 'Each' states a rule for a class; also 'only' placement (One reading only)"
+		},
+		{
+			"sentence": "The READMEs say the warning is expected and safe to ignore.",
+			"rule": "G1: 'and safe to ignore' is the detail the reader would assume from 'expected'"
+		},
+		{
+			"sentence": "Node 26 doesn't print it.",
+			"rule": "C1: short sentence after long sentences; 'it' reference is distant (One reading only)"
+		},
+		{
+			"sentence": "I couldn't run Node 22.13 or 24 locally, so the warning behavior there comes from Node's docs.",
+			"rule": "S3: 'X, so Y' with two full clauses; P1 state cause as a subordinate clause"
+		},
+		{
+			"sentence": "It pushed a page record, got `commit`, then after a server restart reconnected and found the page in the connect hydrate.",
+			"rule": "words.md: unclear reference of 'It' (the client vs. the throwaway client); 'the connect hydrate' is an unexplained name; H3 detail density"
+		},
+		{
+			"sentence": "I ran steps 1–4 for both templates on Node 26 with a small throwaway client (raw WebSocket for the simple server, socket.io-client for the other).",
+			"rule": "H4: side detail in parentheses; S5 long sentence"
+		},
+		{
+			"sentence": "Connect a client (or `pnpm dev`), draw something, and check that `.rooms/<roomId>.db` gets created.",
+			"rule": "H4: parenthesis holding a concrete token"
+		},
+		{
+			"sentence": "They require Node.js 22.13 or later.",
+			"rule": "One reading only: 'They' could refer to the templates or the release notes; also C1 short sentence"
+		}
+	]
+}

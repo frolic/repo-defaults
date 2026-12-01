@@ -1,0 +1,38 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 10,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		false,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "The check looks up version ranges in the registry again, so it can fail when nobody touched the lockfile.",
+			"rule": "S3: two full clauses joined with \"so\". Write two sentences, or make the cause a subordinate clause."
+		},
+		{
+			"sentence": "A new npm release that clears `minimumReleaseAge` can collapse versions in an unchanged lockfile.",
+			"rule": "S7: a generic \"A ... that ...\" subject with a relative clause states a rule for a class. Say what happens in the specific case."
+		},
+		{
+			"sentence": "Every branch then fails until someone commits a dedupe.",
+			"rule": "S7: a generic \"Every\" subject. \"Someone commits a dedupe\" is also a made-up actor (words.md: don't invent an actor). Name the real fix, such as \"until the lockfile is deduped\"."
+		},
+		{
+			"sentence": "This happened in November in one of our repos.",
+			"rule": "words.md: keep each repo self-contained and justify a change by what it does, not where it came from. This points to another repo. \"This\" also refers to a whole preceding clause (One reading only)."
+		},
+		{
+			"sentence": "Duplicates can still get in without an install, for example from a clean merge of two branches, a commit with `--no-verify`, or an edit on the web.",
+			"rule": "S5: 28 words with three or more comma-separated parts. Split it, and use a literal verb instead of \"get in\"."
+		}
+	]
+}

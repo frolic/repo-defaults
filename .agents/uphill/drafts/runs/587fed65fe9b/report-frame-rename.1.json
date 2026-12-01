@@ -1,0 +1,18 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 7,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "Shapes with no label throw \"This shape cannot contain a text label\", the same error `duplicate` already gives.",
+			"rule": "S7 (states a rule for a whole class of shapes instead of what happens in a case) and words.md, \"Don't personify code\" and \"Say what a thing does with its own verb\": shapes don't throw, `update_shape` does. Write \"If a shape has no label, `update_shape` throws ...\". S3 also applies, because the appositive after the comma adds a second clause."
+		}
+	]
+}

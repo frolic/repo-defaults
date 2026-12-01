@@ -1,0 +1,28 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 13,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "A .webm file with no video track reports a size of 0×0, and we built a video asset from that size.",
+			"rule": "S3 One main clause per sentence: two full clauses are joined with \", and\". Write two sentences, or make the second a subordinate clause."
+		},
+		{
+			"sentence": "`MediaHelpers.getVideoSize` now rejects when the video has no dimensions, and `getAssetInfo` rejects any asset whose width or height isn't a positive number.",
+			"rule": "S3 One main clause per sentence (two functions, each with its own clause, joined by \", and\"), and S5, because the sentence is long and dense with code tokens (H3)."
+		}
+	]
+}

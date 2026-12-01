@@ -1,0 +1,15 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 5,
+	"facts": [
+		true,
+		false
+	],
+	"findings": [
+		{
+			"sentence": "// Wikimedia and some other hosts answer 403 if an image request has no user agent.",
+			"rule": "Naming another project or site that the repo does not depend on (\"Keep each repo self-contained\"). Describe the use case instead, such as \"some hosts answer 403 if an image request has no user agent\"."
+		}
+	]
+}

@@ -1,0 +1,31 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 15,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "`get_cluster_info` was correct, because it returned the data as it really was.",
+			"rule": "G1: \"as it really was\" adds nothing the reader wouldn't assume, since a correct read returns the real data. It is also a filler reason."
+		},
+		{
+			"sentence": "It wrote text only to `props.richText`, and it skipped shapes without that prop and raised no error.",
+			"rule": "S3: several full clauses are joined in one sentence. Split it, for example: \"It wrote text only to `props.richText`. It skipped shapes without that prop and raised no error.\""
+		},
+		{
+			"sentence": "Renaming a frame through the MCP server did nothing, yet the server reported success.",
+			"rule": "S3: two full clauses are joined with \", yet\". Write two sentences."
+		}
+	]
+}

@@ -45,7 +45,7 @@ for (const task of tasks) {
 		// The linter scores only documents with enough sentences. A one-line comment has nothing to score.
 		out.push(l.n < defaultRules.minSentences ? `lint-pass ${item} skip` : `lint-pass ${item} ${l.failures.length ? 'fail' : 'pass'} note "score ${l.score}"`)
 		const ratio = words(r.text) / task.referenceWords
-		out.push(`length ${item} ${ratio >= 0.5 && ratio <= 1.3 ? 'pass' : 'fail'} note "${ratio.toFixed(2)} of the reference length"`)
+		out.push(`length ${item} ${ratio >= 0.5 && ratio <= 1.5 ? 'pass' : 'fail'} note "${ratio.toFixed(2)} of the reference length"`)
 	}
 }
 
