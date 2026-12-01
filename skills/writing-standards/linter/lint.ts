@@ -3,14 +3,17 @@
 // lint.js is this file bundled with compromise, so the skill runs with Node alone. Rebuild it with
 // `pnpm build:lint` after a change here; test/writingStandards.test.ts fails when it is stale.
 // Rule book: ../rulebook.md. Limits: rules.json, set from the tldraw docs at the end of 2025 and the 2024 PRs.
+// The agent model: model.json, trained by train.ts on train/*.json. See ../improving.md.
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import nlp from 'compromise'
 // The build inlines the limits, so lint.mjs runs on its own after a download.
 import limits from './rules.json' with { type: 'json' }
+import trained from './model.json' with { type: 'json' }
 
 export const defaultRules = limits as Rules
+export const defaultModel = trained as Model
 
 export interface Rules {
 	minSentences: number
@@ -21,16 +24,21 @@ export interface Rules {
 		firstSentenceMaxWords: number
 		denseDetailTokens: number
 	}
-	// Document score: mean of z-scores against the human baseline (2025 docs + 2024 PRs).
-	// direction 1 means higher is more agent-like. The threshold is the human 90th percentile.
-	score: {
-		metrics: Record<string, { mean: number; sd: number; direction: 1 | -1 }>
-		threshold: number
-	}
+	// The human mean of each document measure, printed next to the measure as a guide.
+	humanMeans: Record<string, number>
+}
+
+// A logistic regression over the features of a sentence. The limits are probabilities of agent text,
+// set so that 3% of held-out human sentences and 5% of held-out human documents go over them.
+export interface Model {
+	bias: number
+	weights: Record<string, number>
+	limits: { sentence: number; document: number }
 }
 
 export interface SentenceResult {
 	text: string
+	agent: number
 	words: number
 	verb: number | null
 	juxtaposed: boolean
@@ -100,6 +108,19 @@ const SUBORD = new Set([
 interface Tok {
 	w: string
 	pos: string
+}
+
+function fineOf(tags: string[], pos: string): string {
+	if (pos === 'VERB')
+		return tags.includes('PastTense')
+			? 'VBD'
+			: tags.includes('Gerund')
+				? 'VBG'
+				: tags.includes('Infinitive')
+					? 'VB'
+					: 'VBZ'
+	if (pos === 'NOUN') return tags.includes('Plural') ? 'NNS' : 'NN'
+	return pos
 }
 
 function posOf(tags: string[]): string {
@@ -273,13 +294,73 @@ function detailInParentheses(s: string): boolean {
 	return false
 }
 
-export function analyse(text: string, rules: Rules): SentenceResult {
+// ---------- agent model ----------
+// Features are tag n-grams, word n-grams, and shapes. Nouns, names, numbers, and code spans become their tag,
+// so the model learns how a sentence is built and which function words and verbs it uses, not its topic.
+const TOPIC = new Set(['NN', 'NNS', 'PROPN', 'NUM', 'CODE'])
+
+export function features(text: string, flags: string[]): string[] {
+	const prepared = text
+		.replace(/`[^`]*`/g, ' Codespan ')
+		.replace(/\*\*|__/g, '')
+		.replace(/^\[\w+\]\s*/, '')
+	const tags = ['<s>']
+	const words = ['<s>']
+	for (const term of nlp(prepared).terms().json() as {
+		terms: { text: string; tags: string[]; post: string }[]
+	}[]) {
+		const t = term.terms[0]!
+		const tag = t.text === 'Codespan' ? 'CODE' : fineOf(t.tags, posOf(t.tags))
+		tags.push(tag)
+		words.push(TOPIC.has(tag) ? tag : t.text.toLowerCase())
+		for (const ch of t.post.trim())
+			if (';:,—–()'.includes(ch)) {
+				tags.push(ch)
+				words.push(ch)
+			}
+	}
+	tags.push('</s>')
+	words.push('</s>')
+	const f = new Set<string>()
+	for (let i = 0; i < tags.length; i++) {
+		f.add(`p:${tags[i]}`)
+		if (i + 1 < tags.length) f.add(`pp:${tags[i]}_${tags[i + 1]}`)
+		if (i + 2 < tags.length) f.add(`ppp:${tags[i]}_${tags[i + 1]}_${tags[i + 2]}`)
+		f.add(`w:${words[i]}`)
+		if (i + 1 < words.length) f.add(`ww:${words[i]}_${words[i + 1]}`)
+	}
+	for (const flag of flags) f.add(`flag:${flag.split(' ')[0]}`)
+	const n = words.length - 2
+	f.add(`len:${n < 6 ? 0 : n < 11 ? 6 : n < 16 ? 11 : n < 21 ? 16 : n < 26 ? 21 : n < 36 ? 26 : 36}`)
+	f.add(`parts:${Math.min(breaks(text), 5)}`)
+	f.add(`concrete:${Math.min(concreteTokens(text), 5)}`)
+	const shapes: [string, RegExp][] = [
+		['boldlead', /^\*\*[^*]+\*\*/],
+		['bold', /\*\*/],
+		['arrow', /→|->/],
+		['emdash', /—/],
+		['endash', / – /],
+		['semicolon', /;/],
+		['symbol', /[~≈×Δ·]/],
+	]
+	for (const [name, re] of shapes) if (re.test(text)) f.add(`shape:${name}`)
+	return [...f]
+}
+
+export function agentProbability(feats: string[], model: Model): number {
+	let z = model.bias
+	for (const k of feats) z += model.weights[k] ?? 0
+	return 1 / (1 + Math.exp(-z))
+}
+
+export function analyse(text: string, rules: Rules, model: Model = defaultModel): SentenceResult {
 	const ts = tokens(text)
 	const words = ts.filter(isWord)
 	const { verb: v, start, subjectRelative, finite } = mainVerb(ts)
 	const wordIndex = (i: number) => ts.slice(0, i).filter(isWord).length
 	const r: SentenceResult = {
 		text,
+		agent: 0,
 		words: words.length,
 		verb: v === null ? null : wordIndex(v),
 		juxtaposed: false,
@@ -318,6 +399,8 @@ export function analyse(text: string, rules: Rules): SentenceResult {
 	if (concreteTokens(detail) >= R.denseDetailTokens)
 		r.flags.push('H3 dense detail')
 	if (detailInParentheses(text)) r.flags.push('H4 detail in parentheses')
+	r.agent = agentProbability(features(text, r.flags), model)
+	if (r.agent > model.limits.sentence) r.flags.push('M1 reads like agent prose')
 	return r
 }
 
@@ -332,9 +415,9 @@ function listItemWords(md: string, stripTemplate: boolean): number[] {
 		.map((x) => x.split(/\s+/).filter(Boolean).length)
 }
 
-export function lint(md: string, rules: Rules, stripTemplate = true) {
+export function lint(md: string, rules: Rules, stripTemplate = true, model: Model = defaultModel) {
 	const ss = proseSentences(md, stripTemplate)
-	const A = ss.map((s) => analyse(s, rules))
+	const A = ss.map((s) => analyse(s, rules, model))
 	const n = A.length
 	const pct = (p: string) =>
 		n ? (100 * A.filter((a) => a.flags.some((f) => f.startsWith(p))).length) / n : 0
@@ -365,13 +448,13 @@ export function lint(md: string, rules: Rules, stripTemplate = true) {
 	}
 	if (A[0] && A[0].words > rules.sentence.firstSentenceMaxWords)
 		A[0].flags.push('H1 long first sentence')
-	const zs = Object.entries(rules.score.metrics).map(
-		([k, m]) => (m.direction * (metrics[k]! - m.mean)) / m.sd
-	)
-	const score = round(zs.reduce((a, b) => a + b, 0) / zs.length)
+	// The score is the mean agent probability of the sentences, in percent.
+	const mean = n ? A.reduce((a, s) => a + s.agent, 0) / n : 0
+	const score = Math.round(100 * mean)
+	const limit = Math.round(100 * model.limits.document)
 	const failures: string[] = []
-	if (n >= rules.minSentences && score > rules.score.threshold)
-		failures.push(`structure score ${score} is above the human limit ${rules.score.threshold}`)
+	if (n >= rules.minSentences && mean > model.limits.document)
+		failures.push(`agent score ${score} is above the limit ${limit}`)
 	return { n, sentences: A, metrics, score, failures }
 }
 
@@ -431,12 +514,10 @@ if (isMain) {
 				print(`${String(i + 1).padStart(3)}  ${a.flags.join(', ')}\n     ${a.text.slice(0, 200)}`)
 		})
 		print(`\nDocument (${res.n} sentences)`)
-		for (const [k, v] of Object.entries(res.metrics)) {
-			const m = rules.score.metrics[k]
-			print(`  ${k}: ${v}  (human mean ${m?.mean})`)
-		}
+		for (const [k, v] of Object.entries(res.metrics))
+			print(`  ${k}: ${v}  (human mean ${rules.humanMeans[k]})`)
 		print(
-			`  score ${res.score} (limit ${rules.score.threshold}, human mean 0)  ${res.failures.length ? 'FAIL' : 'ok'}`
+			`  agent score ${res.score} (limit ${Math.round(100 * defaultModel.limits.document)})  ${res.failures.length ? 'FAIL' : 'ok'}`
 		)
 	}
 	process.exit(res.failures.length ? 1 : 0)

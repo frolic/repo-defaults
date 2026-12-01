@@ -57,11 +57,12 @@ tester.run('no-enum', plugin.rules['no-enum'], {
 tester.run('comment-structure', plugin.rules['comment-structure'], {
   valid: [
     '// Short comments are not scored.\nconst a = 1;',
+    // A human comment from tldraw's Editor.ts (2025).
     [
-      '// The cache keeps the last page the user opened.',
-      '// It drops the page when the user signs out.',
-      '// Reads go to the server when the cache is empty.',
-      '// The server sends the page and the cache stores it.',
+      '// In tldraw, events are sometimes handled by multiple components. For example, the shapes might',
+      '// have events, but the canvas handles events too. The way that the canvas handles events can',
+      '// interfere with the with the shapes event handlers - for example, it calls `.preventDefault()`',
+      '// on `pointerDown`, which also prevents `click` events from firing on the shapes.',
       'const a = 1;',
     ].join('\n'),
   ],

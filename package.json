@@ -36,7 +36,9 @@
     "vendor/humanlayer-skills/plugins",
     "!vendor/pstack/skills/statechart/scripts/test",
     "!skills/writing-standards/linter/corpus",
-    "!skills/writing-standards/linter/examples.json"
+    "!skills/writing-standards/linter/examples.json",
+    "!skills/writing-standards/linter/train",
+    "!skills/writing-standards/linter/train.ts"
   ],
   "bin": {
     "check-commit-message": "./dist/commitMessage.js",

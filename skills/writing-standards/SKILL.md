@@ -9,7 +9,7 @@ The goal is clear writing without the habits of agent prose. Agent prose differs
 
 - [words.md](words.md): rules for word choice, with a table of sentences to avoid.
 - [rulebook.md](rulebook.md): rules for sentence structure, with the human and agent rates they come from.
-- `linter/lint.mjs`: a structure linter for the rules it can check without a full parser.
+- `linter/lint.mjs`: a linter for the structure rules it can check without a full parser, and a model trained on human and agent prose.
 
 This skill lives in `skills/writing-standards/` of the public repo frolic/repo-defaults. If a file it names isn't next to this SKILL.md, download it from `https://raw.githubusercontent.com/frolic/repo-defaults/main/skills/writing-standards/` to a temporary folder, at the same path, and use that copy.
 
@@ -30,7 +30,7 @@ Follow words.md and these structure rules while you draft:
 
 ### 2. Lint
 
-The linter is the first check. It catches S1, S2 (relative-clause form), S3, S5, S7, H1 to H5, and C1. It is one file that needs only Node. Save the draft to a file and run:
+The linter is the first check. It catches S1, S2 (relative-clause form), S3, S5, S7, H1 to H5, C1, and M1, which flags sentences that read like agent prose. It is one file that needs only Node. Save the draft to a file and run:
 
 ```sh
 node ${CLAUDE_SKILL_DIR}/linter/lint.mjs path/to/draft.md
