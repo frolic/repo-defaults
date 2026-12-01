@@ -54,7 +54,7 @@ const rates = (name: string) => {
 const human = rates('human');
 const agent = rates('agent');
 
-test.each(['S1', 'S2', 'S3', 'S5', 'S7', 'H3', 'H4', 'M1'])(
+test.each(['S1', 'S2', 'S3', 'S5', 'S7', 'H3', 'H4'])(
   '%s flags agent sentences twice as often as human sentences',
   (id) => {
     expect(agent(id)).toBeGreaterThanOrEqual(2 * human(id));

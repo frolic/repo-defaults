@@ -135,16 +135,10 @@ Measured by: linter. Human: adjacent sentences differ in length by a median of 4
 
 Agents put 3-word fragments ("No backfill.") next to 30-word sentences. Write full, medium-length sentences. Do not fix the other rules by cutting everything into short fragments: that fails this rule.
 
-## M1 Read like a person
-
-Measured by: linter. Human: 2.4% of sentences. Agent: 75%.
-
-M1 is a trained model, not a single structure. It weighs tag patterns, function words, verbs, punctuation, and the other flags of the sentence. Nouns, names, numbers, and code spans count only as their tag, so the topic of a sentence does not change its score. A sentence with an M1 flag usually breaks several of the rules above at once. Fix those rules first, and then check the words against words.md.
-
 ## How the linter scores a document
 
-Per sentence, the linter flags S1, S2 (relative clause form), S3, S5, S7, H3, H4, and M1. The document score is the mean M1 probability of the sentences, from 0 to 100. The limit is the score of the 95th-percentile human document in cross-validation. Documents with fewer than 4 sentences are not scored. The linter also prints the document measures S1, S3, S5, H1 to H5, and C1 next to their human means, as a guide to what to fix.
+Per sentence, the linter flags S1, S2 (relative clause form), S3, S5, S7, H3, and H4. For each document it measures S1, S3, S5, H1 to H5 and C1. It turns each into a distance from the human average, in standard deviations, and takes the mean. The limit is the score of the 90th-percentile human document. Documents with fewer than 4 sentences are not scored.
 
-On the held-out corpus, the score gets 99% of 5-sentence passages and 96% of 3-sentence passages right. All 40 blocks of 40 sentences are right. Treat the score as advice, not as a CI gate.
+On the calibration set, 4% of human docs, 15% of 2024 PRs and 87% of 2026 agent-marked PRs score above the limit. Before the H2 to H5 measures, the agent rate was 68%. These numbers come from the same documents that set the baseline, so expect a higher false-positive rate on new text. Treat the score as advice, not as a CI gate.
 
 The linter uses part-of-speech tags from `compromise`, not a full parser. It finds the main verb in about 83% of sentences the same way a dependency parser (spaCy) does. Per-sentence flags are hints. The document score is more reliable than any single flag.

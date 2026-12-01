@@ -18,7 +18,7 @@ Include it as a copy committed at `repo-defaults/`, or as a git dependency. With
 - `tsconfig/strict.json`: strict compiler options.
 - `tsconfig/library.json`: `strict.json` plus declaration output, for a published library.
 - `src/oxc.ts`: `fmt` and `lint` settings for `vite.config.ts`.
-- `src/oxlint.ts`: six lint rules under `defaults/`: `comment-structure`, `import-extension`, `no-enum`, `optional-undefined`, `prefer-satisfies`, and `type-parameter-name`. `comment-structure` warns on a comment that scores as agent prose in the writing-standards linter.
+- `src/oxlint.ts`: six lint rules under `defaults/`: `comment-structure`, `import-extension`, `no-enum`, `optional-undefined`, `prefer-satisfies`, and `type-parameter-name`. `comment-structure` warns on a comment whose sentence structure scores as agent prose in the writing-standards linter.
 
 **Checks and commands**
 

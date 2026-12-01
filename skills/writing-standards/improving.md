@@ -33,17 +33,6 @@ Keep the corpus files as a fixed sample. If you replace them, measure every rule
 
 Run it before and after a change. Keep a change only if no metric gets worse.
 
-## Retraining the model
-
-`linter/train.ts` trains M1 and the document score from `linter/train/human.json` and `linter/train/agent.json`. Each holds documents as lists of sentences:
-
-- Human: tldraw/tldraw PRs opened in 2024 without an agent marker, and the tldraw docs, example READMEs, and example code comments at commit `366895a`.
-- Agent: tldraw-internal and tldraw/tldraw PRs from 2026 that an agent marked.
-
-The training set leaves out every sentence of the corpus files, and every PR that shares a sentence with them, so the corpus measures the model on text it has not seen. Some docs pages share a page with corpus sentences, so the human docs results are a little optimistic.
-
-To retrain, add documents to the training files, run `node skills/writing-standards/linter/train.ts`, then `pnpm build:lint`. Keep a new model only if the uphill metrics don't get worse. Don't add text that an agent may have written, such as `CONTEXT.md` or `CLAUDE.md` files, to the human file.
-
 ## Changing the limits
 
-`linter/rules.json` holds the per-sentence limits and the human mean of each document measure. `train.ts` sets the M1 and document limits in `linter/model.json` from cross-validation. The values come from the tldraw docs at commit `366895a` (31 December 2025) and from tldraw/tldraw PRs opened in 2024. To change a limit, measure it again on human text. Don't tune it against the draft you are checking. Rebuild `lint.mjs` after a change, because the bundle includes the limits.
+`linter/rules.json` holds the human baseline for each scored measure and the score limit. The values come from the tldraw docs at commit `366895a` (31 December 2025) and from tldraw/tldraw PRs opened in 2024. To change a limit, measure it again on human text. Don't tune it against the draft you are checking. Rebuild `lint.mjs` after a change, because the bundle includes the limits.

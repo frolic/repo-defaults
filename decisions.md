@@ -91,9 +91,3 @@ Choices made in this repo, with the options considered and the reason for each. 
 - **Options:** only the pass/fail gate in `test/writingStandards.test.ts`; continuous metrics with uphill.
 - **Trade-offs:** the gate shows whether a rule separates the corpus files by 2x, but not by how much, and not how often it flags human text. uphill adds a dev dependency and a config in `.agents/uphill/`.
 - **Chosen:** uphill, with the `linter` category in `.agents/uphill/uphill.yaml`. The metric script imports `lint.ts`, so a run takes about 2 seconds. Other categories can share the config.
-
-## The writing linter scores documents with a trained model
-
-- **Options:** hand-written structure rules and a z-score over document measures; a logistic regression trained on human and agent sentences.
-- **Trade-offs:** each hand rule is easy to explain, but together they got 81% of 5-sentence passages right. The model gets 99%, but its flags explain less, and it needs training data in the repo and a retrain when the data changes. Its word features could learn topics, so it sees nouns, names, numbers, and code spans only as their tags.
-- **Chosen:** the model, in `lint.ts` with its weights in `model.json`. The hand rules stay as per-sentence flags, because they say what to fix.

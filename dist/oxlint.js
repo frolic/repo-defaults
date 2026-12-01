@@ -250,7 +250,7 @@ const noEnum = {
 // JSDoc tags and their text aren't prose that the structure rules apply to.
 const jsdocTag = /^\s*@\w+/;
 /**
- * Reports a comment of four or more sentences whose agent score from the writing-standards
+ * Reports a comment of four or more sentences whose structure score from the writing-standards
  * linter is above the human limit. Consecutive line comments count as one comment. The score is
  * for the whole comment, because a flag on one sentence is only a hint.
  */
@@ -258,7 +258,7 @@ const commentStructure = {
     meta: {
         type: 'suggestion',
         messages: {
-            commentStructure: 'This comment reads like agent prose (agent score {{score}}). Rewrite it with the writing-standards skill.',
+            commentStructure: 'This comment reads like agent prose (structure score {{score}}). Rewrite it with the writing-standards skill.',
         },
     },
     create: (context) => ({
