@@ -22,7 +22,7 @@ The workflow has three passes. You follow every rule while you write. Then the l
 Follow words.md and these structure rules while you draft:
 
 - Put the verb in the first few words, after a short subject (S1, S2).
-- Write one main clause per sentence. Make a reason or a purpose a subordinate clause (S3, P1).
+- Write one main clause per sentence. Don't join two full clauses with ", so", ", and", a semicolon, a colon, or a dash. Write two sentences, or make the reason a "because" clause (S3, P1).
 - Put long objects and new information at the end (S4, S6).
 - Say what happens in a specific case, often with "if", not the rule for a class of things (S7).
 - Write from general to specific, so that the reader can stop at any point and still know the whole change (H1 to H5). Open with a short, plain sentence. Give plain context before the first API name, file, or number. Keep most sentences at the level of behaviour, keep side detail out of parentheses, and keep list items short.
