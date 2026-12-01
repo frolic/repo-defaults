@@ -130,6 +130,15 @@ function tokens(s: string): Tok[] {
 		out.push({ w: t.text, pos: posOf(t.tags) })
 		for (const ch of t.post.trim()) if (';:,—–'.includes(ch)) out.push({ w: ch, pos: 'PUNCT' })
 	}
+	// Report style starts with a verb that the tagger reads as a noun or an adjective: "Fixes a link", "Improved X".
+	// A noun right before an article, or a first word in -ed, is a verb there.
+	const first = out[0]
+	if (
+		first &&
+		/^[A-Z][a-z]+$/.test(first.w) &&
+		((first.pos === 'NOUN' && /^(a|an|the)$/i.test(out[1]?.w ?? '')) || (first.pos === 'ADJ' && /ed$/.test(first.w)))
+	)
+		first.pos = 'VERB'
 	return out
 }
 
@@ -150,7 +159,12 @@ function isFiniteVerb(ts: Tok[], i: number): boolean {
 const REL_PRON = new Set(['that', 'which', 'who'])
 
 // Main verb index, and whether a relative clause sits in front of it ("A method that needs X throws …").
-function mainVerb(ts: Tok[]): { verb: number | null; start: number; subjectRelative: boolean } {
+function mainVerb(ts: Tok[]): {
+	verb: number | null
+	start: number
+	subjectRelative: boolean
+	finite: boolean
+} {
 	let start = 0
 	// skip a leading subordinate clause, purpose clause, or prepositional phrase ("If X, …", "To X, …", "In X, …")
 	const first = ts.find(isWord)
@@ -191,11 +205,11 @@ function mainVerb(ts: Tok[]): { verb: number | null; start: number; subjectRelat
 			i = lexical
 			continue
 		}
-		return { verb: lexical, start, subjectRelative }
+		return { verb: lexical, start, subjectRelative, finite: true }
 	}
 	// imperative or report style: a VERB at the start
 	const v = ts.findIndex((t, i) => i >= start && t.pos === 'VERB')
-	return { verb: v >= 0 ? v : null, start, subjectRelative: false }
+	return { verb: v >= 0 ? v : null, start, subjectRelative: false, finite: false }
 }
 
 // An indefinite or universal determiner at the head of the subject ("A method …", "Each util …", "Any caller …")
@@ -225,13 +239,19 @@ function hasClause(ts: Tok[]): boolean {
 // Concrete tokens are the most specific level of detail: code spans, numbers, file paths, issue refs, and camelCase names.
 // They are found by their shape, not by a word list.
 export function concreteTokens(s: string): number {
-	const code = (s.match(/`[^`]+`/g) ?? []).length
-	const t = s.replace(/`[^`]*`/g, ' ')
-	const nums = (t.match(/\b\d[\d.,]*\b/g) ?? []).length
-	const paths = (t.match(/\b[\w-]+\.(ts|tsx|js|md|mdx|json|yml|css)\b|#\d+|\b\w+\/\w+/g) ?? [])
-		.length
-	const camel = (t.match(/\b[a-z]+[A-Z]\w*\b|\b[A-Z][a-z]+[A-Z]\w*\b/g) ?? []).length
-	return code + nums + paths + camel
+	// Each shape removes what it matches, so "Foo.tsx" or "#12" counts once, not as a path and a name or number.
+	let t = s
+	let count = 0
+	for (const shape of [
+		/`[^`]+`/g,
+		/\b[\w-]+\.(ts|tsx|js|md|mdx|json|yml|css)\b|#\d+|\b\w+\/\w+/g,
+		/\b[a-z]+[A-Z]\w*\b|\b[A-Z][a-z]+[A-Z]\w*\b/g,
+		/\b\d[\d.,]*\b/g,
+	]) {
+		count += (t.match(shape) ?? []).length
+		t = t.replace(shape, ' ')
+	}
+	return count
 }
 
 // Commas, semicolons, colons, dashes, and opening parentheses that break a sentence into parts.
@@ -256,7 +276,7 @@ function detailInParentheses(s: string): boolean {
 export function analyse(text: string, rules: Rules): SentenceResult {
 	const ts = tokens(text)
 	const words = ts.filter(isWord)
-	const { verb: v, start, subjectRelative } = mainVerb(ts)
+	const { verb: v, start, subjectRelative, finite } = mainVerb(ts)
 	const wordIndex = (i: number) => ts.slice(0, i).filter(isWord).length
 	const r: SentenceResult = {
 		text,
@@ -291,8 +311,12 @@ export function analyse(text: string, rules: Rules): SentenceResult {
 	if (r.juxtaposed) r.flags.push('S3 two main clauses')
 	if (r.words >= R.longSentenceWords && breaks(text) >= R.longSentenceBreaks)
 		r.flags.push('S5 long, many parts')
-	if (hasGenericSubject(ts, v)) r.flags.push('S7 generic subject')
-	if (concreteTokens(text) >= R.denseDetailTokens) r.flags.push('H3 dense detail')
+	// A noun phrase with no finite verb ("A name for debugging") labels a thing. It states no rule.
+	if (finite && hasGenericSubject(ts, v)) r.flags.push('S7 generic subject')
+	// A footnote marker ("[2] …") and the "(#123)" GitHub adds to a squashed PR title are not details.
+	const detail = text.replace(/^\[\w+\]\s*/, '').replace(/\s*\(#\d+\)\s*$/, '')
+	if (concreteTokens(detail) >= R.denseDetailTokens)
+		r.flags.push('H3 dense detail')
 	if (detailInParentheses(text)) r.flags.push('H4 detail in parentheses')
 	return r
 }

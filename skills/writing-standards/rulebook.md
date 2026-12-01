@@ -12,7 +12,7 @@ Measured by: linter. Human: the main verb is in the first 3 words in 55% of sent
 
 The reader learns what happens from the verb. Put a short subject (or no subject, for a command) in front of it, and put the detail after it.
 
-The per-sentence flag counts from the start of the main clause, so a leading "If X," or "To X," does not trigger it (see P1). The document score counts from the start of the sentence, as the human baseline does.
+The per-sentence flag counts from the start of the main clause, so a leading "If X," or "To X," does not trigger it (see P1). It flags a main verb after the eighth word: 1.3% of human sentences and 6.8% of agent sentences. The document score counts from the start of the sentence, as the human baseline does.
 
 - Before: A 429 on the typing indicator no longer blocks posting the reply.
 - After: The reply now posts even when the typing indicator gets a 429.
@@ -69,6 +69,8 @@ Agents write sentences like laws: "A method that needs X throws Y", "Each util t
 - Before: A method that needs a missing plugin throws an error that names the plugin.
 - After: If a method needs a plugin that is not installed, it throws an error.
 
+The per-sentence flag needs a finite main verb, so a label such as "A name for debugging" passes. It flags 1.6% of human sentences and 6.5% of agent sentences.
+
 Docs also use a generic subject to define a concept ("A zoom can occur when …"). That is fine now and then: this is a rate rule.
 
 ## G1 Leave out what the reader can assume
@@ -106,7 +108,7 @@ Say what changed and why it matters in plain words before you name the first API
 
 ## H3 Keep detail sparse
 
-Measured by: linter. Human documents: 2.9 concrete tokens per 100 words. Agent: 8.3. Sentences with 3 or more concrete tokens: human 3.0%, agent 19.8%.
+Measured by: linter. Human documents: 2.9 concrete tokens per 100 words. Agent: 8.3. Sentences with 3 or more concrete tokens: human 2.0%, agent 17.5%. A footnote marker ("[2]") and the "(#123)" that GitHub adds to a squashed PR title do not count. A token that has two shapes, such as `Foo.tsx`, counts once.
 
 Agents write every sentence at the most specific level. Keep most sentences at the level of behaviour and ideas. Put API names where the reader needs them, and leave the full list to the code changes section or the code.
 
