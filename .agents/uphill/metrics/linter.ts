@@ -28,6 +28,52 @@ for (const id of ['S1', 'S2', 'S3', 'S5', 'S7', 'H3', 'H4']) {
   out.push(`human-flag-rate ${id} ${human(id).toFixed(1)}`);
 }
 
+// Agent and human sentences with at least one flag.
+const anyFlag = (name: string) => corpus(name).filter((s) => flagIds(s).length > 0).length / 8;
+out.push(`sentence-catch agent ${anyFlag('agent').toFixed(1)}`);
+out.push(`sentence-catch human ${anyFlag('human').toFixed(1)}`);
+
+// Passages of 3 and 5 sentences: the percent that get the right verdict, over both corpus files.
+for (const size of [3, 5]) {
+  let right = 0;
+  let total = 0;
+  for (const name of ['human', 'agent']) {
+    const sentences = corpus(name);
+    for (let i = 0; i + size <= sentences.length; i += size) {
+      const failed = lint(sentences.slice(i, i + size).join(' '), { ...defaultRules, minSentences: 1 }).failures.length > 0;
+      if (failed === (name === 'agent')) right++;
+      total++;
+    }
+  }
+  out.push(`passage-accuracy "${size} sentences" ${((100 * right) / total).toFixed(1)}`);
+}
+
+// Drafts written with the skill, and the sentences a reviewer agent flagged in them. A flag on a sentence the
+// reviewer flagged is a catch. A flag on any other sentence is probably a false flag, though the reviewer can miss.
+type Reviewed = { draft: string; text: string; findings: string[] };
+const reviewed = JSON.parse(
+  readFileSync(join(import.meta.dirname, '../linter/reviewed.json'), 'utf8'),
+) as Reviewed[];
+let found = 0;
+let caught = 0;
+let clean = 0;
+let falseFlags = 0;
+for (const draft of reviewed) {
+  for (const sentence of lint(draft.text, defaultRules).sentences) {
+    const flagged = sentence.flags.length > 0;
+    const head = sentence.text.slice(0, 40);
+    if (draft.findings.some((f) => f.includes(head) || sentence.text.includes(f.slice(0, 40)))) {
+      found++;
+      if (flagged) caught++;
+    } else {
+      clean++;
+      if (flagged) falseFlags++;
+    }
+  }
+}
+out.push(`reviewer-catch found ${((100 * caught) / found).toFixed(1)}`);
+out.push(`reviewer-catch clean ${((100 * falseFlags) / clean).toFixed(1)}`);
+
 // Documents of 40 sentences. Agent documents must fail and human documents must pass.
 for (const name of ['human', 'agent']) {
   const sentences = corpus(name);

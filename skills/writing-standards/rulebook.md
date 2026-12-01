@@ -30,7 +30,7 @@ Move modifiers out of the subject. Name the thing in 1 to 3 words, then say what
 
 Measured by: linter. Human: 3% of sentences set two full clauses side by side. Agent: 14%.
 
-The pattern is "X; Y", "X: Y", "X — Y", or "X, so Y", where each side has its own subject and verb. Write two sentences. If one clause is the reason or the purpose, make it a subordinate clause instead.
+The pattern is "X; Y", "X: Y", "X — Y", "X, so Y", or "X, and the Y does Z", where each side has its own subject and verb. After ", and", the linter flags only a noun subject, because humans often join a pronoun clause (", and you can ignore it"). Write two sentences. If one clause is the reason or the purpose, make it a subordinate clause instead.
 
 - Before: Lemlist push responses gain `runId`; results are unchanged.
 - After: Lemlist push responses now include `runId`. The results stay the same.
@@ -137,7 +137,7 @@ Agents put 3-word fragments ("No backfill.") next to 30-word sentences. Write fu
 
 ## How the linter scores a document
 
-Per sentence, the linter flags S1, S2 (relative clause form), S3, S5, S7, H3, and H4. For each document it measures S1, S3, S5, H1 to H5 and C1. It turns each into a distance from the human average, in standard deviations, and takes the mean. The limit is the score of the 90th-percentile human document. Documents with fewer than 4 sentences are not scored.
+Per sentence, the linter flags S1, S2 (relative clause form), S3, S5, S7, H3, and H4. It also flags four word rules from words.md, with the checks in `src/prose.ts`: W1 a made-up actor, W2 a list without a serial comma, W3 a ruled-out word or an em dash, and W4 a package name in a code span. For each document it measures S1, S3, S5, H1 to H5 and C1. It turns each into a distance from the human average, in standard deviations, and takes the mean. The limit is the score of the 90th-percentile human document. Documents with fewer than 4 sentences are not scored.
 
 On the calibration set, 4% of human docs, 15% of 2024 PRs and 87% of 2026 agent-marked PRs score above the limit. Before the H2 to H5 measures, the agent rate was 68%. These numbers come from the same documents that set the baseline, so expect a higher false-positive rate on new text. Treat the score as advice, not as a CI gate.
 

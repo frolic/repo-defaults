@@ -30,7 +30,7 @@ Follow words.md and these structure rules while you draft:
 
 ### 2. Lint
 
-The linter is the first check. It catches S1, S2 (relative-clause form), S3, S5, S7, H1 to H5, and C1. It is one file that needs only Node. Save the draft to a file and run:
+The linter is the first check. It catches S1, S2 (relative-clause form), S3, S5, S7, H1 to H5, C1, and four word rules from words.md (W1 to W4). It is one file that needs only Node. Save the draft to a file and run:
 
 ```sh
 node ${CLAUDE_SKILL_DIR}/linter/lint.mjs path/to/draft.md

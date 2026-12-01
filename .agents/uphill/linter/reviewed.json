@@ -1,0 +1,405 @@
+[
+	{
+		"draft": "comment-get-asset-info.0",
+		"text": "/**\n * Creates an asset record for a dropped or pasted file.\n *\n * If you don't pass an asset id, the function hashes the file contents to make one, so the same file always gets the same id. It builds the asset with the asset util for the file's MIME type. Assets without a width and height, such as bookmarks, are not checked for size.\n *\n * @param editor - The editor to find the asset util in.\n * @param file - The file to create the asset from.\n * @param assetId - The id for the new asset. Defaults to an id made from the file contents.\n * @returns A promise for the new asset, or null if no asset util handles the file's MIME type.\n * @throws If the asset has a width or height that is not a finite positive number, for example an audio-only video file.\n *\n * @public\n */\n",
+		"findings": [
+			"If you don't pass an asset id, the function hashes the file contents to make one, so the same file always gets the same id."
+		]
+	},
+	{
+		"draft": "comment-get-asset-info.1",
+		"text": "/**\n * Creates an asset record for a dropped or pasted file.\n *\n * If you don't pass an asset id, the function makes one from a hash of the file contents, so the same file always gets the same id. The asset util for the file's MIME type builds the record.\n *\n * The function checks the width and height of assets that have them. Assets without a size, such as bookmarks, are not checked.\n *\n * @param editor - The editor that provides the asset utils.\n * @param file - The file to create an asset from.\n * @param assetId - The id for the new asset. Defaults to an id based on the file contents.\n * @returns The asset record, or null if no asset util handles the file's MIME type.\n * @throws If the asset's width or height is not a finite positive number, for example for an audio-only video file.\n *\n * @public\n */\n",
+		"findings": [
+			"If you don't pass an asset id, the function makes one from a hash of the file contents, so the same file always gets the same id."
+		]
+	},
+	{
+		"draft": "comment-get-asset-info.2",
+		"text": "/**\n * Creates an asset record for a dropped or pasted file.\n *\n * If you don't pass an asset id, this function makes one from a hash of the file contents, so the same file always gets the same id. It uses the asset util for the file's MIME type, and returns null if no asset util handles that type.\n *\n * Assets without a width and height, such as bookmarks, skip the size check.\n *\n * @param editor - The editor to find the asset util with.\n * @param file - The file to make an asset from.\n * @param assetId - The id for the new asset. Defaults to an id made from the file contents.\n * @returns The new asset record, or null if no asset util handles the file's MIME type.\n * @throws If the asset has a width or height that is not a finite positive number, as an audio-only video file does.\n */\n",
+		"findings": [
+			"If you don't pass an asset id, this function makes one from a hash of the file contents, so the same file always gets the same id."
+		]
+	},
+	{
+		"draft": "comment-get-asset-info.3",
+		"text": "/**\n * Creates an asset record for a dropped or pasted file.\n *\n * If you don't pass an asset id, the function hashes the file contents to make one, so the same file always gets the same id. It then picks the asset util for the file's MIME type.\n *\n * The function checks the size of assets that have a width and height. It skips assets without them, such as bookmarks.\n *\n * @param editor - The editor that provides the asset utils.\n * @param file - The file to create the asset from.\n * @param assetId - The id for the new asset. Defaults to an id made from a hash of the file contents.\n * @returns The asset record, or null if no asset util handles the file's MIME type.\n * @throws If the asset's width or height is not a finite positive number, for example for an audio-only video file.\n *\n * @public\n */\n",
+		"findings": [
+			"If you don't pass an asset id, the function hashes the file contents to make one, so the same file always gets the same id."
+		]
+	},
+	{
+		"draft": "comment-user-agent.0",
+		"text": "// Wikimedia and some other hosts answer 403 to image requests with no user agent.\n",
+		"findings": []
+	},
+	{
+		"draft": "comment-user-agent.1",
+		"text": "// Wikimedia and some other hosts return 403 if the request has no user agent.\n",
+		"findings": [
+			"// Wikimedia and some other hosts return 403 if the request has no user agent."
+		]
+	},
+	{
+		"draft": "comment-user-agent.2",
+		"text": "// Some hosts, such as Wikimedia, answer 403 if the request has no user agent.\n",
+		"findings": [
+			"// Some hosts, such as Wikimedia, answer 403 if the request has no user agent."
+		]
+	},
+	{
+		"draft": "comment-user-agent.3",
+		"text": "// Send a user agent, because some hosts, Wikimedia among them,\n// answer 403 to an image request without one.\n",
+		"findings": [
+			"Send a user agent, because some hosts, Wikimedia among them, answer 403 to an image request without one."
+		]
+	},
+	{
+		"draft": "commit-dedupe-check.0",
+		"text": "Remove the pnpm dedupe check from CI\n\nThe Checks workflow no longer runs `pnpm dedupe --check`, because it can fail when nobody has changed the lockfile.\n\nThe command resolves version ranges against the registry again. If a new npm release clears `minimumReleaseAge`, it can collapse versions in an unchanged lockfile, and every branch stays red until someone commits a dedupe.\n\nThe check added little, because `autoDedupe: true` in `pnpm-workspace.yaml` already dedupes on every install that writes the lockfile. The comment on that setting no longer mentions CI.\n\nDuplicates can still land without an install, for example through a clean merge of two branches, `--no-verify`, or a web edit. They stay until the next install that writes the lockfile. They cost disk space and bundle size, not correctness.\n",
+		"findings": [
+			"Duplicates can still land without an install, for example through a clean merge of two branches, `--no-verify`, or a web edit.",
+			"If a new npm release clears `minimumReleaseAge`, it can collapse versions in an unchanged lockfile, and every branch stays red until someone commits a dedupe."
+		]
+	},
+	{
+		"draft": "commit-dedupe-check.1",
+		"text": "Remove the duplicate dependency check from CI\n\nCI no longer checks for duplicate dependencies, because the check could fail on a lockfile that nobody had changed. The `pnpm dedupe --check` step resolves version ranges against the registry again. When a new npm release clears `minimumReleaseAge`, it can collapse versions in an unchanged lockfile, and every branch turns red until someone commits a dedupe.\n\nThe check was also mostly redundant, since `autoDedupe: true` already dedupes on every install that writes the lockfile. Duplicates can still get in without an install, for example through a clean merge of two branches, `--no-verify`, or an edit on the web. They stay until the next install that writes the lockfile. That costs disk space and bundle size but does not affect correctness, so I think the trade is worth it.\n\nThe comment above `autoDedupe` in `pnpm-workspace.yaml` no longer mentions the CI check.\n",
+		"findings": [
+			"When a new npm release clears `minimumReleaseAge`, it can collapse versions in an unchanged lockfile, and every branch turns red until someone commits a dedupe.",
+			"That costs disk space and bundle size but does not affect correctness, so I think the trade is worth it."
+		]
+	},
+	{
+		"draft": "commit-dedupe-check.2",
+		"text": "Stop checking for duplicate dependencies in CI\n\nCI no longer fails on duplicate dependencies. The check ran `pnpm dedupe --check`, which resolves version ranges against the registry again. It can therefore fail when nobody changed the lockfile. When a new npm release clears `minimumReleaseAge`, it can collapse versions in an unchanged lockfile, and every branch turns red until someone commits a dedupe. That happened in one of our repos in November.\n\nDeduping still happens, because `autoDedupe: true` in `pnpm-workspace.yaml` runs it on every install that writes the lockfile. Duplicates can arrive without an install, through a clean merge of two branches, `--no-verify`, or a web edit. They stay until the next install that writes the lockfile. They cost disk space and bundle size, not correctness.\n\nThis also updates the comment above `autoDedupe` to stop mentioning the CI check.\n",
+		"findings": [
+			"When a new npm release clears `minimumReleaseAge`, it can collapse versions in an unchanged lockfile, and every branch turns red until someone commits a dedupe.",
+			"That happened in one of our repos in November."
+		]
+	},
+	{
+		"draft": "commit-dedupe-check.3",
+		"text": "Remove the duplicate dependency check from CI\n\nThe Checks workflow no longer runs `pnpm dedupe --check`, because it can fail when nobody has changed the lockfile. `pnpm dedupe` resolves version ranges against the registry again. If a new npm release clears `minimumReleaseAge`, the check can collapse versions in an unchanged lockfile, and every branch turns red until someone commits a dedupe. This happened on 2026-11-09.\n\n`autoDedupe: true` in `pnpm-workspace.yaml` already dedupes on every install that writes the lockfile, so the check added little. The comment above that setting now describes it without mentioning CI.\n\nDuplicates can still arrive without an install, for example through a clean merge of two branches, `--no-verify`, or a web edit. They stay until the next install that writes the lockfile. They cost disk space and bundle size, not correctness.\n",
+		"findings": [
+			"The Checks workflow no longer runs `pnpm dedupe --check`, because it can fail when nobody has changed the lockfile.",
+			"If a new npm release clears `minimumReleaseAge`, the check can collapse versions in an unchanged lockfile, and every branch turns red until someone commits a dedupe.",
+			"This happened on 2026-11-09.",
+			"`autoDedupe: true` in `pnpm-workspace.yaml` already dedupes on every install that writes the lockfile, so the check added little."
+		]
+	},
+	{
+		"draft": "doc-node-sqlite-readme.0",
+		"text": "## Database\n\nThe server saves each room to its own SQLite file in the `.rooms` directory.\n\n`makeOrLoadRoom` opens `.rooms/<roomId>.db` when the first client joins a room. SQLite creates the file if it doesn't exist. The database closes when the last client disconnects.\n\nBefore the server builds the file name, it replaces every character in the room id that isn't a letter, digit, `_` or `-` with `_`. This keeps every database inside `.rooms`.\n\nThe server uses Node's built-in `node:sqlite` module. Because it goes through `NodeSqliteWrapper` and `SQLiteSyncStorage`, you have no native module to install or compile.\n\nYou need Node.js 22.13 or later. On 22.12, you must also pass `--experimental-sqlite`.\n\nOn Node.js 22 and 24, the server prints an `ExperimentalWarning` when it starts. You can ignore it.\n\nFor a production example on Cloudflare, see `templates/sync-cloudflare`.\n",
+		"findings": [
+			"Before the server builds the file name, it replaces every character in the room id that isn't a letter, digit, `_` or `-` with `_`.",
+			"This keeps every database inside `.rooms`.",
+			"Because it goes through `NodeSqliteWrapper` and `SQLiteSyncStorage`, you have no native module to install or compile."
+		]
+	},
+	{
+		"draft": "doc-node-sqlite-readme.1",
+		"text": "## Database\n\nThe server saves each room to its own SQLite database file. The files go in the `.rooms` directory, which the server creates at startup. Room ids are sanitized before they become file names, so a room id can't point to a path outside that directory.\n\nThe server opens a room's database when it loads the room. It closes the database when the last client disconnects from that room. Storage uses the SQLite module that is built into Node.js, so you don't have to install or compile anything.\n\nYou need Node.js 22.13 or later, because older versions need the `--experimental-sqlite` flag. On Node.js 22 and 24, the server prints a one-time ExperimentalWarning at startup, and you can ignore it.\n\nFor a production example on Cloudflare, see `templates/sync-cloudflare`.\n",
+		"findings": [
+			"Room ids are sanitized before they become file names, so a room id can't point to a path outside that directory.",
+			"Storage uses the SQLite module that is built into Node.js, so you don't have to install or compile anything.",
+			"On Node.js 22 and 24, the server prints a one-time ExperimentalWarning at startup, and you can ignore it."
+		]
+	},
+	{
+		"draft": "doc-node-sqlite-readme.2",
+		"text": "## Database\n\nThe server saves each room to its own SQLite file in the `.rooms` directory. It creates the file when the first client opens the room and closes it when the last client disconnects.\n\nTo turn a room id into a file name, the server replaces every character except letters, digits, `_`, and `-` with `_`. This keeps an id from pointing outside `.rooms`. If two ids differ only in those characters, they share one room.\n\nSQLite comes from Node's built-in `node:sqlite` module, used through `NodeSqliteWrapper` and `SQLiteSyncStorage`. You don't need to install or compile a native module.\n\nYou need Node.js 22.13 or later. On 22.12, `node:sqlite` still needs the `--experimental-sqlite` flag. On Node.js 22 and 24, the server prints an ExperimentalWarning once at startup, which you can ignore.\n\nFor a production example on Cloudflare, see `templates/sync-cloudflare`.\n",
+		"findings": [
+			"On Node.js 22 and 24, the server prints an ExperimentalWarning once at startup, which you can ignore."
+		]
+	},
+	{
+		"draft": "doc-node-sqlite-readme.3",
+		"text": "## Database\n\nThe server saves each room in its own SQLite database file in the `.rooms` directory. It creates the directory when it starts.\n\nThe server opens each file with `SQLiteSyncStorage` from @tldraw/sync-core, on top of Node's built-in `node:sqlite` module. You don't need to install or compile a native module.\n\nYou need Node.js 22.13 or later, because 22.12 still needs the `--experimental-sqlite` flag. Node.js 22 and 24 print an experimental warning for `node:sqlite` once at startup, and you can ignore it.\n\nThe server replaces every character in a room id except letters, digits, hyphens, and underscores before it uses the id as a file name. If a client sends an id with slashes or dots, the file still lands in `.rooms`.\n\nWhen the last client leaves a room, the server closes that room's database. If a client joins the room later, the server opens the file again.\n\nFor a production example on Cloudflare, see `templates/sync-cloudflare`.\n",
+		"findings": [
+			"If a client sends an id with slashes or dots, the file still lands in `.rooms`."
+		]
+	},
+	{
+		"draft": "pr-bookmark-user-agent.0",
+		"text": "Link previews for Wikipedia pages now keep their image and favicon on tldraw's asset host.\n\nWhen tldraw.com unfurls a pasted link, the sync worker copies the page's preview image and favicon to our own asset host. Wikimedia answers 403 to any request without a user agent, and `trySaveImage` in `packages/worker-shared/src/bookmarks.ts` sent none. The copy failed without any error, so bookmarks kept pointing at `thumb.wikimedia.org` and `en.wikipedia.org`.\n\nThe image fetch now sends the user agent `tldraw-bot/1.0 (+https://tldraw.com)`. The unfurl library already sends a similar one for the page fetch, so only the image fetch was missing it. Other sites that require a user agent should work too. The test in `bookmarks.test.ts` checks that every fetch carries a `tldraw-bot/` user agent.\n\nI found this while working on the ChatGPT/Codex plugin. Its sandboxed view loads images only from tldraw's own hosts, so a failed copy showed up as a missing preview.\n\nWith curl, the Wikimedia image and favicon return 403 without a user agent and 200 with this one.\n\nI haven't confirmed on the preview deploy that Cloudflare image resizing forwards the user agent header to the origin. Please check a Wikipedia link there before merging.\n",
+		"findings": [
+			"The copy failed without any error, so bookmarks kept pointing at `thumb.wikimedia.org` and `en.wikipedia.org`.",
+			"The unfurl library already sends a similar one for the page fetch, so only the image fetch was missing it.",
+			"Other sites that require a user agent should work too.",
+			"I found this while working on the ChatGPT/Codex plugin.",
+			"Its sandboxed view loads images only from tldraw's own hosts, so a failed copy showed up as a missing preview."
+		]
+	},
+	{
+		"draft": "pr-bookmark-user-agent.1",
+		"text": "This PR fixes link previews that kept pointing at Wikipedia's image hosts instead of tldraw's own. When tldraw.com unfurls a pasted link, the sync worker copies the page's preview image and favicon onto tldraw's asset host. Wikimedia answers 403 to a request without a user agent, and the image fetch in `trySaveImage` sent none. The copy failed silently, so the bookmark kept the original `thumb.wikimedia.org` and `en.wikipedia.org` URLs.\n\nThe fetch now sends the user agent `tldraw-bot/1.0 (+https://tldraw.com)`. The unfurl library already sends a similar one for the page fetch. Only the image fetch was missing it. Wikipedia previews should now serve their image and favicon from tldraw's asset host, and other sites that require a user agent should work too. In curl checks, the Wikimedia image and favicon returned 403 without a user agent and 200 with this one.\n\nI found the bug while working on a ChatGPT/Codex plugin. Its sandboxed view loads images only from tldraw's own hosts, so a failed copy showed up there as a missing preview.\n\nThe fix is in `bookmarks.ts`, and the test in `bookmarks.test.ts` now checks that every fetch sends a `tldraw-bot/` user agent.\n\nI haven't confirmed on the preview deploy that Cloudflare image resizing forwards the user agent header to the origin. Please check a Wikipedia link there before merging.\n",
+		"findings": [
+			"Wikimedia answers 403 to a request without a user agent, and the image fetch in `trySaveImage` sent none.",
+			"The copy failed silently, so the bookmark kept the original `thumb.wikimedia.org` and `en.wikipedia.org` URLs.",
+			"Wikipedia previews should now serve their image and favicon from tldraw's asset host, and other sites that require a user agent should work too.",
+			"I found the bug while working on a ChatGPT/Codex plugin.",
+			"Its sandboxed view loads images only from tldraw's own hosts, so a failed copy showed up there as a missing preview.",
+			"The fix is in `bookmarks.ts`, and the test in `bookmarks.test.ts` now checks that every fetch sends a `tldraw-bot/` user agent."
+		]
+	},
+	{
+		"draft": "pr-bookmark-user-agent.2",
+		"text": "Link previews on tldraw.com now fetch images with a user agent. Wikipedia previews keep their image and favicon on tldraw's asset host.\n\nWhen tldraw.com unfurls a pasted link, the sync worker copies the preview image and favicon to our asset host. `trySaveImage` in `packages/worker-shared/src/bookmarks.ts` made that fetch with no user agent. Wikimedia answers such requests with a 403. The copy failed silently, and bookmarks kept pointing at the original Wikimedia hosts.\n\nThe image fetch now sends `tldraw-bot/1.0 (+https://tldraw.com)`. The unfurl library already sent a similar user agent for the page fetch. Only the image fetch lacked one. Other sites that require a user agent should work too.\n\nI found this while working on the ChatGPT/Codex plugin. Its sandboxed view loads images only from tldraw's own hosts. A failed copy showed up there as a missing preview.\n\nWith curl, the Wikimedia image and favicon return 403 without a user agent and 200 with this one. The test now checks that every image fetch sends a `tldraw-bot/` user agent.\n\nI haven't confirmed whether Cloudflare image resizing forwards the user agent header to the origin. Please check this on the preview deploy with a Wikipedia link.\n",
+		"findings": [
+			"I found this while working on the ChatGPT/Codex plugin."
+		]
+	},
+	{
+		"draft": "pr-bookmark-user-agent.3",
+		"text": "Link previews on tldraw.com now keep their images on tldraw's own host when the source site demands a user agent.\n\nWhen you paste a link, the sync worker copies the page's preview image and favicon onto tldraw's asset host. Wikimedia rejects a request with no user agent with a 403, and the copy failed without any error. The bookmark then kept pointing at the original Wikimedia hosts instead of our copy.\n\nThe image fetch in `trySaveImage` now sends the user agent `tldraw-bot/1.0 (+https://tldraw.com)`. The unfurl library already sent a similar one when it fetched the page, so only the image fetch lacked it. Wikipedia previews should now serve their image and favicon from tldraw's asset host, and other sites that require a user agent should work too.\n\nI found this while testing a plugin whose sandboxed view loads images only from tldraw's own hosts. In that view, a failed copy showed up as a missing preview.\n\nIn curl, the Wikimedia image and favicon return 403 without a user agent and 200 with this one. The bookmarks test now checks that every image fetch sends a `tldraw-bot/` user agent.\n\nI haven't confirmed on the preview deploy whether Cloudflare image resizing forwards the user agent header to the origin. Please check a Wikipedia link there before merging.\n",
+		"findings": [
+			"The unfurl library already sent a similar one when it fetched the page, so only the image fetch lacked it.",
+			"Wikipedia previews should now serve their image and favicon from tldraw's asset host, and other sites that require a user agent should work too.",
+			"I found this while testing a plugin whose sandboxed view loads images only from tldraw's own hosts.",
+			"In that view, a failed copy showed up as a missing preview."
+		]
+	},
+	{
+		"draft": "pr-comment-dismiss.0",
+		"text": "Clicking empty canvas while writing a new comment now dismisses the composer. Before, it moved the composer to the click.\n\n### Before\n\nThe comment tool stays active while a new comment's composer is open. On any outside press, the capture-phase `pointerdown` listener in `PendingComposer` cleared `pendingComment`. The same press then reached `CommentIdle.onPointerDown`, which started a new placement at the click point. Clicking away re-placed the composer, and you stayed in the comment tool.\n\n### After\n\nIf a composer is open, a press on the canvas ends the placement. `CommentIdle.onPointerDown` switches to the select tool, and the tool's `onExit` drops the composer. The draft text stays in the draft store. The dismiss listener now skips presses inside the editor's `.tl-canvas`, so the tool can see that the composer was open. Clicks on the UI or on comment pins still close the composer as before. Pins render through `EditorPortal`, outside `.tl-canvas`.\n\n### Implementation notes\n\nThe dismissing click is consumed. It doesn't select a shape under the pointer or clear the selection. Right-click and middle-button or spacebar pans on the canvas no longer close the composer, because those presses don't reach the tool's `onPointerDown`.\n\n### Change type\n\n- [x] `bugfix`\n\n### Test plan\n\n1. Pick the comment tool and click the canvas to open a composer.\n2. Click empty canvas elsewhere: the composer closes and the select tool is active.\n3. Pick the comment tool again: the draft text is restored.\n\n- [x] Unit tests: the updated test in `comment-tool.test.ts` fails on `main` because the second click re-places the composer\n\n### Release notes\n\n- Clicking the canvas while writing a new comment now cancels it and returns to the select tool, instead of moving the comment.\n\n### Code changes\n\n| Section   | LOC change |\n| --------- | ---------- |\n| Core code | +11 / -2   |\n| Tests     | +3 / -6    |\n",
+		"findings": [
+			"Clicking away re-placed the composer, and you stayed in the comment tool.",
+			"`CommentIdle.onPointerDown` switches to the select tool, and the tool's `onExit` drops the composer.",
+			"The dismiss listener now skips presses inside the editor's `.tl-canvas`, so the tool can see that the composer was open.",
+			"Right-click and middle-button or spacebar pans on the canvas no longer close the composer, because those presses don't reach the tool's `onPointerDown`.",
+			"Click empty canvas elsewhere: the composer closes and the select tool is active."
+		]
+	},
+	{
+		"draft": "pr-comment-dismiss.1",
+		"text": "Clicking empty canvas while you write a new comment now cancels the comment instead of moving it.\n\n### Before\n\nThe comment tool stays active while a new comment's composer is open. A press outside the composer made `PendingComposer` clear `pendingComment` in a capture-phase `pointerdown` listener. The same press then reached `CommentIdle.onPointerDown`, which started a new placement at the click point. The composer moved to the click, and you stayed in the comment tool.\n\n### After\n\nIf you press the canvas while a composer is open, `CommentIdle.onPointerDown` switches to the select tool, and the tool's `onExit` drops the composer. The draft text stays in the draft store. The dismiss listener now skips presses inside the editor's `.tl-canvas`, so the tool can see that the composer was open. Clicks on the UI or on comment pins still close the composer, as before. Pins render through `EditorPortal`, outside `.tl-canvas`.\n\n### Implementation notes\n\nThe dismissing click is consumed, so it doesn't select a shape under the pointer or clear the selection. Right-click and middle-button or spacebar pans on the canvas no longer close the composer, because those presses don't reach the tool's `onPointerDown`.\n\n### Change type\n\n- [x] `bugfix`\n\n### Test plan\n\n1. Pick the comment tool and click the canvas to open a composer.\n2. Click empty canvas elsewhere: the composer closes and the select tool is active.\n3. Pick the comment tool again: the draft text is restored.\n\n- [x] Unit tests: the updated test in `comment-tool.test.ts` fails on `main` (the second click re-places the composer)\n\n### Release notes\n\n- Clicking the canvas while writing a new comment now cancels it and returns to the select tool, instead of moving the comment.\n\n### Code changes\n\n| Section   | LOC change |\n| --------- | ---------- |\n| Core code | +11 / -2   |\n| Tests     | +3 / -6    |\n",
+		"findings": [
+			"A press outside the composer made `PendingComposer` clear `pendingComment` in a capture-phase `pointerdown` listener.",
+			"If you press the canvas while a composer is open, `CommentIdle.onPointerDown` switches to the select tool, and the tool's `onExit` drops the composer.",
+			"The dismiss listener now skips presses inside the editor's `.tl-canvas`, so the tool can see that the composer was open.",
+			"The dismissing click is consumed, so it doesn't select a shape under the pointer or clear the selection.",
+			"Right-click and middle-button or spacebar pans on the canvas no longer close the composer, because those presses don't reach the tool's `onPointerDown`.",
+			"Click empty canvas elsewhere: the composer closes and the select tool is active.",
+			"Unit tests: the updated test in `comment-tool.test.ts` fails on `main` (the second click re-places the composer)"
+		]
+	},
+	{
+		"draft": "pr-comment-dismiss.2",
+		"text": "This PR makes a click on empty canvas dismiss a new comment's composer instead of moving it.\n\n### Before\n\nThe comment tool stays active while a new comment's composer is open. A press outside the composer cleared `pendingComment` in `PendingComposer`'s capture-phase `pointerdown` listener. The same press then reached `CommentIdle.onPointerDown`, which started a new placement at the click point. The composer moved to the click, and you stayed in the comment tool.\n\n### After\n\nIf you press the canvas while a composer is open, `CommentIdle.onPointerDown` switches to the select tool. The tool's `onExit` then drops the composer, and the draft text stays in the draft store. The dismiss listener now skips presses inside the editor's `.tl-canvas`, so the tool can see that the composer was open. Clicks on the UI still close the composer as before. So do clicks on comment pins, which render through `EditorPortal` outside `.tl-canvas`.\n\n### Implementation notes\n\nThe dismissing click is consumed, so it doesn't select a shape under the pointer or clear the selection. Right-click, middle-button pans, and spacebar pans on the canvas no longer close the composer, because those presses don't reach the tool's `onPointerDown`.\n\n### Change type\n\n- [x] `bugfix`\n\n### Test plan\n\n1. Pick the comment tool and click the canvas to open a composer.\n2. Click empty canvas elsewhere: the composer closes and the select tool is active.\n3. Pick the comment tool again: the draft text is restored.\n\n- [x] Unit tests: the updated test in `comment-tool.test.ts` fails on `main` (the second click re-places the composer)\n\n### Release notes\n\n- Clicking the canvas while writing a new comment now cancels it and returns to the select tool, instead of moving the comment.\n\n### Code changes\n\n| Section   | LOC change |\n| --------- | ---------- |\n| Core code | +11 / -2   |\n| Tests     | +3 / -6    |\n",
+		"findings": [
+			"The dismiss listener now skips presses inside the editor's `.tl-canvas`, so the tool can see that the composer was open.",
+			"The tool's `onExit` then drops the composer, and the draft text stays in the draft store.",
+			"The dismissing click is consumed, so it doesn't select a shape under the pointer or clear the selection.",
+			"Right-click, middle-button pans, and spacebar pans on the canvas no longer close the composer, because those presses don't reach the tool's `onPointerDown`.",
+			"Click empty canvas elsewhere: the composer closes and the select tool is active.",
+			"Pick the comment tool again: the draft text is restored.",
+			"Unit tests: the updated test in `comment-tool.test.ts` fails on `main` (the second click re-places the composer)"
+		]
+	},
+	{
+		"draft": "pr-comment-dismiss.3",
+		"text": "Clicking empty canvas now dismisses a new comment's composer. Before, it moved the composer to the click.\n\n### Before\n\nThe comment tool stays active while a new comment's composer is open. Pressing outside the composer made `PendingComposer` clear `pendingComment` in a capture-phase `pointerdown` listener. The same press then reached `CommentIdle.onPointerDown`. That started a new placement at the click point, which moved the composer and kept you in the comment tool.\n\n### After\n\nIf you press the canvas while a composer is open, `CommentIdle.onPointerDown` switches to the select tool, and the tool's `onExit` drops the composer. The draft text stays in the draft store. The dismiss listener now skips presses inside the editor's `.tl-canvas`. That lets the tool see that the composer was open. Clicks on the UI or on comment pins still close the composer as before, because they render through `EditorPortal`, outside `.tl-canvas`.\n\n### Implementation notes\n\nThe dismissing click is consumed. It doesn't select a shape under the pointer or clear the selection. Right-click and middle-button or spacebar pans on the canvas no longer close the composer, since those presses don't reach the tool's `onPointerDown`.\n\n### Change type\n\n- [x] `bugfix`\n\n### Test plan\n\n1. Pick the comment tool and click the canvas to open a composer.\n2. Click empty canvas elsewhere: the composer closes and the select tool is active.\n3. Pick the comment tool again: the draft text is restored.\n\n- [x] Unit tests: the updated test in `comment-tool.test.ts` fails on `main` (the second click re-places the composer)\n\n### Release notes\n\n- Clicking the canvas while writing a new comment now cancels it and returns to the select tool, instead of moving the comment.\n\n### Code changes\n\n| Section   | LOC change |\n| --------- | ---------- |\n| Core code | +11 / -2   |\n| Tests     | +3 / -6    |\n",
+		"findings": [
+			"That started a new placement at the click point, which moved the composer and kept you in the comment tool.",
+			"If you press the canvas while a composer is open, `CommentIdle.onPointerDown` switches to the select tool, and the tool's `onExit` drops the composer.",
+			"That lets the tool see that the composer was open.",
+			"Right-click and middle-button or spacebar pans on the canvas no longer close the composer, since those presses don't reach the tool's `onPointerDown`.",
+			"Click empty canvas elsewhere: the composer closes and the select tool is active.",
+			"Unit tests: the updated test in `comment-tool.test.ts` fails on `main` (the second click re-places the composer)"
+		]
+	},
+	{
+		"draft": "pr-icon-fallback.0",
+		"text": "Icons now render outside the tldraw UI providers instead of crashing.\n\nBefore this change, `TldrawUiIcon` threw `useAssetUrls must be used within an AssetUrlsProvider` if nothing above it supplied asset URLs. Standalone components in @tldraw/commenting, such as `CommentsList` and `SendButton`, could not use the shared icon set because of this. The package inlined its own SVG icons instead.\n\nNow `TldrawUiIcon` falls back to `defaultUiAssetUrls` when there is no provider. `<Tldraw>` starts from the same defaults. Inside a provider nothing changes.\n\nThe fallback comes from a new internal hook, `useAssetUrlsOrDefaults`, in `asset-urls.tsx`. `useAssetUrls` still throws without a provider. Two new tests render the check icon with no provider and inside an `AssetUrlsProvider` with a custom URL.\n\nThis lets @tldraw/commenting move off its inline icons later without requiring a provider for its standalone components.\n",
+		"findings": [
+			"Standalone components in @tldraw/commenting, such as `CommentsList` and `SendButton`, could not use the shared icon set because of this.",
+			"This lets @tldraw/commenting move off its inline icons later without requiring a provider for its standalone components."
+		]
+	},
+	{
+		"draft": "pr-icon-fallback.1",
+		"text": "`TldrawUiIcon` no longer crashes when you render it outside `<Tldraw>` or `TldrawUiContextProvider`. Without a provider, it now uses `defaultUiAssetUrls`, the same defaults that `<Tldraw>` starts from.\n\nBefore this change, the icon read its URLs through `useAssetUrls()`, which throws `useAssetUrls must be used within an AssetUrlsProvider` if no provider exists. That kept the standalone components in `@tldraw/commenting` from using the shared icons. `CommentsList`, `SendButton` and `ReactionPicker` all hit it, so the package inlined its own SVGs. This change lets us move it back to the shared icons without requiring a provider.\n\nThe fix adds an internal hook, `useAssetUrlsOrDefaults()`, which returns the context value or falls back to `defaultUiAssetUrls`. `TldrawUiIcon` calls it in place of `useAssetUrls()`. Inside a provider the behaviour is the same as before. If you render `<TldrawUiIcon icon=\"check\" label=\"Check\" />` with no provider, you now get the default check icon.\n\nThe new `TldrawUiIcon.test.tsx` covers both cases: the default URLs with no provider, and custom URLs from an `AssetUrlsProvider`.\n",
+		"findings": [
+			"That kept the standalone components in `@tldraw/commenting` from using the shared icons.",
+			"`CommentsList`, `SendButton` and `ReactionPicker` all hit it, so the package inlined its own SVGs.",
+			"This change lets us move it back to the shared icons without requiring a provider."
+		]
+	},
+	{
+		"draft": "pr-icon-fallback.2",
+		"text": "The shared icon component no longer crashes when it renders outside the tldraw editor.\n\n`TldrawUiIcon` read its icon URLs with `useAssetUrls()`, which throws an error when no provider exists. Standalone components in @tldraw/commenting also render without a provider. Because of that, `CommentsList`, `SendButton`, and `ReactionPicker` couldn't use the shared icons, and the package inlined its own SVGs.\n\n`TldrawUiIcon` now calls a new internal hook, `useAssetUrlsOrDefaults()`. The hook returns the provider's URLs if there is a provider, and `defaultUiAssetUrls` if there isn't. Those are the same defaults `<Tldraw>` starts from, so nothing changes inside a provider. Without one, rendering the `check` icon shows the default icon instead of throwing.\n\nThis unblocks moving @tldraw/commenting off its inline icons without requiring a provider for its standalone components. That move is not part of this PR. The new tests render the icon with and without an `AssetUrlsProvider` and check which URL it uses.\n",
+		"findings": [
+			"Because of that, `CommentsList`, `SendButton`, and `ReactionPicker` couldn't use the shared icons, and the package inlined its own SVGs.",
+			"Those are the same defaults `<Tldraw>` starts from, so nothing changes inside a provider."
+		]
+	},
+	{
+		"draft": "pr-icon-fallback.3",
+		"text": "`TldrawUiIcon` no longer crashes when it renders outside `<Tldraw>`. If there is no provider, it now uses the default icon URLs.\n\nBefore, the icon called `useAssetUrls()`, which throws `useAssetUrls must be used within an AssetUrlsProvider` without a provider. That kept standalone components in `@tldraw/commenting` from using the shared icons. These are `CommentsList`, `SendButton` and `ReactionPicker`. The package inlined its own SVGs instead. Now those components can drop the inline copies without needing a provider. This PR doesn't move them.\n\nThe icon now calls a new internal hook, `useAssetUrlsOrDefaults()`. It returns the context value if there is one and `defaultUiAssetUrls` if not. Inside a provider nothing changes, because `<Tldraw>` starts from the same defaults. `useAssetUrls()` still throws, so other callers behave as before.\n\nRendering `<TldrawUiIcon icon=\"check\" label=\"Check\" />` with no provider now shows the default check icon.\n\nThe new `TldrawUiIcon.test.tsx` covers two cases. With no provider, the icon uses the default URLs. Inside an `AssetUrlsProvider`, it uses the URLs the provider supplies.\n",
+		"findings": [
+			"Before, the icon called `useAssetUrls()`, which throws `useAssetUrls must be used within an AssetUrlsProvider` without a provider.",
+			"That kept standalone components in `@tldraw/commenting` from using the shared icons.",
+			"These are `CommentsList`, `SendButton` and `ReactionPicker`.",
+			"The package inlined its own SVGs instead.",
+			"Now those components can drop the inline copies without needing a provider. This PR doesn't move them.",
+			"It returns the context value if there is one and `defaultUiAssetUrls` if not.",
+			"Inside a provider nothing changes, because `<Tldraw>` starts from the same defaults.",
+			"`useAssetUrls()` still throws, so other callers behave as before.",
+			"The new `TldrawUiIcon.test.tsx` covers two cases. With no provider, the icon uses the default URLs. Inside an `AssetUrlsProvider`, it uses the URLs the provider supplies."
+		]
+	},
+	{
+		"draft": "pr-mcp-rename.0",
+		"text": "Renaming a frame through the MCP server's `apply_ops` now changes the frame's name. Before, the op reported success and did nothing.\n\nFrames keep their label in `props.name`, but the `update_shape` canvas action only wrote text to `props.richText` and skipped any shape without it. The only effect of a rename was a `meta.agentEdit` stamp, so the op still looked successful. `get_cluster_info` was correct throughout: it kept returning the old name because the name had never changed, even after four retries.\n\n`update_shape` now writes `props.name` for a frame. For any other shape with no text label, it throws \"This shape cannot contain a text label\", the same error `duplicate` already gives. A `rename`, or a `place` with `text`, on a line, an image, or a similar shape now returns an op error instead of claiming success.\n\nI added two tests in `ops.test.ts`. One renames a frame and checks the new name. The other renames a line, expects the error, and checks that the line is unchanged. After the fix, a renamed frame shows its new name on the canvas and in `get_cluster_info`.\n",
+		"findings": [
+			"Frames keep their label in `props.name`, but the `update_shape` canvas action only wrote text to `props.richText` and skipped any shape without it.",
+			"The only effect of a rename was a `meta.agentEdit` stamp, so the op still looked successful.",
+			"`get_cluster_info` was correct throughout: it kept returning the old name because the name had never changed, even after four retries.",
+			"A `rename`, or a `place` with `text`, on a line, an image, or a similar shape now returns an op error instead of claiming success."
+		]
+	},
+	{
+		"draft": "pr-mcp-rename.1",
+		"text": "Renaming a frame through the MCP server's `apply_ops` now changes the frame's name. Before, the op reported success and did nothing.\n\nThe `update_shape` canvas action wrote text only to `props.richText` and skipped any shape without it. Frames keep their label in `props.name`, which meant a rename on a frame did nothing except stamp `meta.agentEdit`. I retried four times and `get_cluster_info` kept returning the old name. It was right to, because the name had never changed.\n\n`update_shape` now writes `props.name` when the shape is a frame. If the shape is any other type without `richText`, such as a line or an image, it throws \"This shape cannot contain a text label\", the same error `duplicate` already gives. A `rename`, or a `place` with `text`, on those shapes now returns an op error instead of claiming success.\n\nI added two tests in `ops.test.ts`. One renames a frame and checks `props.name`. The other renames a line and checks that the op returns an error and leaves the shape unchanged.\n",
+		"findings": [
+			"Frames keep their label in `props.name`, which meant a rename on a frame did nothing except stamp `meta.agentEdit`.",
+			"It was right to, because the name had never changed.",
+			"A `rename`, or a `place` with `text`, on those shapes now returns an op error instead of claiming success."
+		]
+	},
+	{
+		"draft": "pr-mcp-rename.2",
+		"text": "Renaming a frame through the `rename` op of the MCP server's `apply_ops` now changes the frame's name. Before, the op reported success and left the name alone.\n\nThe `update_shape` canvas action wrote text only to `props.richText` and skipped any shape without it. Frames keep their label in `props.name`, so the rename changed nothing except `meta.agentEdit`, which it stamped before reporting success. `get_cluster_info` kept showing the old name because the name had never changed.\n\n`update_shape` now writes `props.name` for a frame. A shape with neither property, such as a line or an image, now throws \"This shape cannot contain a text label\", the same error `duplicate` gives. A `rename` or a `place` with `text` on such a shape returns an op error instead of claiming success.\n\nI added two tests in `ops.test.ts`. One renames a frame and checks `props.name`. The other renames a line and checks that the op returns the error and leaves the line unchanged. After the fix, a renamed frame shows its new name on the canvas and in `get_cluster_info`.\n",
+		"findings": [
+			"Renaming a frame through the `rename` op of the MCP server's `apply_ops` now changes the frame's name.",
+			"Frames keep their label in `props.name`, so the rename changed nothing except `meta.agentEdit`, which it stamped before reporting success.",
+			"A shape with neither property, such as a line or an image, now throws \"This shape cannot contain a text label\", the same error `duplicate` gives.",
+			"A `rename` or a `place` with `text` on such a shape returns an op error instead of claiming success."
+		]
+	},
+	{
+		"draft": "pr-mcp-rename.3",
+		"text": "Renaming a frame through the MCP server's `apply_ops` now changes the frame's name. Before, the op reported success and the name stayed the same.\n\n`update_shape` only wrote text to `props.richText` and skipped any shape without it. Frames keep their label in `props.name`, so the rename did nothing except stamp `meta.agentEdit`. `get_cluster_info` was correct to keep returning the old name.\n\nNow `update_shape` writes `props.name` for frames. If any other shape has no label, it throws \"This shape cannot contain a text label\", the same error `duplicate` already gives. A `rename` or a `place` with `text` on a line, an image or a similar shape now returns an op error instead of claiming success.\n\nI added two tests in `ops.test.ts`. One renames a frame and checks `props.name`. The other renames a line and checks that the op returns the error and the shape is unchanged.\n\nAfter the fix, a renamed frame shows its new name on the canvas and in `get_cluster_info`.\n",
+		"findings": [
+			"Renaming a frame through the MCP server's `apply_ops` now changes the frame's name.",
+			"Frames keep their label in `props.name`, so the rename did nothing except stamp `meta.agentEdit`.",
+			"If any other shape has no label, it throws \"This shape cannot contain a text label\", the same error `duplicate` already gives.",
+			"A `rename` or a `place` with `text` on a line, an image or a similar shape now returns an op error instead of claiming success."
+		]
+	},
+	{
+		"draft": "pr-node-sqlite.0",
+		"text": "This PR lets the Node sync starter projects install and run without compiling a native module. It switches `templates/simple-server-example` and `templates/socketio-server-example` from `better-sqlite3` to Node's built-in `node:sqlite` (`DatabaseSync`). `NodeSqliteWrapper` already supports both, so only the import and the constructor change in each template.\n\n### Before\n\nBoth templates depended on `better-sqlite3`, a native addon. To install a starter, you had to download a prebuilt binary or compile one with a C++ toolchain. The repo also had to allow the addon's install script in `pnpm-workspace.yaml`.\n\n### After\n\nEach template opens its room database with `new DatabaseSync(path)` from `node:sqlite` and passes it to `NodeSqliteWrapper` as before. Both templates no longer list `better-sqlite3` or `@types/better-sqlite3`, and the `better-sqlite3: true` entry is gone from `allowBuilds`. Nothing else in the repo used it. `NodeSqliteWrapper` and the sync docs still mention `better-sqlite3` because the SDK still supports it.\n\n### Implementation notes\n\nBoth templates now declare `\"engines\": { \"node\": \">=22.13.0\" }`. The repo root allows `>=22.12.0`, but on 22.12 `node:sqlite` needs `--experimental-sqlite`, and from 22.13 it works without a flag. I raised the minimum by one patch version instead of adding the flag to the dev scripts. The flag would do nothing on newer Node versions, and it would break if a later release dropped it.\n\nOn Node 22 and 24, `node:sqlite` prints an `ExperimentalWarning` once at startup. I didn't suppress it, because `--no-warnings` or a `process.emitWarning` override would also hide unrelated warnings in a starter that people copy. The READMEs say the warning is expected and safe to ignore. Node 26 doesn't print it.\n\nThe docs in `apps/docs/content/docs/sync.mdx` only link to these templates and show generic snippets that cover both drivers, so they're unchanged.\n\n### Change type\n\n- [x] `improvement`\n\n### Test plan\n\n1. `pnpm install`, then in `templates/simple-server-example` run `pnpm dev-server`.\n2. Connect a client (or `pnpm dev`), draw something, and check that `.rooms/<roomId>.db` gets created.\n3. Restart the server and reconnect. The drawing should still be there.\n4. Repeat for `templates/socketio-server-example`.\n\nI ran steps 1\u20134 for both templates on Node 26 with a small throwaway client: a raw WebSocket for the simple server and socket.io-client for the other. The client pushed a page record and got `commit`. After a server restart, it reconnected and found the page in the connect hydrate. I couldn't run Node 22.13 or 24 locally, so the warning behavior there comes from Node's docs. CI runs on 24.17.\n\n- [ ] Unit tests\n- [ ] End to end tests\n\n### Release notes\n\n- The Node and socket.io sync server templates now use Node's built-in `node:sqlite` instead of `better-sqlite3`, so they no longer need a native module. They require Node.js 22.13 or later.\n",
+		"findings": [
+			"It switches `templates/simple-server-example` and `templates/socketio-server-example` from `better-sqlite3` to Node's built-in `node:sqlite` (`DatabaseSync`).",
+			"`NodeSqliteWrapper` already supports both, so only the import and the constructor change in each template.",
+			"Both templates depended on `better-sqlite3`, a native addon.",
+			"Both templates no longer list `better-sqlite3` or `@types/better-sqlite3`, and the `better-sqlite3: true` entry is gone from `allowBuilds`.",
+			"`NodeSqliteWrapper` and the sync docs still mention `better-sqlite3` because the SDK still supports it.",
+			"The docs in `apps/docs/content/docs/sync.mdx` only link to these templates and show generic snippets that cover both drivers, so they're unchanged.",
+			"I couldn't run Node 22.13 or 24 locally, so the warning behavior there comes from Node's docs.",
+			"The Node and socket.io sync server templates now use Node's built-in `node:sqlite` instead of `better-sqlite3`, so they no longer need a native module."
+		]
+	},
+	{
+		"draft": "pr-node-sqlite.1",
+		"text": "This PR makes the Node sync starter projects install and run without compiling a native module. `templates/simple-server-example` and `templates/socketio-server-example` now use Node's built-in `node:sqlite` (`DatabaseSync`) instead of `better-sqlite3`. `NodeSqliteWrapper` already supports both, so each template changes only its import and constructor.\n\n### Before\n\nBoth templates depended on `better-sqlite3`, a native addon. Installing a starter meant downloading a prebuilt binary or compiling one with a C++ toolchain. The repo also had to allow the addon's install script in `pnpm-workspace.yaml`.\n\n### After\n\nEach template opens its room database with `new DatabaseSync(path)` from `node:sqlite` and passes it to `NodeSqliteWrapper` as before. Both templates no longer list `better-sqlite3` or `@types/better-sqlite3`, and the `better-sqlite3: true` entry is gone from `allowBuilds`. Nothing else in the repo used it. `NodeSqliteWrapper` and the sync docs still mention `better-sqlite3` because the SDK still supports it.\n\n### Implementation notes\n\nBoth templates now declare `\"engines\": { \"node\": \">=22.13.0\" }`. The repo root allows `>=22.12.0`, but on 22.12 `node:sqlite` needs `--experimental-sqlite`. From 22.13 it works without a flag. I raised the minimum by one patch version instead of adding the flag to the dev scripts, because the flag would do nothing on newer Node versions and would break if a later release drops it.\n\nOn Node 22 and 24, `node:sqlite` prints an `ExperimentalWarning` once at startup. I left it visible, because `--no-warnings` or a `process.emitWarning` override would also hide other warnings in a starter that people copy. The READMEs say the warning is expected and safe to ignore. Node 26 doesn't print it.\n\nThe docs in `apps/docs/content/docs/sync.mdx` are unchanged. They link to these templates and show generic snippets that work with both drivers.\n\n### Change type\n\n- [x] `improvement`\n\n### Test plan\n\n1. `pnpm install`, then in `templates/simple-server-example` run `pnpm dev-server`.\n2. Connect a client (or `pnpm dev`), draw something, and check that `.rooms/<roomId>.db` gets created.\n3. Restart the server and reconnect. The drawing should still be there.\n4. Repeat for `templates/socketio-server-example`.\n\nI ran steps 1\u20134 for both templates on Node 26 with a small throwaway client: a raw WebSocket for the simple server and socket.io-client for the other. The client pushed a page record and got `commit`. After a server restart, it reconnected and found the page in the connect hydrate. I couldn't run Node 22.13 or 24 locally, so the warning behavior there comes from Node's docs. CI runs on 24.17.\n\n- [ ] Unit tests\n- [ ] End to end tests\n\n### Release notes\n\n- The Node and socket.io sync server templates now use Node's built-in `node:sqlite` instead of `better-sqlite3`, so they no longer need a native module. They require Node.js 22.13 or later.\n",
+		"findings": [
+			"`templates/simple-server-example` and `templates/socketio-server-example` now use Node's built-in `node:sqlite` (`DatabaseSync`) instead of `better-sqlite3`.",
+			"`NodeSqliteWrapper` already supports both, so each template changes only its import and constructor.",
+			"Both templates no longer list `better-sqlite3` or `@types/better-sqlite3`, and the `better-sqlite3: true` entry is gone from `allowBuilds`.",
+			"The repo root allows `>=22.12.0`, but on 22.12 `node:sqlite` needs `--experimental-sqlite`.",
+			"I raised the minimum by one patch version instead of adding the flag to the dev scripts, because the flag would do nothing on newer Node versions and would break if a later release drops it.",
+			"I left it visible, because `--no-warnings` or a `process.emitWarning` override would also hide other warnings in a starter that people copy.",
+			"Connect a client (or `pnpm dev`), draw something, and check that `.rooms/<roomId>.db` gets created.",
+			"I couldn't run Node 22.13 or 24 locally, so the warning behavior there comes from Node's docs.",
+			"The Node and socket.io sync server templates now use Node's built-in `node:sqlite` instead of `better-sqlite3`, so they no longer need a native module."
+		]
+	},
+	{
+		"draft": "pr-node-sqlite.2",
+		"text": "This PR moves the Node sync starter templates off a native database module, so they install and run without a compiler. Both the simple server and the socket.io server now use Node's built-in `node:sqlite` instead of `better-sqlite3`. `NodeSqliteWrapper` already supports both, so each template only changes its import and constructor.\n\n### Before\n\nBoth templates depended on `better-sqlite3`, a native addon. Installing a starter meant downloading a prebuilt binary or compiling one with a C++ toolchain. The repo also had to allow the addon's install script in `pnpm-workspace.yaml`.\n\n### After\n\nEach template opens its room database with `new DatabaseSync(path)` from `node:sqlite` and passes it to `NodeSqliteWrapper` as before. Both templates drop `better-sqlite3` and `@types/better-sqlite3`, and the `better-sqlite3: true` entry is gone from `allowBuilds`. Nothing else in the repo used it. `NodeSqliteWrapper` and the sync docs still mention `better-sqlite3` because the SDK still supports it.\n\n### Implementation notes\n\nBoth templates now declare `\"engines\": { \"node\": \">=22.13.0\" }`. The repo root allows `>=22.12.0`, but Node 22.12 still needs `--experimental-sqlite` for `node:sqlite`, and 22.13 runs it without a flag. I raised the minimum by one patch version instead of adding the flag to the dev scripts. The flag would do nothing on newer Node versions and would break if a later release removes it.\n\nOn Node 22 and 24, `node:sqlite` prints a one-time `ExperimentalWarning` at startup. I left it visible because `--no-warnings` or a `process.emitWarning` override would also hide unrelated warnings in a starter people copy. The READMEs say the warning is expected and safe to ignore. Node 26 doesn't print it.\n\nThe sync docs in `apps/docs/content/docs/sync.mdx` only link to these templates and show generic snippets for both drivers, so they are unchanged.\n\n### Change type\n\n- [x] `improvement`\n\n### Test plan\n\n1. `pnpm install`, then in `templates/simple-server-example` run `pnpm dev-server`.\n2. Connect a client (or `pnpm dev`), draw something, and check that `.rooms/<roomId>.db` gets created.\n3. Restart the server and reconnect. The drawing should still be there.\n4. Repeat for `templates/socketio-server-example`.\n\nI ran steps 1\u20134 for both templates on Node 26 with a small throwaway client: a raw WebSocket for the simple server and socket.io-client for the other. The client pushed a page record and got `commit`. After a server restart, it reconnected and found the page in the connect hydrate. I couldn't run Node 22.13 or 24 locally, so the warning behavior there comes from Node's docs. CI runs on 24.17.\n\n- [ ] Unit tests\n- [ ] End to end tests\n\n### Release notes\n\n- The Node and socket.io sync server templates now use Node's built-in `node:sqlite` instead of `better-sqlite3`, so they no longer need a native module. They require Node.js 22.13 or later.\n",
+		"findings": [
+			"Both templates depended on `better-sqlite3`, a native addon.",
+			"Installing a starter meant downloading a prebuilt binary or compiling one with a C++ toolchain.",
+			"Both templates drop `better-sqlite3` and `@types/better-sqlite3`, and the `better-sqlite3: true` entry is gone from `allowBuilds`.",
+			"Both templates depended on `better-sqlite3`, a native addon.",
+			"Both templates now declare `\"engines\": { \"node\": \">=22.13.0\" }`.",
+			"The repo root allows `>=22.12.0`, but Node 22.12 still needs `--experimental-sqlite` for `node:sqlite`, and 22.13 runs it without a flag.",
+			"The flag would do nothing on newer Node versions and would break if a later release removes it.",
+			"I left it visible because `--no-warnings` or a `process.emitWarning` override would also hide unrelated warnings in a starter people copy.",
+			"The READMEs say the warning is expected and safe to ignore.",
+			"Node 26 doesn't print it.",
+			"The sync docs in `apps/docs/content/docs/sync.mdx` only link to these templates and show generic snippets for both drivers, so they are unchanged.",
+			"Connect a client (or `pnpm dev`), draw something, and check that `.rooms/<roomId>.db` gets created.",
+			"I ran steps 1\u20134 for both templates on Node 26 with a small throwaway client: a raw WebSocket for the simple server and socket.io-client for the other.",
+			"The client pushed a page record and got `commit`.",
+			"After a server restart, it reconnected and found the page in the connect hydrate.",
+			"I couldn't run Node 22.13 or 24 locally, so the warning behavior there comes from Node's docs.",
+			"The Node and socket.io sync server templates now use Node's built-in `node:sqlite` instead of `better-sqlite3`, so they no longer need a native module.",
+			"Both the simple server and the socket.io server now use Node's built-in `node:sqlite` instead of `better-sqlite3`.",
+			"`NodeSqliteWrapper` already supports both, so each template only changes its import and constructor.",
+			"`NodeSqliteWrapper` and the sync docs still mention `better-sqlite3` because the SDK still supports it.",
+			"Nothing else in the repo used it."
+		]
+	},
+	{
+		"draft": "pr-node-sqlite.3",
+		"text": "The Node sync starters now install and run without compiling a native module. This PR switches `templates/simple-server-example` and `templates/socketio-server-example` from `better-sqlite3` to Node's built-in `node:sqlite`. `NodeSqliteWrapper` already supports both drivers. Each template only needs a new import and constructor.\n\n### Before\n\nBoth templates depended on `better-sqlite3`, a native addon. To install a starter, you had to download a prebuilt binary or compile one with a C++ toolchain. The repo also had to allow the install script in `pnpm-workspace.yaml`.\n\n### After\n\nEach template now opens its room database with `new DatabaseSync(path)`. It passes the database to `NodeSqliteWrapper` as before. Both templates drop `better-sqlite3` and `@types/better-sqlite3`. The `allowBuilds` entry for it is gone too. Nothing else in the repo used it. `NodeSqliteWrapper` and the sync docs still mention `better-sqlite3` because the SDK still supports it.\n\n### Implementation notes\n\nBoth templates now declare `\"engines\": { \"node\": \">=22.13.0\" }`. The repo root allows `>=22.12.0`. On 22.12, `node:sqlite` still needs `--experimental-sqlite`. From 22.13 it works without a flag. I raised the minimum by one patch instead of adding the flag to the dev scripts, because the flag would do nothing on newer Node versions and would break if a later release drops it.\n\nNode 22 and 24 print an `ExperimentalWarning` once at startup. I didn't suppress it, because `--no-warnings` or a `process.emitWarning` override would also hide unrelated warnings in a starter that people copy. The READMEs say the warning is expected and safe to ignore. Node 26 doesn't print it.\n\nThe docs in `apps/docs/content/docs/sync.mdx` stay unchanged. They only link to these templates and show generic snippets for both drivers.\n\n### Change type\n\n- [x] `improvement`\n\n### Test plan\n\n1. Run `pnpm install`, then run `pnpm dev-server` in `templates/simple-server-example`.\n2. Connect a client (or run `pnpm dev`), draw something, and check that `.rooms/<roomId>.db` gets created.\n3. Restart the server and reconnect. The drawing should still be there.\n4. Repeat for `templates/socketio-server-example`.\n\nI ran steps 1\u20134 for both templates on Node 26 with a small throwaway client: a raw WebSocket for the simple server and socket.io-client for the other. The client pushed a page record and got `commit`. After a server restart, it reconnected and found the page in the connect hydrate. I couldn't run Node 22.13 or 24 locally, so the warning behavior there comes from Node's docs. CI runs on 24.17.\n\n- [ ] Unit tests\n- [ ] End to end tests\n\n### Release notes\n\n- The Node and socket.io sync server templates now use Node's built-in `node:sqlite` instead of `better-sqlite3`, so they no longer need a native module. They require Node.js 22.13 or later.\n",
+		"findings": [
+			"This PR switches `templates/simple-server-example` and `templates/socketio-server-example` from `better-sqlite3` to Node's built-in `node:sqlite`.",
+			"Both templates depended on `better-sqlite3`, a native addon.",
+			"Both templates drop `better-sqlite3` and `@types/better-sqlite3`.",
+			"`NodeSqliteWrapper` and the sync docs still mention `better-sqlite3` because the SDK still supports it.",
+			"I raised the minimum by one patch instead of adding the flag to the dev scripts, because the flag would do nothing on newer Node versions and would break if a later release drops it.",
+			"Connect a client (or run `pnpm dev`), draw something, and check that `.rooms/<roomId>.db` gets created.",
+			"I couldn't run Node 22.13 or 24 locally, so the warning behavior there comes from Node's docs.",
+			"The Node and socket.io sync server templates now use Node's built-in `node:sqlite` instead of `better-sqlite3`, so they no longer need a native module."
+		]
+	},
+	{
+		"draft": "pr-zero-size-media.0",
+		"text": "This PR stops the editor from crashing on audio-only video files (#11218).\n\nDropping an audio-only .webm file on the canvas showed \"Something went wrong\". The file has no video track, so `getVideoSize` returned 0\u00d70. Creating the shape then failed validation, because a video shape needs a positive width. Audio-only .mp4 and .mov files crashed the same way, and so did any image or custom asset with size 0.\n\nNow `getVideoSize` rejects when the video has no dimensions. `getAssetInfo` rejects any asset whose width or height is not a positive number. Drop and replace catch the rejection and show the \"Upload failed\" toast. They don't show \"File type is not allowed\", because video/webm is allowed but this file has no video. `createShapesForAssets` also skips zero-size assets, which keeps other callers from crashing the editor.\n\nReplacing a video or image had a second problem. It didn't catch decode failures. It also pointed the shape at the new asset before the upload finished, so a failed upload left the shape on an asset with no src. The handler now creates its temporary preview only after the file decodes. If the upload fails, it shows the toast, restores the shape's previous media, and removes the new asset unless another shape already uses it.\n\n`MediaHelpers.getVideoSize` is public and used to resolve `{ w: 0, h: 0 }` for audio-only files. It now rejects, which you need to handle if you call it.\n\nNew tests cover audio-only drops, images with no size, and zero-size assets in `createShapesForAssets`. They also cover failed replacements of a video and a cropped image.\n",
+		"findings": [
+			"The file has no video track, so `getVideoSize` returned 0\u00d70.",
+			"Creating the shape then failed validation, because a video shape needs a positive width.",
+			"Audio-only .mp4 and .mov files crashed the same way, and so did any image or custom asset with size 0.",
+			"`createShapesForAssets` also skips zero-size assets, which keeps other callers from crashing the editor.",
+			"It also pointed the shape at the new asset before the upload finished, so a failed upload left the shape on an asset with no src.",
+			"It now rejects, which you need to handle if you call it."
+		]
+	},
+	{
+		"draft": "pr-zero-size-media.1",
+		"text": "Dropping an audio-only video file on the canvas no longer crashes the editor. It now shows the \"Upload failed\" toast. Fixes #11218.\n\nAn audio-only .webm, .mp4, or .mov file has no video track, so the browser reports its size as 0\u00d70. tldraw built a video asset with that size. Creating the shape then threw a ValidationError, because a video shape's width must be positive. Images and custom assets with a size of 0 crashed the editor the same way.\n\nReplacing a video or image had a related bug. It didn't catch decode failures, and it pointed the shape at the new asset before the upload finished. If the upload failed, the shape stayed on an asset with no src.\n\n## What changed\n\n- `MediaHelpers.getVideoSize` now rejects if the video has no dimensions, and `getAssetInfo` rejects any asset whose width or height isn't a positive number.\n- Drop and replace catch these rejections and show \"Upload failed\". They don't show \"File type is not allowed\", because video/webm is an allowed type and the file only lacks a video track.\n- `createShapesForAssets` skips assets with no size, so no other code path can crash the editor this way.\n- On replace, a failed upload shows the toast, restores the shape's previous media, and deletes the new asset unless another shape already uses it.\n- The replace handler now creates its temporary asset preview after the file decodes.\n\n## Behavior change\n\n`MediaHelpers.getVideoSize` is public. It used to resolve `{ w: 0, h: 0 }` for audio-only files and now rejects. If you call it yourself, handle the rejection.\n\n## Tests\n\nNew tests cover dropping audio-only .webm, .mp4, and .mov files, dropping an image with no size, skipping zero-size assets in `createShapesForAssets`, and replacing a video or a cropped image when the upload or decode fails.\n",
+		"findings": [
+			"An audio-only .webm, .mp4, or .mov file has no video track, so the browser reports its size as 0\u00d70.",
+			"`MediaHelpers.getVideoSize` now rejects if the video has no dimensions, and `getAssetInfo` rejects any asset whose width or height isn't a positive number.",
+			"`createShapesForAssets` skips assets with no size, so no other code path can crash the editor this way.",
+			"New tests cover dropping audio-only .webm, .mp4, and .mov files, dropping an image with no size, skipping zero-size assets in `createShapesForAssets`, and replacing a video or a cropped image when the upload or decode fails."
+		]
+	},
+	{
+		"draft": "pr-zero-size-media.2",
+		"text": "Dropping an audio-only video file on the canvas no longer crashes the editor. It now shows the \"Upload failed\" toast, and replacing a video or image no longer leaves the shape pointing at an asset with no `src`. Fixes #11218.\n\nBefore, `getVideoSize` read `videoWidth` and `videoHeight`, which are 0 for a file with no video track, so the editor built a 0\u00d70 video asset. Creating the shape then threw a `ValidationError`, because the video shape needs a positive `w`. Audio-only .mp4 and .mov files crashed it the same way, as did any image or custom asset with size 0.\n\nNow `getVideoSize` rejects if the video has no dimensions, and `getAssetInfo` rejects any asset whose `w` or `h` is not a positive number. Drop and replace catch the rejection and show \"Upload failed\". They don't show \"File type is not allowed\", because video/webm is an allowed type and the file only lacks a video track. `createShapesForAssets` also skips zero-size assets, so no other caller can crash the editor this way.\n\nReplace had a second problem. It didn't catch decode failures, and it pointed the shape at the new asset before the upload finished, so a failed upload left the shape on an asset with no `src`. Now the handler creates the temporary asset preview only after the file decodes. If the upload fails, it shows the toast, restores the shape's previous media, and deletes the new asset unless another shape already uses it.\n\n## Behavior change\n\n`MediaHelpers.getVideoSize` is public. It used to resolve `{ w: 0, h: 0 }` for audio-only files and now rejects, so any caller that relied on the zero size needs to handle the rejection.\n\n## Tests\n\nThe new tests cover audio-only .webm, .mp4, and .mov drops, an image with no size, and `createShapesForAssets` skipping a zero-size asset while placing the others. They also cover replace with an audio-only video, and a failed upload on replace for a video and for a cropped image, where the shape must return to its earlier state.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01NTTFRws3o88gYcKHGT3pje\n",
+		"findings": [
+			"It now shows the \"Upload failed\" toast, and replacing a video or image no longer leaves the shape pointing at an asset with no `src`.",
+			"Before, `getVideoSize` read `videoWidth` and `videoHeight`, which are 0 for a file with no video track, so the editor built a 0\u00d70 video asset.",
+			"Now `getVideoSize` rejects if the video has no dimensions, and `getAssetInfo` rejects any asset whose `w` or `h` is not a positive number.",
+			"`createShapesForAssets` also skips zero-size assets, so no other caller can crash the editor this way.",
+			"It didn't catch decode failures, and it pointed the shape at the new asset before the upload finished, so a failed upload left the shape on an asset with no `src`.",
+			"It used to resolve `{ w: 0, h: 0 }` for audio-only files and now rejects, so any caller that relied on the zero size needs to handle the rejection.",
+			"The new tests cover audio-only .webm, .mp4, and .mov drops, an image with no size, and `createShapesForAssets` skipping a zero-size asset while placing the others."
+		]
+	},
+	{
+		"draft": "pr-zero-size-media.3",
+		"text": "Dropping an audio-only video file on the canvas no longer crashes the editor. Fixes #11218.\n\n## Why it crashed\n\nThe browser reports a size of 0\u00d70 for an audio-only .webm, because it has no video track. `getVideoSize` returned that size and the editor built a 0\u00d70 video asset. Creating the shape then threw a `ValidationError`, because the video shape needs a positive `w`. Audio-only .mp4 and .mov files crashed the same way, as did any image or custom asset with size 0.\n\nReplacing media had a related problem. It did not catch decode failures, and it pointed the shape at the new asset before the upload finished. If the upload failed, the shape was left on an asset with no `src`.\n\n## What changes\n\n`getVideoSize` now rejects when the video has no dimensions, and `getAssetInfo` rejects any asset whose `w` or `h` is not a positive number. Drop and replace catch the rejection and show the \"Upload failed\" toast. They don't show \"File type is not allowed\", because video/webm is an allowed type and the file only lacks a video track.\n\n`createShapesForAssets` also skips zero-size assets, which stops any other caller from crashing the editor this way.\n\nWhen an upload fails on replace, the handler shows the toast and restores the shape's previous media. It removes the new asset unless another shape already uses it. The temporary asset preview is now created only after the file decodes.\n\n## Behavior change for other callers\n\n`MediaHelpers.getVideoSize` is public. It used to resolve `{ w: 0, h: 0 }` for audio-only files and now rejects. If you call it, handle the rejection.\n\n## Tests\n\nNew tests cover audio-only .webm, .mp4, and .mov drops, an image with no size, and `createShapesForAssets` skipping a zero-size asset. They also cover replace restoring a video and a cropped image when the upload fails, and replace with an audio-only video.\n",
+		"findings": [
+			"`getVideoSize` now rejects when the video has no dimensions, and `getAssetInfo` rejects any asset whose `w` or `h` is not a positive number.",
+			"It did not catch decode failures, and it pointed the shape at the new asset before the upload finished.",
+			"`createShapesForAssets` also skips zero-size assets, which stops any other caller from crashing the editor this way.",
+			"They also cover replace restoring a video and a cropped image when the upload fails, and replace with an audio-only video."
+		]
+	}
+]

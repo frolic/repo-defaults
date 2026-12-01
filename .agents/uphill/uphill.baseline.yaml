@@ -3,3 +3,11 @@ linter:
     "*": { target: 4 }
   human-flag-rate:
     "*": { target: 2 }
+  sentence-catch:
+    agent: { target: 90 }
+    human: { target: 5 }
+  passage-accuracy:
+    "*": { target: 98 }
+  reviewer-catch:
+    found: { target: 70 }
+    clean: { target: 10 }

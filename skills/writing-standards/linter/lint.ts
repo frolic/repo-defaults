@@ -7,6 +7,13 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import nlp from 'compromise'
+// The word checks that repo-defaults runs over its own prose. The bundle includes them.
+import {
+	findCodePackageName,
+	findMadeUpActor,
+	findMissingSerialComma,
+	findRuledOutWord,
+} from '../../../src/prose.ts'
 // The build inlines the limits, so lint.mjs runs on its own after a download.
 import limits from './rules.json' with { type: 'json' }
 
@@ -225,6 +232,17 @@ function hasGenericSubject(ts: Tok[], verb: number | null): boolean {
 	return !!head && head.pos === 'DET' && GENERIC_DET.has(head.w.toLowerCase())
 }
 
+// A noun phrase of up to five words and then a finite verb. Humans often join a pronoun clause (", and it …").
+function newClause(ts: Tok[]): boolean {
+	const first = ts[0]
+	if (!first || !['DET', 'NOUN', 'PROPN', 'ADJ', 'NUM'].includes(first.pos)) return false
+	for (let i = 1; i < Math.min(ts.length, 6); i++) {
+		if (isFiniteVerb(ts, i)) return true
+		if (!['DET', 'NOUN', 'PROPN', 'ADJ', 'NUM'].includes(ts[i]!.pos)) return false
+	}
+	return false
+}
+
 function hasClause(ts: Tok[]): boolean {
 	// a subject-like word followed later by a finite verb
 	let subj = false
@@ -295,11 +313,27 @@ export function analyse(text: string, rules: Rules): SentenceResult {
 			w === '–' ||
 			w === ':' ||
 			(w === ',' && /^(so|then)$/i.test(raw[i + 1] ?? ''))
-		if (!joint) continue
-		const left = ts.slice(0, i)
+		const and = w === ',' && /^and$/i.test(raw[i + 1] ?? '')
+		if (!joint && !and) continue
+		// ", so that" states a purpose (P1), not a second main clause.
+		if (/^so$/i.test(raw[i + 1] ?? '') && /^that$/i.test(raw[i + 2] ?? '')) continue
+		let left = ts.slice(0, i)
 		const right = ts.slice(i + 1)
+		// After ", and" the right side must open with its own subject and verb ("…, and the server sends it"),
+		// not continue the verb phrase ("…, and returns null").
+		if (and && !newClause(ts.slice(i + 2))) continue
+		// "A, B, and C": an item with no verb before ", and" makes it a list.
+		if (and) {
+			const prev = raw.lastIndexOf(',', i - 1)
+			if (prev >= 0 && !ts.slice(prev + 1, i).some((_, k) => isFiniteVerb(ts, prev + 1 + k))) continue
+		}
 		const leftSub = left.find(isWord)
-		if (leftSub && SUBORD.has(leftSub.w.toLowerCase())) continue
+		if (leftSub && SUBORD.has(leftSub.w.toLowerCase())) {
+			// "If X, Y, and Z" or "If X, Y, so Z": the main clause Y starts after the comma that ends the subordinate clause.
+			const comma = left.findIndex((t) => t.w === ',')
+			if (!(and || w === ',') || comma < 0) continue
+			left = left.slice(comma + 1)
+		}
 		if (hasClause(left) && hasClause(right)) r.juxtaposed = true
 	}
 	const R = rules.sentence
@@ -318,6 +352,12 @@ export function analyse(text: string, rules: Rules): SentenceResult {
 	if (concreteTokens(detail) >= R.denseDetailTokens)
 		r.flags.push('H3 dense detail')
 	if (detailInParentheses(text)) r.flags.push('H4 detail in parentheses')
+	// Word rules from words.md.
+	if (findMadeUpActor(text)) r.flags.push('W1 made-up actor')
+	if (findMissingSerialComma(text)) r.flags.push('W2 no serial comma')
+	const ruledOut = findRuledOutWord(text)
+	if (ruledOut) r.flags.push(`W3 ruled-out word "${ruledOut}"`)
+	if (findCodePackageName(text)) r.flags.push('W4 package name in a code span')
 	return r
 }
 

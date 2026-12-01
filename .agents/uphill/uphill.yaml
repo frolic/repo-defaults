@@ -4,6 +4,12 @@ linter:
   rule-separation: { better: higher, description: Make each rule flag agent sentences far more often than human ones. }
   # Percent of human sentences a rule flags. Every flag here is a false positive.
   human-flag-rate: { description: Do not flag human sentences. }
+  # Percent of agent and of human sentences with at least one flag.
+  sentence-catch: { description: Flag most agent sentences and few human ones. }
+  # Percent of 3- and 5-sentence passages that get the right verdict.
+  passage-accuracy: { better: higher, description: Fail agent passages and pass human passages. }
+  # Percent of the sentences that a reviewer flagged in skill drafts (found) and did not flag (clean) that the linter flags.
+  reviewer-catch: { description: Flag the sentences a reviewer flags, and leave the others alone. }
   # Whole-document verdicts on 40-sentence chunks of each corpus.
   doc-verdict: { description: Fail agent documents and pass human documents. }
   # Reviewer examples. Todo examples count as misses.
