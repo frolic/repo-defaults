@@ -1,0 +1,24 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 10,
+	"tools": {
+		"Skill": 1,
+		"Read": 1,
+		"Bash": 4,
+		"Write": 2
+	},
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "Without the step, a duplicate that arrives without a resolving install stays until the next install that writes the lockfile.",
+			"rule": "S2 and S7: the subject is a generic \"a duplicate\" with a relative clause, so the sentence reads as a rule for a class instead of saying what happens. It also breaks P1: the condition is packed into noun clauses (\"that arrives without a resolving install\", \"that writes the lockfile\") instead of an if or when clause, such as \"If a duplicate arrives without a resolving install, it stays until the next install writes the lockfile.\""
+		}
+	]
+}

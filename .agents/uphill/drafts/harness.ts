@@ -21,6 +21,8 @@ export interface Verdict {
 	writer: string
 	judge: string
 	turns: number
+	// The writer's own tool calls by tool name. An Agent or Task call means it started a reviewer.
+	tools: Record<string, number>
 	facts: boolean[]
 	findings: { sentence: string; rule: string }[]
 }

@@ -1,0 +1,38 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 11,
+	"tools": {
+		"Skill": 1,
+		"Read": 3,
+		"Write": 1,
+		"Bash": 2,
+		"Edit": 2
+	},
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "That lets the tool see that the composer was open.",
+			"rule": "One reading only: \"That\" points at the whole previous sentence instead of one thing, and it makes the tool the actor that \"sees\"."
+		},
+		{
+			"sentence": "Click empty canvas elsewhere: the composer closes and the select tool is active.",
+			"rule": "Use a colon only before a list or an example (also S3: two main clauses in one sentence). Write \"Click empty canvas elsewhere. The composer closes and the select tool becomes active.\""
+		},
+		{
+			"sentence": "Pick the comment tool again: the draft text is restored.",
+			"rule": "Use a colon only before a list or an example (also S3: two main clauses in one sentence). Write \"Pick the comment tool again to see the draft text restored.\""
+		}
+	]
+}

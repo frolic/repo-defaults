@@ -1,0 +1,27 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 7,
+	"tools": {
+		"Skill": 1,
+		"Read": 3,
+		"Bash": 1
+	},
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "If you don't pass an `assetId`, the function makes one from a hash of the file contents, so the same file always gets the same id.",
+			"rule": "S3 / P1: two full clauses joined by \", so\". Make the result a purpose or condition clause, or split into two sentences, e.g. \"... from a hash of the file contents. The same file therefore always gets the same id.\""
+		},
+		{
+			"sentence": "Assets without a width and height, such as bookmarks, are not checked for size.",
+			"rule": "S1 / S2 / S4: the main verb comes after the eighth word because the subject is long and carries an appositive. Put the verb early: \"The function doesn't check the size of assets without a width and height, such as bookmarks.\""
+		}
+	]
+}

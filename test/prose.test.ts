@@ -19,9 +19,15 @@ const root = join(import.meta.dirname, '..');
 test('the prose in this repo follows writing.md', () => {
   const writing = join(root, 'writing.md');
   const words = join(root, 'skills/writing-standards/words.md');
-  // prose.ts and this file quote the patterns in code and in their tests.
+  // prose.ts and this file quote the patterns in code and in their tests. The draft runs are model
+  // output that the uphill drafts category scores, not prose of this repo.
   const files = walk(root, {
-    skip: [join(root, 'vendor'), join(root, 'src/prose.ts'), join(root, 'test/prose.test.ts')],
+    skip: [
+      join(root, 'vendor'),
+      join(root, '.agents/uphill/drafts/runs'),
+      join(root, 'src/prose.ts'),
+      join(root, 'test/prose.test.ts'),
+    ],
   });
   // The writing-standards rule book and linter quote the em dash as a pattern to find.
   const writingStandards = [

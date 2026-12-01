@@ -1,0 +1,27 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 8,
+	"tools": {
+		"Skill": 1,
+		"Read": 3,
+		"Bash": 2
+	},
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "The worker sent none, so the copy failed and nothing reported it.",
+			"rule": "S3: more than one main clause per sentence (\"X, so Y\", then a second noun-subject clause after \"and\"). Also P1/words.md \"X. So Y.\" chains: state the cause as a subordinate clause, e.g. \"The copy failed silently because the worker sent no user agent.\""
+		},
+		{
+			"sentence": "If it doesn't, images that go through resizing may still get the 403.",
+			"rule": "S2: relative clause inside the subject (\"images that go through resizing\"); G1: the clause restates what \"resizing\" already says. Write \"resized images may still get the 403\"."
+		}
+	]
+}

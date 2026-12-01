@@ -1,0 +1,35 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 12,
+	"tools": {
+		"Skill": 1,
+		"Read": 1,
+		"Bash": 5,
+		"Write": 1,
+		"Edit": 2
+	},
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "I found this while working on the ChatGPT/Codex plugin.",
+			"rule": "words.md: justify a change by what it does, not by where it came from; keep the repo self-contained and don't name another project. Describe the use case instead, such as a sandboxed view that loads images only from allowed hosts."
+		},
+		{
+			"sentence": "Its sandboxed view can only load images from tldraw's own hosts.",
+			"rule": "words.md: don't name or refer to another project. \"Its\" points at the plugin named in the previous sentence. State the use case directly, such as an embedded view that loads images only from tldraw's hosts."
+		}
+	]
+}

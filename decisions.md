@@ -91,3 +91,9 @@ Choices made in this repo, with the options considered and the reason for each. 
 - **Options:** only the pass/fail gate in `test/writingStandards.test.ts`; continuous metrics with uphill.
 - **Trade-offs:** the gate shows whether a rule separates the corpus files by 2x, but not by how much, and not how often it flags human text. uphill adds a dev dependency and a config in `.agents/uphill/`.
 - **Chosen:** uphill, with the `linter` category in `.agents/uphill/uphill.yaml`. The metric script imports `lint.ts`, so a run takes about 2 seconds. Other categories can share the config.
+
+## The writing skill is measured on cached drafts
+
+- **Options:** judge the skill by hand on real PRs; generate drafts on every uphill run; generate drafts once for each version of the skill and score the cached drafts.
+- **Trade-offs:** drafts cost model calls and take minutes. Two runs of the same skill also differ. With cached drafts, `uphill` runs fast and gives the same score each time. After each change to the skill, someone must generate the drafts again.
+- **Chosen:** `.agents/uphill/drafts/generate.ts` writes and judges 4 drafts for each of 13 tasks, and stores them under a hash of the skill files. `.agents/uphill/metrics/drafts.ts` scores them without a model. Facts kept, code names kept, and length are guard metrics. They stop a climb that wins by cutting facts.

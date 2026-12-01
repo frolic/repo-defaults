@@ -31,6 +31,8 @@ drafts:
   review-findings: { poor: 3, description: Write sentences that a reviewer does not flag. }
   # The linter's document verdict for each draft. Drafts under 4 sentences skip.
   lint-pass: { description: Keep each draft's structure score under the human limit. }
+  # Whether the writer started a reviewer agent, which step 3 of SKILL.md asks for on every draft.
+  review-ran: { description: Run the review pass on every draft. }
   # Each draft's prose words over the reference text's, from 0.5 to 1.5. A guard against fragments and padding.
   length: { description: Keep each draft near the length of its reference text. }
   # Turns the writer takes. A tripwire with no target: a change to the workflow shows in review.

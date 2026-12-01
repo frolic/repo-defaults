@@ -1,0 +1,36 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 8,
+	"tools": {
+		"Skill": 1,
+		"Read": 3,
+		"Write": 1,
+		"Bash": 1
+	},
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		false,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "This happened in another repo on 2026-11-09.",
+			"rule": "words.md: keep each repo self-contained. Don't mention another repo, and justify the change by what it does, not by where the problem came from."
+		},
+		{
+			"sentence": "Every branch then stays red until someone commits a dedupe.",
+			"rule": "S7: a subject that starts with \"every\" states a rule for a class. Say what happens in the case instead, for example \"The Checks workflow then fails on every branch until someone commits a dedupe.\""
+		},
+		{
+			"sentence": "Duplicates can still enter the lockfile without an install, for example through a clean merge of two branches, `--no-verify`, or a web edit.",
+			"rule": "G1: \"of two branches\" is a detail the reader assumes, because a merge always combines branches."
+		}
+	]
+}

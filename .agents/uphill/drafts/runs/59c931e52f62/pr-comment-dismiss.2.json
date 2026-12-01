@@ -1,0 +1,49 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 9,
+	"tools": {
+		"Skill": 1,
+		"Read": 3,
+		"Bash": 2,
+		"Write": 1
+	},
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "`CommentIdle.onPointerDown` switches to the select tool, and the tool's `onExit` drops the composer.",
+			"rule": "S3: two main clauses joined by \", and\" with a noun subject in the second. Write two sentences."
+		},
+		{
+			"sentence": "The dismiss listener now skips presses inside the editor's `.tl-canvas`, so the tool can see that the composer was open.",
+			"rule": "S3 and P1: a \"X, so Y\" chain. State the purpose as a clause, for example \"to let the tool see that the composer was open\"."
+		},
+		{
+			"sentence": "The click that dismisses the composer is consumed.",
+			"rule": "S2: a relative clause inside the subject. Also S6, because the sentence ends on a bare passive verb and doesn't say what consumes the click."
+		},
+		{
+			"sentence": "Right-click, middle-button, and spacebar pans on the canvas no longer close the composer, because those presses don't reach the tool's `onPointerDown`.",
+			"rule": "S2 and S4: a heavy subject puts most of the words before the main verb. Name the thing in a few words first, for example \"Right-click, middle-button, and spacebar pans no longer close the composer\"."
+		},
+		{
+			"sentence": "Click empty canvas elsewhere: the composer closes and the select tool is active.",
+			"rule": "S3 and words.md colon rule: the colon joins two full clauses and doesn't introduce a list or an example. Write two sentences."
+		},
+		{
+			"sentence": "Unit tests: the updated test in `comment-tool.test.ts` fails on `main` (the second click re-places the composer)",
+			"rule": "words.md colon rule, H4, and H3: the colon is not before a list, and the parenthesis holds detail. Move the detail into its own sentence."
+		}
+	]
+}

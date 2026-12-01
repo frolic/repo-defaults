@@ -1,0 +1,44 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 8,
+	"tools": {
+		"Skill": 1,
+		"Read": 1,
+		"Bash": 4
+	},
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "`CommentIdle.onPointerDown` switches to the select tool, and the tool's `onExit` drops the composer.",
+			"rule": "S3: two full clauses with separate noun subjects joined by \", and\". Write two sentences."
+		},
+		{
+			"sentence": "The dismiss listener skips presses inside the editor's `.tl-canvas`, so the tool can see that the composer was open.",
+			"rule": "S3 and P1: an \"X, so Y\" chain that states a result instead of a purpose clause. Also personifies code (\"the tool can see\"). Write \"The dismiss listener skips presses inside the editor's `.tl-canvas` so the tool knows the composer was open.\""
+		},
+		{
+			"sentence": "Right-click and middle-button or spacebar pans on the canvas no longer close the composer, because those presses don't reach the tool's `onPointerDown`.",
+			"rule": "One reading only: the subject is a long string that mixes \"and\" and \"or\", so the reader can't tell which items are grouped. Reword or split it."
+		},
+		{
+			"sentence": "`PendingComposer` listens for `pointerdown` in the capture phase and cleared `pendingComment` on any outside press.",
+			"rule": "H3: three code tokens in one sentence, where the first paragraph should stay at the level of behaviour. The tense also shifts from \"listens\" to \"cleared\"."
+		},
+		{
+			"sentence": "Click empty canvas elsewhere: the composer closes and the select tool is active.",
+			"rule": "S3 and the colon rule in words.md: the colon joins two clauses and does not introduce a list or an example. Write two sentences."
+		}
+	]
+}

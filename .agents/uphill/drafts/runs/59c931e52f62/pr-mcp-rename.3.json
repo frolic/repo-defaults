@@ -1,0 +1,29 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 10,
+	"tools": {
+		"Skill": 1,
+		"Read": 3,
+		"Write": 2,
+		"Bash": 2
+	},
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "The rename therefore did nothing, and the op still reported success.",
+			"rule": "S3 One main clause per sentence: two full clauses with their own noun subjects are joined by \", and the op\". Write two sentences, or make the second a subordinate clause."
+		}
+	]
+}

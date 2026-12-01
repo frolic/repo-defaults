@@ -1,0 +1,19 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 7,
+	"tools": {
+		"Skill": 1,
+		"Read": 1,
+		"Bash": 2,
+		"Edit": 1
+	},
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": []
+}

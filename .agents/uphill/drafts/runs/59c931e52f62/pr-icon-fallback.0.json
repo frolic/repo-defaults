@@ -1,0 +1,40 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 12,
+	"tools": {
+		"Skill": 1,
+		"Read": 2,
+		"Bash": 5,
+		"Write": 2
+	},
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "Because of the crash, standalone components in @tldraw/commenting, such as `CommentsList`, `SendButton`, and `ReactionPicker`, could not use the shared icon set.",
+			"rule": "S1/S2: a long subject with an inserted appositive puts the main verb late. H3: three code names in one sentence. Say that standalone components in @tldraw/commenting could not use the shared icon set, and move the names to their own sentence."
+		},
+		{
+			"sentence": "If there is no provider, the hook returns `defaultUiAssetUrls`, which are the defaults that `<Tldraw>` starts from.",
+			"rule": "G1: the trailing clause tells the reader what they would already assume about a value named `defaultUiAssetUrls`. Delete it. W4/H3: two code names plus a nested relative clause."
+		},
+		{
+			"sentence": "Inside a provider it returns the provided URLs, so behaviour there is unchanged.",
+			"rule": "S3/P1: two clauses with different subjects joined by \"so\". Write two sentences, or state the condition as a clause, such as \"Inside a provider it still returns the provided URLs.\""
+		},
+		{
+			"sentence": "This lets @tldraw/commenting move off its inline icons without requiring a provider for its standalone components.",
+			"rule": "One reading only: \"This\" points at the whole previous change instead of one thing. Also figurative \"move off\". Write \"After this change, @tldraw/commenting can replace its inline icons without requiring a provider.\""
+		}
+	]
+}

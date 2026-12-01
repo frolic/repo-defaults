@@ -1,0 +1,37 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 8,
+	"tools": {
+		"Skill": 1,
+		"Read": 3,
+		"Bash": 2
+	},
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "Other sites that require a user agent should work too.",
+			"rule": "S2: relative clause in the subject. Write \"Other sites should work too if they require a user agent.\""
+		},
+		{
+			"sentence": "I found the bug while working on the ChatGPT/Codex plugin.",
+			"rule": "words.md: keep each repo self-contained and justify a change by what it does, not where it came from. This names another project and says how the bug was found."
+		},
+		{
+			"sentence": "Its sandboxed view loads images only from tldraw's own hosts, so a failed copy appeared as a missing preview.",
+			"rule": "S3 (\"X, so Y\" joins two clauses, so state the reason as a subordinate clause), and words.md self-containment: \"Its\" refers to the other project's plugin."
+		}
+	]
+}

@@ -1,0 +1,20 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 5,
+	"tools": {
+		"Skill": 1,
+		"Read": 1,
+		"Bash": 1
+	},
+	"facts": [
+		true,
+		false
+	],
+	"findings": [
+		{
+			"sentence": "// Some hosts, Wikimedia among them, answer 403 if the request has no user agent.",
+			"rule": "words.md: keep each repo self-contained. Don't name another site or project in a comment unless the repo depends on it. Describe the use case instead, for example \"Some hosts answer 403 if the request has no user agent.\" The appositive \"Wikimedia among them\" also fails the deletion test, because the reader already assumes some hosts do this."
+		}
+	]
+}

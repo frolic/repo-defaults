@@ -1,0 +1,31 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 10,
+	"tools": {
+		"Bash": 5,
+		"Skill": 1,
+		"Write": 2
+	},
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "The `pnpm dedupe --check` step in the Checks workflow is what turned CI red.",
+			"rule": "words.md: say what a thing does with its own verb ('a reader follows the head', not 'the head is what a reader follows'). Write: The `pnpm dedupe --check` step in the Checks workflow turned CI red."
+		},
+		{
+			"sentence": "If a new npm release clears `minimumReleaseAge`, the check wants to collapse versions in an unchanged lockfile, and that is the likely reason every branch went red this morning.",
+			"rule": "words.md: don't personify code (the check 'wants' to collapse versions). Also: 'that' points at a whole clause (One reading only), S3 (two main clauses joined by ', and'), S5 (over 25 words with several parts), and the 'in an unchanged lockfile' phrase repeats what the previous sentence already said (G1)."
+		},
+		{
+			"sentence": "After the change, a duplicate added without an install that writes the lockfile stays until the next install that writes it.",
+			"rule": "S2/S7: a long generic subject ('a duplicate added without an install that writes the lockfile') with a relative clause, which states a rule for a class instead of what happens. Reword as a condition, for example: If you add a duplicate without an install that writes the lockfile, it stays until the next install that does."
+		}
+	]
+}

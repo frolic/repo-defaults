@@ -1,0 +1,38 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 10,
+	"tools": {
+		"Skill": 1,
+		"Read": 1,
+		"Bash": 5,
+		"Write": 1
+	},
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "`NodeSqliteWrapper` already supports both, so each template only changes its import and constructor.",
+			"rule": "S3: one main clause per sentence. Two full clauses are joined by \", so\". Make the reason a subordinate clause or write two sentences (P1)."
+		},
+		{
+			"sentence": "I ran steps 1–4 for both templates on Node 26 with a small throwaway client (raw WebSocket for the simple server, socket.io-client for the other).",
+			"rule": "H4: side detail in parentheses. The parenthesis holds a list of specifics that should be its own sentence or be left out."
+		},
+		{
+			"sentence": "I couldn't run Node 22.13 or 24 locally, so the warning behavior there comes from Node's docs.",
+			"rule": "S3: one main clause per sentence. Two full clauses are joined by \", so\"."
+		}
+	]
+}

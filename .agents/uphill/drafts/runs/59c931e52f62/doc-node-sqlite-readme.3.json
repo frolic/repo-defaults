@@ -1,0 +1,31 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 12,
+	"tools": {
+		"Skill": 1,
+		"Read": 1,
+		"Bash": 6,
+		"Write": 1,
+		"Edit": 1
+	},
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "Before a room id becomes a file name, the server replaces each character that isn't a letter, a digit, `_` or `-` with `_`.",
+			"rule": "words.md serial comma (W2): no comma before the `or` that ends the list \"a letter, a digit, `_` or `-`\""
+		},
+		{
+			"sentence": "A room id can't reach a path outside `.rooms`.",
+			"rule": "S7 (a rule for a class, not what happens). It also uses the figurative verb \"reach\" and states the result as a slogan instead of naming the mechanism, for example \"The replacement keeps every room file inside `.rooms`.\""
+		}
+	]
+}
