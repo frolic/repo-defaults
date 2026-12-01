@@ -26,7 +26,7 @@ Follow words.md and these structure rules while you draft:
 - Put long objects and new information at the end (S4, S6).
 - Say what happens in a specific case, often with "if", not the rule for a class of things (S7).
 - Write from general to specific, so that the reader can stop at any point and still know the whole change (H1 to H5). Open with a short, plain sentence. Give plain context before the first API name, file, or number. Keep most sentences at the level of behaviour, keep side detail out of parentheses, and keep list items short.
-- Leave out details the reader can assume (G1).
+- Leave out details the reader can assume (G1). A fact from your notes or the source is not such a detail: keep what happened, its cause, its effect for the user, and the event that started the change.
 
 ### 2. Lint
 
@@ -64,6 +64,7 @@ Then read each finding. Dismiss a rewrite that drops a fact or a reason, or read
 - Don't change quoted text, code, API names, or release-note lines that a template requires.
 - If a rule conflicts with what the user asked for, follow the user and say which rule you broke.
 - A flag is a hint. If a flagged sentence is already the clearest way to say it, keep it.
+- Before you finish, compare the final text with your notes or the source. Put back each fact that a pass dropped.
 
 ## Notice and fix misses
 
