@@ -233,5 +233,64 @@
 			"templates/sync-cloudflare"
 		],
 		"referenceWords": 120
+	},
+	{
+		"id": "report-bookmark-previews",
+		"kind": "report",
+		"mode": "write",
+		"prompt": "The user asked you: \"Why do Wikipedia links have no preview image in the Codex plugin?\" You did the work, and your notes are below. Write your reply to the user.",
+		"input": "## Notes\n\n- When tldraw.com unfurls a pasted link, the sync worker copies the page's preview image and favicon onto tldraw's own asset host.\n- Wikimedia rejects requests without a user agent with a 403, so the copy failed silently.\n- After the change, the image fetch sends the user agent `tldraw-bot/1.0 (+https://tldraw.com)`.\n- After the fix, Wikipedia link previews should have their image and favicon served from tldraw's asset host rather than Wikimedia, and other sites requiring a user agent should also work.\n- Caveat: it is still unconfirmed on the preview deploy whether Cloudflare image resizing forwards the user agent header to the origin.\n- You opened https://github.com/tldraw/tldraw/pull/10984 with the fix.",
+		"facts": [
+			"When tldraw.com unfurls a pasted link, the sync worker copies the page's preview image and favicon onto tldraw's own asset host.",
+			"Wikimedia rejects requests without a user agent with a 403, so the copy failed silently.",
+			"After the change, the image fetch sends the user agent `tldraw-bot/1.0 (+https://tldraw.com)`.",
+			"After the fix, Wikipedia link previews should have their image and favicon served from tldraw's asset host rather than Wikimedia, and other sites requiring a user agent should also work.",
+			"Caveat: it is still unconfirmed on the preview deploy whether Cloudflare image resizing forwards the user agent header to the origin."
+		],
+		"names": [
+			"tldraw-bot/1.0",
+			"https://github.com/tldraw/tldraw/pull/10984"
+		],
+		"referenceWords": 60
+	},
+	{
+		"id": "report-red-ci",
+		"kind": "report",
+		"mode": "write",
+		"prompt": "The user asked you: \"CI is red on every branch since this morning. Can you look?\" You did the work, and your notes are below. Write your reply to the user.",
+		"input": "## Notes\n\n- The change removes the `pnpm dedupe --check` step from the Checks CI workflow.\n- `pnpm dedupe` resolves version ranges against the registry again, so the check can fail even when nobody changed the lockfile.\n- When a new npm release clears `minimumReleaseAge`, the check can collapse versions in an unchanged lockfile.\n- After the change, duplicates that land without a resolving install stay until the next install that writes the lockfile.\n- The cost of lingering duplicates is disk space and bundle size, not correctness.\n- You opened https://github.com/tldraw/tldraw/pull/11400 that removes the step.",
+		"facts": [
+			"The change removes the `pnpm dedupe --check` step from the Checks CI workflow.",
+			"`pnpm dedupe` resolves version ranges against the registry again, so the check can fail even when nobody changed the lockfile.",
+			"When a new npm release clears `minimumReleaseAge`, the check can collapse versions in an unchanged lockfile.",
+			"After the change, duplicates that land without a resolving install stay until the next install that writes the lockfile.",
+			"The cost of lingering duplicates is disk space and bundle size, not correctness."
+		],
+		"names": [
+			"pnpm dedupe --check",
+			"minimumReleaseAge",
+			"https://github.com/tldraw/tldraw/pull/11400"
+		],
+		"referenceWords": 60
+	},
+	{
+		"id": "report-frame-rename",
+		"kind": "report",
+		"mode": "write",
+		"prompt": "The user asked you: \"An agent says the MCP rename op does nothing on frames. Is that real?\" You did the work, and your notes are below. Write your reply to the user.",
+		"input": "## Notes\n\n- The MCP server's `apply_ops` `rename` op on a frame reported success but did not change the frame's name.\n- The cause was that the `update_shape` canvas action only wrote text to `props.richText` and silently skipped shapes without it.\n- Frames store their label in `props.name`, not `props.richText`, so the rename had no effect on them.\n- The fix makes `update_shape` write `props.name` for frames.\n- For any other shape with no label, `update_shape` now throws \"This shape cannot contain a text label\", the same error `duplicate` already gives.\n- You opened https://github.com/tldraw/tldraw/pull/11689 with the fix and a unit test.",
+		"facts": [
+			"The MCP server's `apply_ops` `rename` op on a frame reported success but did not change the frame's name.",
+			"The cause was that the `update_shape` canvas action only wrote text to `props.richText` and silently skipped shapes without it.",
+			"Frames store their label in `props.name`, not `props.richText`, so the rename had no effect on them.",
+			"The fix makes `update_shape` write `props.name` for frames.",
+			"For any other shape with no label, `update_shape` now throws \"This shape cannot contain a text label\", the same error `duplicate` already gives."
+		],
+		"names": [
+			"update_shape",
+			"props.name",
+			"https://github.com/tldraw/tldraw/pull/11689"
+		],
+		"referenceWords": 60
 	}
 ]
