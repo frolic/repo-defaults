@@ -1,0 +1,35 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 9,
+	"facts": [
+		false,
+		false,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "Renaming a frame through the MCP server's `apply_ops` now changes the frame's name.",
+			"rule": "S1/S2: the subject is eight words long, so the main verb comes late. Use a short subject, for example 'The MCP server's `apply_ops` now renames frames.'"
+		},
+		{
+			"sentence": "Frames keep their label in `props.name`, so the rename did nothing except stamp `meta.agentEdit`.",
+			"rule": "S3/P1: two full clauses joined by ', so'. Split them or make the cause a subordinate clause, for example 'Because frames keep their label in `props.name`, the rename only stamped `meta.agentEdit`.'"
+		},
+		{
+			"sentence": "If any other shape has no label, it throws \"This shape cannot contain a text label\", the same error `duplicate` already gives.",
+			"rule": "One reading only: 'it' could mean the shape or `update_shape`. Name `update_shape`."
+		},
+		{
+			"sentence": "A `rename` or a `place` with `text` on a line, an image or a similar shape now returns an op error instead of claiming success.",
+			"rule": "S2/S7: the subject starts with 'A' and runs eleven words. It also breaks the words.md rule for a comma before the final 'or' in a list of three ('a line, an image, or a similar shape'). 'Claiming success' makes the op act like a person; say 'reporting success', as the first paragraph does."
+		}
+	]
+}

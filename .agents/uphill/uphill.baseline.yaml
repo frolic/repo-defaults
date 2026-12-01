@@ -8,3 +8,12 @@ linter:
     human: { target: 5 }
   passage-accuracy:
     "*": { target: 98 }
+drafts:
+  facts-kept:
+    "*": { target: 100 }
+  names-kept:
+    "*": { target: 100 }
+  flagged-sentences:
+    "*": { target: 22 }
+  review-findings:
+    "*": { target: 0.5 }

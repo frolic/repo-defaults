@@ -1,0 +1,35 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 12,
+	"facts": [
+		false,
+		false,
+		true,
+		true,
+		true,
+		false,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "Renaming a frame through the `rename` op of the MCP server's `apply_ops` now changes the frame's name.",
+			"rule": "S2/H1: the subject is long and the opening sentence is packed with code identifiers. Open with plain words, for example \"Renaming a frame with the MCP server now changes its name.\""
+		},
+		{
+			"sentence": "Frames keep their label in `props.name`, so the rename changed nothing except `meta.agentEdit`, which it stamped before reporting success.",
+			"rule": "S3: two full clauses joined by \", so\", plus a trailing \"which\" clause. Split into separate sentences. Also S5 (many parts) and the table row on \"X. So Y.\" chains."
+		},
+		{
+			"sentence": "A shape with neither property, such as a line or an image, now throws \"This shape cannot contain a text label\", the same error `duplicate` gives.",
+			"rule": "S7/S2: a generic \"A shape with …\" subject of 5 words with an inserted appositive. Say what happens in a case: \"If a shape has neither property, such as a line, `update_shape` now throws …\". The trailing appositive \"the same error `duplicate` gives\" also personifies code (\"gives\"); \"throws\" is the literal verb."
+		},
+		{
+			"sentence": "A `rename` or a `place` with `text` on such a shape returns an op error instead of claiming success.",
+			"rule": "S7/S2: a generic \"A … on such a shape\" subject that states a rule for a class. Write it as a condition: \"If you `rename` such a shape, the op now returns an error.\" Also \"claiming success\" personifies the op; the earlier sentence says \"reported success\"."
+		}
+	]
+}

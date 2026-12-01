@@ -1,0 +1,56 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 8,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "`templates/simple-server-example` and `templates/socketio-server-example` now use Node's built-in `node:sqlite` (`DatabaseSync`) instead of `better-sqlite3`.",
+			"rule": "H4: a parenthesis holds a concrete token; H3: three code tokens in one sentence, in the second sentence of the opening, before the reader has plain context"
+		},
+		{
+			"sentence": "`NodeSqliteWrapper` already supports both, so each template changes only its import and constructor.",
+			"rule": "S3: two full clauses joined with ', so'; P1: state the condition or purpose as a clause"
+		},
+		{
+			"sentence": "Both templates no longer list `better-sqlite3` or `@types/better-sqlite3`, and the `better-sqlite3: true` entry is gone from `allowBuilds`.",
+			"rule": "S3: two full clauses side by side; H3: dense code tokens"
+		},
+		{
+			"sentence": "The repo root allows `>=22.12.0`, but on 22.12 `node:sqlite` needs `--experimental-sqlite`.",
+			"rule": "S3: two full clauses joined with 'but'; H3: dense code tokens"
+		},
+		{
+			"sentence": "I raised the minimum by one patch version instead of adding the flag to the dev scripts, because the flag would do nothing on newer Node versions and would break if a later release drops it.",
+			"rule": "S5: long sentence with several parts; S3: a second clause that gives the reason"
+		},
+		{
+			"sentence": "I left it visible, because `--no-warnings` or a `process.emitWarning` override would also hide other warnings in a starter that people copy.",
+			"rule": "G1/made-up actor: 'a starter that people copy' is a trailing relative clause the reader would assume, and 'people' is an invented actor; S3: reason clause joined with a comma"
+		},
+		{
+			"sentence": "Connect a client (or `pnpm dev`), draw something, and check that `.rooms/<roomId>.db` gets created.",
+			"rule": "H4: a parenthesis holds a concrete token"
+		},
+		{
+			"sentence": "I couldn't run Node 22.13 or 24 locally, so the warning behavior there comes from Node's docs.",
+			"rule": "S3: two full clauses joined with ', so'; words.md: 'X, so Y' chain, write the cause as a subordinate clause"
+		},
+		{
+			"sentence": "The Node and socket.io sync server templates now use Node's built-in `node:sqlite` instead of `better-sqlite3`, so they no longer need a native module.",
+			"rule": "S3: two full clauses joined with ', so'; P1: state the result as a purpose or condition clause"
+		}
+	]
+}

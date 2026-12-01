@@ -1,0 +1,36 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 10,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "An audio-only .webm, .mp4, or .mov file has no video track, so the browser reports its size as 0×0.",
+			"rule": "S3 (two full clauses joined with \", so\"; state the cause as a subordinate clause, e.g. \"Because an audio-only file has no video track, the browser reports its size as 0×0\"). Also S7 (generic class-style subject)."
+		},
+		{
+			"sentence": "`MediaHelpers.getVideoSize` now rejects if the video has no dimensions, and `getAssetInfo` rejects any asset whose width or height isn't a positive number.",
+			"rule": "S3/S5 (two main clauses in one long sentence, with several code names); split into two sentences."
+		},
+		{
+			"sentence": "`createShapesForAssets` skips assets with no size, so no other code path can crash the editor this way.",
+			"rule": "S3 (\"X, so Y\" with two full clauses); words.md \"X. So Y.\" chain pattern: put the cause in a subordinate clause or split the sentence."
+		},
+		{
+			"sentence": "New tests cover dropping audio-only .webm, .mp4, and .mov files, dropping an image with no size, skipping zero-size assets in `createShapesForAssets`, and replacing a video or a cropped image when the upload or decode fails.",
+			"rule": "S5 (long, four-part list) and words.md list rule (the last item contains its own \"or\" twice, so separate the items with semicolons or reword); also H3 (dense detail)."
+		}
+	]
+}

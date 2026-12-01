@@ -1,0 +1,26 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 7,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		false,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "Duplicates can still land without an install, for example through a clean merge of two branches, `--no-verify`, or a web edit.",
+			"rule": "words.md: use literal verbs, not figurative ones such as \"lands\" (compare the row \"mime-stream lands just before dkim needs it\"). Write \"Duplicates can still be added without an install\"."
+		},
+		{
+			"sentence": "If a new npm release clears `minimumReleaseAge`, it can collapse versions in an unchanged lockfile, and every branch stays red until someone commits a dedupe.",
+			"rule": "words.md: don't invent an actor (\"someone commits a dedupe\" describes nobody). Name the real event, such as \"until a dedupe is committed\". The sentence also joins two clauses with different subjects and runs 33 words (S3, S5)."
+		}
+	]
+}

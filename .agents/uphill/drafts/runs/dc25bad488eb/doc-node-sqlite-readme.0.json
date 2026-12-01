@@ -1,0 +1,28 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 12,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "Before the server builds the file name, it replaces every character in the room id that isn't a letter, digit, `_` or `-` with `_`.",
+			"rule": "Words: put a comma before the `and` or `or` that ends a list of three or more items (\"a letter, digit, `_`, or `-`\")."
+		},
+		{
+			"sentence": "This keeps every database inside `.rooms`.",
+			"rule": "One reading only: \"this\" points at the whole previous sentence instead of one thing. Say what the replacement does, for example \"The replacement keeps every database inside `.rooms`\"."
+		},
+		{
+			"sentence": "Because it goes through `NodeSqliteWrapper` and `SQLiteSyncStorage`, you have no native module to install or compile.",
+			"rule": "One reading only: \"it\" has no clear antecedent (the server, the module, or the wrapper). The stated cause is also wrong, because the wrappers don't remove the native module. Say that the built-in `node:sqlite` module means there is nothing to install or compile."
+		}
+	]
+}
