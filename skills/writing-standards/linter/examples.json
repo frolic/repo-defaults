@@ -45,8 +45,9 @@
 	{
 		"text": "Google does not document the spend cap's error, so a refusal the app does not recognise holds runs after 15 minutes, and the provider's message is shown.",
 		"expect": "fail",
-		"rules": ["S3", "S5"],
-		"source": "agent PR, 2026"
+		"rules": ["S3"],
+		"source": "agent PR, 2026",
+		"note": "27 words in three parts. S5 needs four parts, so only S3 flags it."
 	},
 	{
 		"text": "Interfaces that just arrived (and therefore just announced) are skipped that tick.",
@@ -130,10 +131,8 @@
 	},
 	{
 		"text": "I added `VSCE_PAT` secret (my own personal access token from the dev.azure.com), which will expire in 1 year.",
-		"expect": "fail",
-		"rules": ["H4"],
+		"expect": "pass",
 		"source": "PR, 2024",
-		"note": "Humans use parentheses too. H4 is a rate rule.",
-		"todo": "Human sentence: expected to be flagged now and then."
+		"note": "Human sentence. The parenthesis holds plain words, not a concrete detail or a list, so H4 passes it."
 	}
 ]

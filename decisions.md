@@ -85,3 +85,9 @@ Choices made in this repo, with the options considered and the reason for each. 
 - **Options:** include rules about a repo's packages, runtimes, and test layout; include only rules that any TypeScript repo can follow.
 - **Trade-offs:** rules such as "use only the WinterTC API" or "each entry point is a file in `src/exports/`" only make sense in one kind of repo. Writing rules and TypeScript style don't depend on what the repo builds.
 - **Chosen:** writing.md and typescript.md hold only the general rules. A repo keeps its own rules in its AGENTS.md.
+
+## The writing linter is measured with uphill
+
+- **Options:** only the pass/fail gate in `test/writingStandards.test.ts`; continuous metrics with uphill.
+- **Trade-offs:** the gate shows whether a rule separates the corpus files by 2x, but not by how much, and not how often it flags human text. uphill adds a dev dependency and a config in `.agents/uphill/`.
+- **Chosen:** uphill, with the `linter` category in `.agents/uphill/uphill.yaml`. The metric script imports `lint.ts`, so a run takes about 2 seconds. Other categories can share the config.

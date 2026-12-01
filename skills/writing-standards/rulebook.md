@@ -49,6 +49,11 @@ Measured by: linter. Human: 7% of sentences have 25 words or more. Agent: 21%.
 
 A long sentence usually holds two ideas. Split it at the second verb.
 
+The per-sentence flag also needs four or more parts: three or more commas, semicolons, colons, dashes, or opening parentheses. Humans write long sentences too, but they rarely string four parts together. On the corpus, the flag hits 1.5% of human sentences and 10.8% of agent sentences. The document score still counts every sentence of 25 words or more.
+
+- Before: Google does not document the spend cap's error, so a refusal the app does not recognise holds runs after 15 minutes, and the provider's message is shown.
+- After: Google does not document the spend cap's error. If the app does not recognise a refusal, it holds runs after 15 minutes and shows the provider's message.
+
 ## S6 Do not end on a bare verb
 
 Measured by: reviewer. Human: 2.6% of sentences end on the verb. Agent: 6.4%.
@@ -110,7 +115,9 @@ Agents write every sentence at the most specific level. Keep most sentences at t
 
 ## H4 Keep side detail out of parentheses
 
-Measured by: linter. Human documents: 1.1 parentheses per 10 sentences. Agent: 3.0. Per sentence: human 8.8%, agent 23.9%.
+Measured by: linter. Human documents: 1.1 parentheses per 10 sentences. Agent: 3.0. Per sentence, a parenthesis that holds a concrete token or a list: human 1.5%, agent 13.8%.
+
+The per-sentence flag ignores call syntax ("`getX()`"), a whole sentence in parentheses, a bare issue reference ("(#123)"), and a short gloss in plain words ("(or facepile)"). Humans use these often. The document score counts every parenthesis.
 
 A parenthesis puts a second, more specific level inside a sentence, and the reader must read both levels at once. If the detail matters, give it its own sentence after the general one. If it does not, leave it out (G1).
 

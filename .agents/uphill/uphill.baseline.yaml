@@ -1,0 +1,5 @@
+linter:
+  rule-separation:
+    "*": { target: 4 }
+  human-flag-rate:
+    "*": { target: 2 }

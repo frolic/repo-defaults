@@ -3,6 +3,7 @@
 	"sentence": {
 		"verbLateAfterWord": 7,
 		"longSentenceWords": 25,
+		"longSentenceBreaks": 3,
 		"firstSentenceMaxWords": 18,
 		"denseDetailTokens": 3
 	},

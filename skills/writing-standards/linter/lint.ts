@@ -17,6 +17,7 @@ export interface Rules {
 	sentence: {
 		verbLateAfterWord: number
 		longSentenceWords: number
+		longSentenceBreaks: number
 		firstSentenceMaxWords: number
 		denseDetailTokens: number
 	}
@@ -233,6 +234,25 @@ export function concreteTokens(s: string): number {
 	return code + nums + paths + camel
 }
 
+// Commas, semicolons, colons, dashes, and opening parentheses that break a sentence into parts.
+// Code spans and "e.g." are masked first, so their punctuation does not count.
+export function breaks(s: string): number {
+	const t = s.replace(/`[^`]*`/g, 'x').replace(/\b(e\.g|i\.e)\./gi, 'eg')
+	return (t.match(/[,;—–(]|:(?=\s)/g) ?? []).length
+}
+
+// Asides in parentheses that hold a detail: a concrete token or a list.
+// Call syntax ("getX()"), a whole sentence in parentheses, and a bare issue reference ("(#123)") are not asides.
+function detailInParentheses(s: string): boolean {
+	for (const m of s.matchAll(/(^|[^\w.])\(((?:`[^`]*`|[^)`])*)\)/g)) {
+		const inner = m[2]!.trim()
+		if (m.index === 0 && m[1] === '') continue
+		if (/^#\d+$/.test(inner)) continue
+		if (concreteTokens(inner) > 0 || /[,;]/.test(inner)) return true
+	}
+	return false
+}
+
 export function analyse(text: string, rules: Rules): SentenceResult {
 	const ts = tokens(text)
 	const words = ts.filter(isWord)
@@ -269,10 +289,11 @@ export function analyse(text: string, rules: Rules): SentenceResult {
 		r.flags.push('S1 verb late')
 	if (subjectRelative) r.flags.push('S2 relative clause in subject')
 	if (r.juxtaposed) r.flags.push('S3 two main clauses')
-	if (r.words >= R.longSentenceWords) r.flags.push('S5 long')
+	if (r.words >= R.longSentenceWords && breaks(text) >= R.longSentenceBreaks)
+		r.flags.push('S5 long, many parts')
 	if (hasGenericSubject(ts, v)) r.flags.push('S7 generic subject')
 	if (concreteTokens(text) >= R.denseDetailTokens) r.flags.push('H3 dense detail')
-	if (/\([^)]*\)/.test(text)) r.flags.push('H4 detail in parentheses')
+	if (detailInParentheses(text)) r.flags.push('H4 detail in parentheses')
 	return r
 }
 
@@ -310,7 +331,10 @@ export function lint(md: string, rules: Rules, stripTemplate = true) {
 			n ? (100 * A.filter((a) => a.verb !== null && a.verb <= 2).length) / n : 0
 		),
 		'S3 two main clauses %': round(pct('S3')),
-		'S5 long %': round(pct('S5')),
+		// The baseline counts every sentence of 25 words or more, not only the S5 flags.
+		'S5 long %': round(
+			n ? (100 * A.filter((a) => a.words >= rules.sentence.longSentenceWords).length) / n : 0
+		),
 		'H1 first sentence words': A[0]?.words ?? 0,
 		'C1 length swing median': median(swings),
 		...hierarchy(ss, listItemWords(md, stripTemplate), median, round),
