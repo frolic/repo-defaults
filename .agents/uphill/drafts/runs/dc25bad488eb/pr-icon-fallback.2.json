@@ -1,0 +1,26 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 12,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "Because of that, `CommentsList`, `SendButton`, and `ReactionPicker` couldn't use the shared icons, and the package inlined its own SVGs.",
+			"rule": "One reading only: \"that\" points at a whole clause, not one thing. S3: two full clauses are joined with \", and\"; split them or turn one into a subordinate clause."
+		},
+		{
+			"sentence": "Those are the same defaults `<Tldraw>` starts from, so nothing changes inside a provider.",
+			"rule": "S3: two full clauses are joined with \", so\". Words.md \"X. So Y.\" chains: write the cause as a subordinate clause, as in \"because those are the defaults `<Tldraw>` starts from, nothing changes inside a provider\"."
+		}
+	]
+}

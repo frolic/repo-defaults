@@ -1,0 +1,44 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 11,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "The file has no video track, so `getVideoSize` returned 0×0.",
+			"rule": "S3: one main clause per sentence (\"X, so Y\" joins two full clauses; use a subordinate clause or two sentences)"
+		},
+		{
+			"sentence": "Creating the shape then failed validation, because a video shape needs a positive width.",
+			"rule": "S7: states a rule for a class (\"a video shape needs…\") instead of what happens in this case"
+		},
+		{
+			"sentence": "Audio-only .mp4 and .mov files crashed the same way, and so did any image or custom asset with size 0.",
+			"rule": "S3: two full clauses joined by \"and so did\"; also long (S5)"
+		},
+		{
+			"sentence": "`createShapesForAssets` also skips zero-size assets, which keeps other callers from crashing the editor.",
+			"rule": "One reading only: \"which\" points at the whole clause, not one thing"
+		},
+		{
+			"sentence": "It also pointed the shape at the new asset before the upload finished, so a failed upload left the shape on an asset with no src.",
+			"rule": "S3: \"X, so Y\" joins two full clauses; also long (S5)"
+		},
+		{
+			"sentence": "It now rejects, which you need to handle if you call it.",
+			"rule": "One reading only: \"which\" points at the whole clause (the change to rejecting), not one thing"
+		}
+	]
+}

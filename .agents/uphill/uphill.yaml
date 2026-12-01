@@ -14,3 +14,24 @@ linter:
   doc-verdict: { description: Fail agent documents and pass human documents. }
   # Reviewer examples. Todo examples count as misses.
   examples: { description: Agree with the reviewer on every example. }
+drafts:
+  # Scores the drafts in .agents/uphill/drafts/runs/<hash>/. Run `node .agents/uphill/drafts/generate.ts` first,
+  # because each change to the skill files gets a new hash and needs new drafts.
+  run: node .agents/uphill/metrics/drafts.ts
+  # Percent of each task's facts that a model judge finds in the draft. A guard: a climb must not raise the
+  # other scores by dropping facts, so it weighs the most. A draft should lose no fact, so the target is 100.
+  facts-kept: { better: higher, poor: 85, weight: 3, description: Keep every fact from the notes or the draft. }
+  # Percent of each task's code names that the draft keeps, by exact match. A guard, like facts-kept.
+  names-kept: { better: higher, poor: 75, weight: 2, description: Keep every code name exactly as written. }
+  # Percent of sentences with a linter flag, as the mean over samples. In 10-sentence blocks of the linter
+  # corpus, the median is 30 for human text and 62 for agent text. The target is the human lower quartile.
+  flagged-sentences: { poor: 50, description: Write sentences that the linter does not flag. }
+  # Findings per 10 sentences from a model reviewer with words.md, rulebook.md, and a frozen copy of the
+  # review instructions in generate.ts.
+  review-findings: { poor: 3, description: Write sentences that a reviewer does not flag. }
+  # The linter's document verdict for each draft. Drafts under 4 sentences skip.
+  lint-pass: { description: Keep each draft's structure score under the human limit. }
+  # Each draft's prose words over the reference text's, from 0.5 to 1.3. A guard against fragments and padding.
+  length: { description: Keep each draft near the length of its reference text. }
+  # Turns the writer takes. A tripwire with no target: a change to the workflow shows in review.
+  writer-turns: { varies: true, description: Do not make the workflow longer without a reason. }

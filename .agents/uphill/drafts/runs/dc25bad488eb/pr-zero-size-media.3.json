@@ -1,0 +1,36 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 12,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "`getVideoSize` now rejects when the video has no dimensions, and `getAssetInfo` rejects any asset whose `w` or `h` is not a positive number.",
+			"rule": "S3: two full clauses with different subjects in one sentence. Write two sentences. The second also has a relative clause in a generic subject-like object (S7 style)."
+		},
+		{
+			"sentence": "It did not catch decode failures, and it pointed the shape at the new asset before the upload finished.",
+			"rule": "S3: two full clauses joined by \", and\". Write two sentences."
+		},
+		{
+			"sentence": "`createShapesForAssets` also skips zero-size assets, which stops any other caller from crashing the editor this way.",
+			"rule": "One reading only: \"which\" points at the whole clause. Also S3. Write \"so no other code path can crash the editor with a zero-size asset\" or split it into two sentences."
+		},
+		{
+			"sentence": "They also cover replace restoring a video and a cropped image when the upload fails, and replace with an audio-only video.",
+			"rule": "words.md list comma rule: an item has its own \"and\" (\"a video and a cropped image\"), so the items need semicolons or a rewording. The sentence also leaves unclear whether \"when the upload fails\" covers the last item."
+		}
+	]
+}

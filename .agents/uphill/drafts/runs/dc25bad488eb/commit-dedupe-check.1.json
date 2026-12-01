@@ -1,0 +1,26 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 8,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		false,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "When a new npm release clears `minimumReleaseAge`, it can collapse versions in an unchanged lockfile, and every branch turns red until someone commits a dedupe.",
+			"rule": "One reading only: \"it\" could point at the release or at the check, and the check is what collapses versions. The sentence also joins two full clauses with \", and\" (S3), and \"until someone commits a dedupe\" uses a vague invented actor (words.md, don't invent an actor). Say that the check fails on every branch until a dedupe is committed."
+		},
+		{
+			"sentence": "That costs disk space and bundle size but does not affect correctness, so I think the trade is worth it.",
+			"rule": "One reading only: \"That\" points at a whole clause (the duplicates staying until the next install). The \", so\" joins two full clauses (S3), and \"I think\" is a hedge on top of an opinion (words.md, filler or hedging). Name the duplicates as the subject and give the reason for the trade directly."
+		}
+	]
+}

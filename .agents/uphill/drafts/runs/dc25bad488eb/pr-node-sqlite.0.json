@@ -1,0 +1,52 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 7,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "It switches `templates/simple-server-example` and `templates/socketio-server-example` from `better-sqlite3` to Node's built-in `node:sqlite` (`DatabaseSync`).",
+			"rule": "words.md: write package names as plain text, not in a code span (better-sqlite3). Also H3/H4: too many concrete tokens, with a code token in a parenthesis."
+		},
+		{
+			"sentence": "`NodeSqliteWrapper` already supports both, so only the import and the constructor change in each template.",
+			"rule": "S3: two full clauses joined with \", so\". Write two sentences or use a subordinate clause."
+		},
+		{
+			"sentence": "Both templates depended on `better-sqlite3`, a native addon.",
+			"rule": "words.md: write package names as plain text, not in a code span."
+		},
+		{
+			"sentence": "Both templates no longer list `better-sqlite3` or `@types/better-sqlite3`, and the `better-sqlite3: true` entry is gone from `allowBuilds`.",
+			"rule": "words.md: package names (better-sqlite3, @types/better-sqlite3) must be plain text. Also S3/H3: two clauses and many code tokens in one sentence."
+		},
+		{
+			"sentence": "`NodeSqliteWrapper` and the sync docs still mention `better-sqlite3` because the SDK still supports it.",
+			"rule": "words.md: write package names as plain text, not in a code span."
+		},
+		{
+			"sentence": "The docs in `apps/docs/content/docs/sync.mdx` only link to these templates and show generic snippets that cover both drivers, so they're unchanged.",
+			"rule": "S3: two full clauses joined with \", so\". Also S2/G1: the relative clause \"that cover both drivers\" adds a detail the reader can assume."
+		},
+		{
+			"sentence": "I couldn't run Node 22.13 or 24 locally, so the warning behavior there comes from Node's docs.",
+			"rule": "S3: two full clauses joined with \", so\". Use a subordinate clause (P1)."
+		},
+		{
+			"sentence": "The Node and socket.io sync server templates now use Node's built-in `node:sqlite` instead of `better-sqlite3`, so they no longer need a native module.",
+			"rule": "words.md: write package names as plain text (better-sqlite3). Also S3: two full clauses joined with \", so\"."
+		}
+	]
+}

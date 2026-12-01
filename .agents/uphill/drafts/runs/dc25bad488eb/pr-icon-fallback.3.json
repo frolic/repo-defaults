@@ -1,0 +1,54 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 12,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "Before, the icon called `useAssetUrls()`, which throws `useAssetUrls must be used within an AssetUrlsProvider` without a provider.",
+			"rule": "Deletion test / G1 and S5: the relative clause repeats a detail the reader can assume from the hook's name. Also H3: too many code tokens in one sentence."
+		},
+		{
+			"sentence": "That kept standalone components in `@tldraw/commenting` from using the shared icons.",
+			"rule": "words.md: package names are written as plain text, never in a code span (`@tldraw/commenting` should be plain text). Also 'That' points at a whole clause (One reading only)."
+		},
+		{
+			"sentence": "These are `CommentsList`, `SendButton` and `ReactionPicker`.",
+			"rule": "words.md: a comma goes before the `and` that ends a list of three or more items."
+		},
+		{
+			"sentence": "The package inlined its own SVGs instead.",
+			"rule": "One reading only / words.md: the package is a vague actor; also a short fragment-like sentence next to longer ones (C1 rhythm)."
+		},
+		{
+			"sentence": "Now those components can drop the inline copies without needing a provider. This PR doesn't move them.",
+			"rule": "One reading only: 'them' is ambiguous (components or copies), and the second sentence is a short sentence beside a longer one (C1)."
+		},
+		{
+			"sentence": "It returns the context value if there is one and `defaultUiAssetUrls` if not.",
+			"rule": "words.md: 'it' and 'one' are loosely pointed; the sentence is built around a phrase with a vague antecedent for 'one' (One reading only)."
+		},
+		{
+			"sentence": "Inside a provider nothing changes, because `<Tldraw>` starts from the same defaults.",
+			"rule": "One reading only / S3: the explanation hides the real claim; 'starts from the same defaults' is a figurative verb phrase, so say that `<Tldraw>` provides the same default URLs."
+		},
+		{
+			"sentence": "`useAssetUrls()` still throws, so other callers behave as before.",
+			"rule": "S3: two full clauses joined with ', so'; P1 prefers a condition or purpose clause. Also 'other callers' invents an actor (words.md, made-up actor)."
+		},
+		{
+			"sentence": "The new `TldrawUiIcon.test.tsx` covers two cases. With no provider, the icon uses the default URLs. Inside an `AssetUrlsProvider`, it uses the URLs the provider supplies.",
+			"rule": "Deletion test / G1: 'the provider supplies' is a trailing clause stating what the reader assumes; also C1 rhythm and H3 detail density."
+		}
+	]
+}

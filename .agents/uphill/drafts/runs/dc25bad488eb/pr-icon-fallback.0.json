@@ -1,0 +1,26 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 10,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "Standalone components in @tldraw/commenting, such as `CommentsList` and `SendButton`, could not use the shared icon set because of this.",
+			"rule": "One reading only: \"this\" points at a whole clause (the throw) instead of one thing. Name the cause, for example \"because `TldrawUiIcon` threw without a provider\". The subject is also long (S2)."
+		},
+		{
+			"sentence": "This lets @tldraw/commenting move off its inline icons later without requiring a provider for its standalone components.",
+			"rule": "One reading only: \"This\" stands for the whole change. Name the thing, for example \"The fallback lets ...\". The trailing \"without requiring ...\" phrase also repeats the point already made in the second paragraph (G1 and the \"-ing\" phrase rule)."
+		}
+	]
+}

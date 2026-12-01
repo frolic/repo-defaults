@@ -1,0 +1,31 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 9,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		false
+	],
+	"findings": [
+		{
+			"sentence": "Frames keep their label in `props.name`, which meant a rename on a frame did nothing except stamp `meta.agentEdit`.",
+			"rule": "One reading only: \"which\" points at a whole clause, not one thing. Also S3, because the sentence joins two full clauses. Write two sentences, for example: \"Frames keep their label in `props.name`. A rename on a frame therefore only stamped `meta.agentEdit`.\""
+		},
+		{
+			"sentence": "It was right to, because the name had never changed.",
+			"rule": "words.md: don't personify code. \"It\" is unclear (it could be `get_cluster_info` or the retry) and \"was right to\" gives a tool an opinion. Also a clipped, elliptical ending (S6). Say that `get_cluster_info` returned the old name because the name had not changed."
+		},
+		{
+			"sentence": "A `rename`, or a `place` with `text`, on those shapes now returns an op error instead of claiming success.",
+			"rule": "S2/S4: the subject is long and interrupted by an inserted phrase, so the verb comes late. \"Claiming success\" also personifies the op. Say \"Now `rename` and `place` with `text` return an op error on those shapes, where before they reported success.\""
+		}
+	]
+}

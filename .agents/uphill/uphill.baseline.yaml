@@ -11,3 +11,12 @@ linter:
   reviewer-catch:
     found: { target: 70 }
     clean: { target: 10 }
+drafts:
+  facts-kept:
+    "*": { target: 100 }
+  names-kept:
+    "*": { target: 100 }
+  flagged-sentences:
+    "*": { target: 22 }
+  review-findings:
+    "*": { target: 0.5 }

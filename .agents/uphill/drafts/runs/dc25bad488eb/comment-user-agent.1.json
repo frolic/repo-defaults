@@ -1,0 +1,15 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 5,
+	"facts": [
+		true,
+		false
+	],
+	"findings": [
+		{
+			"sentence": "// Wikimedia and some other hosts return 403 if the request has no user agent.",
+			"rule": "words.md: keep each repo self-contained. Don't name another project or site in a comment unless the repo depends on it. Describe the case instead, for example \"Some hosts return 403 if the request has no user agent.\""
+		}
+	]
+}

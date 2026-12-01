@@ -1,0 +1,20 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 10,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "On Node.js 22 and 24, the server prints an ExperimentalWarning once at startup, which you can ignore.",
+			"rule": "One reading only: \"which\" has no clear antecedent (the warning, or the act of printing it). Compare the table row 'Errors the stream with `signal.reason` when aborted, which cancels the source…'. Write \"…prints an ExperimentalWarning once at startup. You can ignore it.\""
+		}
+	]
+}

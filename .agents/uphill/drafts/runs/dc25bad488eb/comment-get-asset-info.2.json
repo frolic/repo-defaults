@@ -1,0 +1,18 @@
+{
+	"writer": "claude-sonnet-5-5",
+	"judge": "claude-sonnet-5-5",
+	"turns": 7,
+	"facts": [
+		true,
+		true,
+		true,
+		true,
+		true
+	],
+	"findings": [
+		{
+			"sentence": "If you don't pass an asset id, this function makes one from a hash of the file contents, so the same file always gets the same id.",
+			"rule": "S3 (one main clause per sentence) and P1: the \"X, so Y\" form joins two full clauses. Make the result its own sentence, or state the purpose as a clause, for example \"…from a hash of the file contents to give the same file the same id\"."
+		}
+	]
+}

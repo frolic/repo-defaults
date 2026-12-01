@@ -1,0 +1,43 @@
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+
+export interface Task {
+	id: string
+	kind: 'pr' | 'commit' | 'comment' | 'doc'
+	// write: draft new text from the notes and code. edit: fix an existing agent draft.
+	mode: 'write' | 'edit'
+	prompt: string
+	input: string
+	// What a reader must learn from the text. The fact judge checks each one.
+	facts: string[]
+	// Code names the text must keep, exactly as written.
+	names: string[]
+	// Prose words in the human or agent text that the task came from.
+	referenceWords: number
+}
+
+export interface Verdict {
+	writer: string
+	judge: string
+	turns: number
+	facts: boolean[]
+	findings: { sentence: string; rule: string }[]
+}
+
+const here = import.meta.dirname
+export const skillDir = join(here, '../../../skills/writing-standards')
+export const tasks: Task[] = JSON.parse(readFileSync(join(here, 'tasks.json'), 'utf8'))
+
+// A draft stays valid until the skill, the tasks, or the harness changes.
+const inputs = [
+	join(skillDir, 'SKILL.md'),
+	join(skillDir, 'words.md'),
+	join(skillDir, 'rulebook.md'),
+	join(skillDir, 'linter/lint.mjs'),
+	join(here, 'tasks.json'),
+	join(here, 'generate.ts'),
+]
+const hash = createHash('sha256')
+for (const f of inputs) hash.update(readFileSync(f))
+export const runDir = join(here, 'runs', hash.digest('hex').slice(0, 12))
