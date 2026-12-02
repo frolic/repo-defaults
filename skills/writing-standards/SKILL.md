@@ -42,9 +42,9 @@ Rewrite only the flagged sentences, using the fix for each rule in the rule book
 
 ### 3. Review
 
-The review covers what the linter can't see: the rules in words.md, and S2 for subjects without a relative clause, S4, S6, P1, and G1. Give it to a separate agent with read-only instructions, because the writer added each detail on purpose and tends to keep it. If you can't start an agent, do the pass yourself and read the text as a new reader.
+The review covers what the linter can't see: the rules in words.md, and S2 for subjects without a relative clause, S4, S6, P1, and G1. Review every draft before you finish, also when the linter passes. Read it again as a new reader, one sentence at a time, and follow the reviewer instructions below. Write down each finding before you fix any. You added each detail on purpose and tend to keep it, so be strict in the deletion test.
 
-To review a change, collect the prose it adds or edits. Diff it against its base branch, usually `main`, and include uncommitted edits (`git diff main...HEAD` and `git diff`). Keep the prose: Markdown files, comments in code, the commit messages on the branch, and the PR title and body if they exist. Skip generated tables. Label each passage with its `file:line`, or with `commit <sha>` or `PR body`. If no prose is left, say so and stop.
+To review a whole change, such as a branch before a PR, give the review to a separate agent with read-only instructions. Collect the prose the change adds or edits. Diff it against its base branch, usually `main`, and include uncommitted edits (`git diff main...HEAD` and `git diff`). Keep the prose: Markdown files, comments in code, the commit messages on the branch, and the PR title and body if they exist. Skip generated tables. Label each passage with its `file:line`, or with `commit <sha>` or `PR body`. If no prose is left, say so and stop.
 
 Give the reviewer words.md, rulebook.md, any writing rules the repo's own `AGENTS.md` adds, and the prose. Don't paste the code or the rest of the diff: the reviewer opens the code around a comment only to find its actor, so it reads the prose as a reader of the docs does. Add these instructions verbatim:
 
