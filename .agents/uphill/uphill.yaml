@@ -15,7 +15,7 @@ linter:
   # Reviewer examples. Todo examples count as misses.
   examples: { description: Agree with the reviewer on every example. }
 drafts:
-  # Scores the drafts in .agents/uphill/drafts/runs/<hash>/. Run `node .agents/uphill/drafts/generate.ts` first,
+  # Scores the drafts in .uphill/drafts/<hash>/. Run `node .agents/uphill/drafts/generate.ts` first,
   # because each change to the skill files gets a new hash and needs new drafts.
   run: node .agents/uphill/metrics/drafts.ts
   # Percent of each task's facts that a model judge finds in the draft. A guard: a climb must not raise the

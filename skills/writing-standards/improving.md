@@ -38,7 +38,7 @@ Run it before and after a change. Keep a change only if no metric gets worse.
 The `drafts` category in uphill scores what the skill produces, not the linter alone. `.agents/uphill/drafts/tasks.json` holds 13 fixed writing tasks, such as PR bodies, code comments, and replies to a user. For each task, it lists the notes or the draft, the facts that a reader must learn, and the code names to keep.
 
 1. Change `SKILL.md`.
-2. Run `node .agents/uphill/drafts/generate.ts`. It writes 4 drafts for each task with the skill, in about 5 minutes, and a model judges facts kept and review findings. The drafts go to `runs/<hash>/`, where the hash covers the skill files, the tasks, and the harness.
+2. Run `node .agents/uphill/drafts/generate.ts`. It writes 4 drafts for each task with the skill, in about 5 minutes, and a model judges facts kept and review findings. The drafts go to `.uphill/drafts/<hash>/`, which git ignores. The hash covers the skill files, the tasks, and the harness. The writer is Opus 5.5, and `DRAFTS_WRITER` names another model.
 3. Run `pnpm exec uphill drafts --compact`. It scores the cached drafts in about a second.
 
 Keep a change only if the review findings or the flagged sentences go down, and the guard metrics stay the same. The guards are facts kept, code names kept, and length. They stop a climb that wins by dropping facts or by writing fragments. Two runs of the same skill can differ by 0.6 findings per 10 sentences and by 2 points of facts kept. Treat a smaller change as noise. The review judge reads a frozen copy of the review instructions from `generate.ts`, because a change to `SKILL.md` must not change its own judge.

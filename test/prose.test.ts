@@ -19,12 +19,12 @@ const root = join(import.meta.dirname, '..');
 test('the prose in this repo follows writing.md', () => {
   const writing = join(root, 'writing.md');
   const words = join(root, 'skills/writing-standards/words.md');
-  // prose.ts and this file quote the patterns in code and in their tests. The draft runs are model
-  // output that the uphill drafts category scores, not prose of this repo.
+  // prose.ts and this file quote the patterns in code and in their tests. The .uphill folder holds
+  // uphill reports and model drafts, not prose of this repo.
   const files = walk(root, {
     skip: [
       join(root, 'vendor'),
-      join(root, '.agents/uphill/drafts/runs'),
+      join(root, '.uphill'),
       join(root, 'src/prose.ts'),
       join(root, 'test/prose.test.ts'),
     ],

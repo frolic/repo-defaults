@@ -39,11 +39,16 @@ const inputs = [
 	join(skillDir, 'linter/lint.mjs'),
 	join(here, 'tasks.json'),
 	join(here, 'generate.ts'),
+	join(here, 'harness.ts'),
 ]
 // DRAFTS_CLAUDE_MD names a file that the writer gets as its CLAUDE.md, to test an instruction such as
 // a line from a user's own CLAUDE.md. Set it for both generate.ts and the uphill run.
 export const claudeMd = process.env.DRAFTS_CLAUDE_MD
 if (claudeMd) inputs.push(claudeMd)
+// DRAFTS_WRITER names another writer model, such as claude-sonnet-5-5. Set it for both commands too.
+export const writerModel = process.env.DRAFTS_WRITER ?? 'claude-opus-5-5'
 const hash = createHash('sha256')
 for (const f of inputs) hash.update(readFileSync(f))
-export const runDir = join(here, 'runs', hash.digest('hex').slice(0, 12))
+if (process.env.DRAFTS_WRITER) hash.update(writerModel)
+// Drafts are model output that anyone can generate again, so they stay in the ignored .uphill folder.
+export const runDir = join(here, '../../../.uphill/drafts', hash.digest('hex').slice(0, 12))

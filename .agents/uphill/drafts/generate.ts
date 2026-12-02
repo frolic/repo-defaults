@@ -1,12 +1,12 @@
 // Writes a draft for each task in tasks.json with the writing-standards skill, then judges each draft.
-// The drafts and verdicts go to runs/<hash>/, where the hash covers the skill files and this harness,
+// The drafts and verdicts go to .uphill/drafts/<hash>/, where the hash covers the skill files and this harness,
 // so `node .agents/uphill/metrics/drafts.ts` can score them without calling a model.
-// Usage: node .agents/uphill/drafts/generate.ts [--samples N] [--only task-id] [--model id] [--jobs N]
+// Usage: node .agents/uphill/drafts/generate.ts [--samples N] [--only task-id] [--jobs N]
 import { spawn } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { claudeMd, runDir, skillDir, tasks, type Task, type Verdict } from './harness.ts'
+import { claudeMd, runDir, skillDir, writerModel, tasks, type Task, type Verdict } from './harness.ts'
 
 const arg = (name: string, fallback: string) => {
 	const i = process.argv.indexOf(`--${name}`)
@@ -14,7 +14,6 @@ const arg = (name: string, fallback: string) => {
 }
 const samples = Number(arg('samples', '4'))
 const only = arg('only', '')
-const writerModel = arg('model', 'claude-sonnet-5-5')
 // The judges stay on one model, so a change of writer model doesn't move the rubric.
 const judgeModel = 'claude-sonnet-5-5'
 const jobs = Number(arg('jobs', '6'))
@@ -126,5 +125,5 @@ await Promise.all(
 			})
 	})
 )
-console.log(`runs/${runDir.split('/').pop()}: ${failed} failed`)
+console.log(`.uphill/drafts/${runDir.split('/').pop()}: ${failed} failed`)
 process.exit(failed ? 1 : 0)
