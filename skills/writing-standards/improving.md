@@ -22,6 +22,17 @@ When the linter flags a sentence that is already the clearest way to say it, add
 
 Keep the corpus files as a fixed sample. If you replace them, measure every rule again.
 
+## Measuring with uphill
+
+`pnpm exec uphill linter` scores the linter on four metrics and lists the changes worth the most points. The script is `.agents/uphill/metrics/linter.ts`, and the targets are in `.agents/uphill/uphill.baseline.yaml`.
+
+- `rule-separation`: the agent flag rate over the human flag rate for each per-sentence rule. The target is 4. The test gate is 2.
+- `human-flag-rate`: the percent of human sentences a rule flags. The target is 2.
+- `doc-verdict`: the document result for each block of 40 corpus sentences. Agent blocks must fail and human blocks must pass.
+- `examples`: agreement with each example in `examples.json`. Todo examples count as misses.
+
+Run it before and after a change. Keep a change only if no metric gets worse.
+
 ## Changing the limits
 
 `linter/rules.json` holds the human baseline for each scored measure and the score limit. The values come from the tldraw docs at commit `366895a` (31 December 2025) and from tldraw/tldraw PRs opened in 2024. To change a limit, measure it again on human text. Don't tune it against the draft you are checking. Rebuild `lint.mjs` after a change, because the bundle includes the limits.

@@ -7,6 +7,13 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import nlp from 'compromise'
+// The word checks that repo-defaults runs over its own prose. The bundle includes them.
+import {
+	findCodePackageName,
+	findMadeUpActor,
+	findMissingSerialComma,
+	findRuledOutWord,
+} from '../../../src/prose.ts'
 // The build inlines the limits, so lint.mjs runs on its own after a download.
 import limits from './rules.json' with { type: 'json' }
 
@@ -17,6 +24,7 @@ export interface Rules {
 	sentence: {
 		verbLateAfterWord: number
 		longSentenceWords: number
+		longSentenceBreaks: number
 		firstSentenceMaxWords: number
 		denseDetailTokens: number
 	}
@@ -129,6 +137,15 @@ function tokens(s: string): Tok[] {
 		out.push({ w: t.text, pos: posOf(t.tags) })
 		for (const ch of t.post.trim()) if (';:,—–'.includes(ch)) out.push({ w: ch, pos: 'PUNCT' })
 	}
+	// Report style starts with a verb that the tagger reads as a noun or an adjective: "Fixes a link", "Improved X".
+	// A noun right before an article, or a first word in -ed, is a verb there.
+	const first = out[0]
+	if (
+		first &&
+		/^[A-Z][a-z]+$/.test(first.w) &&
+		((first.pos === 'NOUN' && /^(a|an|the)$/i.test(out[1]?.w ?? '')) || (first.pos === 'ADJ' && /ed$/.test(first.w)))
+	)
+		first.pos = 'VERB'
 	return out
 }
 
@@ -149,7 +166,12 @@ function isFiniteVerb(ts: Tok[], i: number): boolean {
 const REL_PRON = new Set(['that', 'which', 'who'])
 
 // Main verb index, and whether a relative clause sits in front of it ("A method that needs X throws …").
-function mainVerb(ts: Tok[]): { verb: number | null; start: number; subjectRelative: boolean } {
+function mainVerb(ts: Tok[]): {
+	verb: number | null
+	start: number
+	subjectRelative: boolean
+	finite: boolean
+} {
 	let start = 0
 	// skip a leading subordinate clause, purpose clause, or prepositional phrase ("If X, …", "To X, …", "In X, …")
 	const first = ts.find(isWord)
@@ -190,11 +212,11 @@ function mainVerb(ts: Tok[]): { verb: number | null; start: number; subjectRelat
 			i = lexical
 			continue
 		}
-		return { verb: lexical, start, subjectRelative }
+		return { verb: lexical, start, subjectRelative, finite: true }
 	}
 	// imperative or report style: a VERB at the start
 	const v = ts.findIndex((t, i) => i >= start && t.pos === 'VERB')
-	return { verb: v >= 0 ? v : null, start, subjectRelative: false }
+	return { verb: v >= 0 ? v : null, start, subjectRelative: false, finite: false }
 }
 
 // An indefinite or universal determiner at the head of the subject ("A method …", "Each util …", "Any caller …")
@@ -208,6 +230,21 @@ function hasGenericSubject(ts: Tok[], verb: number | null): boolean {
 	for (let i = 0; i < verb; i++) if (ts[i]!.w === ',') from = i + 1
 	const head = ts.slice(from, verb).find(isWord)
 	return !!head && head.pos === 'DET' && GENERIC_DET.has(head.w.toLowerCase())
+}
+
+// A noun phrase of up to five words and then a finite verb. Humans often join a pronoun clause (", and it …").
+function newClause(ts: Tok[]): boolean {
+	const first = ts[0]
+	if (!first) return false
+	// ", and so did X" and ", and neither do X" restate the first clause for a second subject.
+	if (/^(so|neither|nor)$/i.test(first.w) && ['AUX', 'VERB'].includes(ts[1]?.pos ?? '')) return true
+	if (!['DET', 'NOUN', 'PROPN', 'ADJ', 'NUM'].includes(first.pos)) return false
+	for (let i = 1; i < Math.min(ts.length, 6); i++) {
+		if (isFiniteVerb(ts, i)) return true
+		// An adverb can sit between the subject and its verb ("its components still do").
+		if (!['DET', 'NOUN', 'PROPN', 'ADJ', 'NUM', 'ADV'].includes(ts[i]!.pos)) return false
+	}
+	return false
 }
 
 function hasClause(ts: Tok[]): boolean {
@@ -224,19 +261,44 @@ function hasClause(ts: Tok[]): boolean {
 // Concrete tokens are the most specific level of detail: code spans, numbers, file paths, issue refs, and camelCase names.
 // They are found by their shape, not by a word list.
 export function concreteTokens(s: string): number {
-	const code = (s.match(/`[^`]+`/g) ?? []).length
-	const t = s.replace(/`[^`]*`/g, ' ')
-	const nums = (t.match(/\b\d[\d.,]*\b/g) ?? []).length
-	const paths = (t.match(/\b[\w-]+\.(ts|tsx|js|md|mdx|json|yml|css)\b|#\d+|\b\w+\/\w+/g) ?? [])
-		.length
-	const camel = (t.match(/\b[a-z]+[A-Z]\w*\b|\b[A-Z][a-z]+[A-Z]\w*\b/g) ?? []).length
-	return code + nums + paths + camel
+	// Each shape removes what it matches, so "Foo.tsx" or "#12" counts once, not as a path and a name or number.
+	let t = s
+	let count = 0
+	for (const shape of [
+		/`[^`]+`/g,
+		/\b[\w-]+\.(ts|tsx|js|md|mdx|json|yml|css)\b|#\d+|\b\w+\/\w+/g,
+		/\b[a-z]+[A-Z]\w*\b|\b[A-Z][a-z]+[A-Z]\w*\b/g,
+		/\b\d[\d.,]*\b/g,
+	]) {
+		count += (t.match(shape) ?? []).length
+		t = t.replace(shape, ' ')
+	}
+	return count
+}
+
+// Commas, semicolons, colons, dashes, and opening parentheses that break a sentence into parts.
+// Code spans and "e.g." are masked first, so their punctuation does not count.
+export function breaks(s: string): number {
+	const t = s.replace(/`[^`]*`/g, 'x').replace(/\b(e\.g|i\.e)\./gi, 'eg')
+	return (t.match(/[,;—–(]|:(?=\s)/g) ?? []).length
+}
+
+// Asides in parentheses that hold a detail: a concrete token or a list.
+// Call syntax ("getX()"), a whole sentence in parentheses, and a bare issue reference ("(#123)") are not asides.
+function detailInParentheses(s: string): boolean {
+	for (const m of s.matchAll(/(^|[^\w.])\(((?:`[^`]*`|[^)`])*)\)/g)) {
+		const inner = m[2]!.trim()
+		if (m.index === 0 && m[1] === '') continue
+		if (/^#\d+$/.test(inner)) continue
+		if (concreteTokens(inner) > 0 || /[,;]/.test(inner)) return true
+	}
+	return false
 }
 
 export function analyse(text: string, rules: Rules): SentenceResult {
 	const ts = tokens(text)
 	const words = ts.filter(isWord)
-	const { verb: v, start, subjectRelative } = mainVerb(ts)
+	const { verb: v, start, subjectRelative, finite } = mainVerb(ts)
 	const wordIndex = (i: number) => ts.slice(0, i).filter(isWord).length
 	const r: SentenceResult = {
 		text,
@@ -255,11 +317,27 @@ export function analyse(text: string, rules: Rules): SentenceResult {
 			w === '–' ||
 			w === ':' ||
 			(w === ',' && /^(so|then)$/i.test(raw[i + 1] ?? ''))
-		if (!joint) continue
-		const left = ts.slice(0, i)
+		const and = w === ',' && /^and$/i.test(raw[i + 1] ?? '')
+		if (!joint && !and) continue
+		// ", so that" states a purpose (P1), not a second main clause.
+		if (/^so$/i.test(raw[i + 1] ?? '') && /^that$/i.test(raw[i + 2] ?? '')) continue
+		let left = ts.slice(0, i)
 		const right = ts.slice(i + 1)
+		// After ", and" the right side must open with its own subject and verb ("…, and the server sends it"),
+		// not continue the verb phrase ("…, and returns null").
+		if (and && !newClause(ts.slice(i + 2))) continue
+		// "A, B, and C": an item with no verb before ", and" makes it a list.
+		if (and) {
+			const prev = raw.lastIndexOf(',', i - 1)
+			if (prev >= 0 && !ts.slice(prev + 1, i).some((_, k) => isFiniteVerb(ts, prev + 1 + k))) continue
+		}
 		const leftSub = left.find(isWord)
-		if (leftSub && SUBORD.has(leftSub.w.toLowerCase())) continue
+		if (leftSub && SUBORD.has(leftSub.w.toLowerCase())) {
+			// "If X, Y, and Z" or "If X, Y, so Z": the main clause Y starts after the comma that ends the subordinate clause.
+			const comma = left.findIndex((t) => t.w === ',')
+			if (!(and || w === ',') || comma < 0) continue
+			left = left.slice(comma + 1)
+		}
 		if (hasClause(left) && hasClause(right)) r.juxtaposed = true
 	}
 	const R = rules.sentence
@@ -269,10 +347,21 @@ export function analyse(text: string, rules: Rules): SentenceResult {
 		r.flags.push('S1 verb late')
 	if (subjectRelative) r.flags.push('S2 relative clause in subject')
 	if (r.juxtaposed) r.flags.push('S3 two main clauses')
-	if (r.words >= R.longSentenceWords) r.flags.push('S5 long')
-	if (hasGenericSubject(ts, v)) r.flags.push('S7 generic subject')
-	if (concreteTokens(text) >= R.denseDetailTokens) r.flags.push('H3 dense detail')
-	if (/\([^)]*\)/.test(text)) r.flags.push('H4 detail in parentheses')
+	if (r.words >= R.longSentenceWords && breaks(text) >= R.longSentenceBreaks)
+		r.flags.push('S5 long, many parts')
+	// A noun phrase with no finite verb ("A name for debugging") labels a thing. It states no rule.
+	if (finite && hasGenericSubject(ts, v)) r.flags.push('S7 generic subject')
+	// A footnote marker ("[2] …") and the "(#123)" GitHub adds to a squashed PR title are not details.
+	const detail = text.replace(/^\[\w+\]\s*/, '').replace(/\s*\(#\d+\)\s*$/, '')
+	if (concreteTokens(detail) >= R.denseDetailTokens)
+		r.flags.push('H3 dense detail')
+	if (detailInParentheses(text)) r.flags.push('H4 detail in parentheses')
+	// Word rules from words.md.
+	if (findMadeUpActor(text)) r.flags.push('W1 made-up actor')
+	if (findMissingSerialComma(text)) r.flags.push('W2 no serial comma')
+	const ruledOut = findRuledOutWord(text)
+	if (ruledOut) r.flags.push(`W3 ruled-out word "${ruledOut}"`)
+	if (findCodePackageName(text)) r.flags.push('W4 package name in a code span')
 	return r
 }
 
@@ -310,7 +399,10 @@ export function lint(md: string, rules: Rules, stripTemplate = true) {
 			n ? (100 * A.filter((a) => a.verb !== null && a.verb <= 2).length) / n : 0
 		),
 		'S3 two main clauses %': round(pct('S3')),
-		'S5 long %': round(pct('S5')),
+		// The baseline counts every sentence of 25 words or more, not only the S5 flags.
+		'S5 long %': round(
+			n ? (100 * A.filter((a) => a.words >= rules.sentence.longSentenceWords).length) / n : 0
+		),
 		'H1 first sentence words': A[0]?.words ?? 0,
 		'C1 length swing median': median(swings),
 		...hierarchy(ss, listItemWords(md, stripTemplate), median, round),
