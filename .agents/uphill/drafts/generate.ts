@@ -15,7 +15,7 @@ const arg = (name: string, fallback: string) => {
 const samples = Number(arg('samples', '4'))
 const only = arg('only', '')
 // The judges stay on one model, so a change of writer model doesn't move the rubric.
-const judgeModel = 'claude-sonnet-5-5'
+const judgeModel = 'claude-opus-5-5'
 const jobs = Number(arg('jobs', '6'))
 
 function claude(prompt: string, opts: { cwd?: string; model: string; tools: string[] }) {

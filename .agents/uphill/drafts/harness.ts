@@ -45,7 +45,7 @@ const inputs = [
 // a line from a user's own CLAUDE.md. Set it for both generate.ts and the uphill run.
 export const claudeMd = process.env.DRAFTS_CLAUDE_MD
 if (claudeMd) inputs.push(claudeMd)
-// DRAFTS_WRITER names another writer model, such as claude-sonnet-5-5. Set it for both commands too.
+// DRAFTS_WRITER names another writer model, such as an older model to compare. Set it for both commands too.
 export const writerModel = process.env.DRAFTS_WRITER ?? 'claude-opus-5-5'
 const hash = createHash('sha256')
 for (const f of inputs) hash.update(readFileSync(f))
