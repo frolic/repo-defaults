@@ -235,10 +235,14 @@ function hasGenericSubject(ts: Tok[], verb: number | null): boolean {
 // A noun phrase of up to five words and then a finite verb. Humans often join a pronoun clause (", and it …").
 function newClause(ts: Tok[]): boolean {
 	const first = ts[0]
-	if (!first || !['DET', 'NOUN', 'PROPN', 'ADJ', 'NUM'].includes(first.pos)) return false
+	if (!first) return false
+	// ", and so did X" and ", and neither do X" restate the first clause for a second subject.
+	if (/^(so|neither|nor)$/i.test(first.w) && ['AUX', 'VERB'].includes(ts[1]?.pos ?? '')) return true
+	if (!['DET', 'NOUN', 'PROPN', 'ADJ', 'NUM'].includes(first.pos)) return false
 	for (let i = 1; i < Math.min(ts.length, 6); i++) {
 		if (isFiniteVerb(ts, i)) return true
-		if (!['DET', 'NOUN', 'PROPN', 'ADJ', 'NUM'].includes(ts[i]!.pos)) return false
+		// An adverb can sit between the subject and its verb ("its components still do").
+		if (!['DET', 'NOUN', 'PROPN', 'ADJ', 'NUM', 'ADV'].includes(ts[i]!.pos)) return false
 	}
 	return false
 }
