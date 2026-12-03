@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, test } from 'vite-plus/test';
@@ -60,6 +60,17 @@ test.each(['S1', 'S2', 'S3', 'S5', 'S7', 'H3', 'H4'])(
     expect(agent(id)).toBeGreaterThanOrEqual(2 * human(id));
   },
 );
+
+// A host repo links the skill folder, so the CLI must run when Node is given the link's path.
+test('lint.mjs prints a score when run through a symlink', () => {
+  const folder = mkdtempSync(join(tmpdir(), 'writing-standards-'));
+  symlinkSync(linter, join(folder, 'linter'));
+  const output = execFileSync(process.execPath, [join(folder, 'linter', 'lint.mjs'), '-'], {
+    input: 'Storage keeps each object once.\n',
+    encoding: 'utf8',
+  });
+  expect(output).toContain('score');
+});
 
 // The skill runs the bundled lint.mjs, so it has to match lint.ts.
 test('lint.mjs matches a fresh build of lint.ts', () => {

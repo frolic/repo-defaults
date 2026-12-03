@@ -3,7 +3,7 @@
 // lint.js is this file bundled with compromise, so the skill runs with Node alone. Rebuild it with
 // `pnpm build:lint` after a change here; test/writingStandards.test.ts fails when it is stale.
 // Rule book: ../rulebook.md. Limits: rules.json, set from the tldraw docs at the end of 2025 and the 2024 PRs.
-import { readFileSync } from 'node:fs'
+import { readFileSync, realpathSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import nlp from 'compromise'
@@ -456,7 +456,11 @@ function hierarchy(
 }
 
 // ---------- CLI ----------
-const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]
+// Node resolves symlinks in import.meta.url but not in argv[1], and skills reach this file
+// through a link such as .claude/skills/writing-standards.
+const isMain =
+	process.argv[1] !== undefined &&
+	realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1])
 if (isMain) {
 	const args = process.argv.slice(2)
 	const file = args.find((a) => !a.startsWith('--'))
