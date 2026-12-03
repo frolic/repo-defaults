@@ -1,0 +1,296 @@
+[
+	{
+		"id": "pr-zero-size-media",
+		"kind": "pr",
+		"mode": "write",
+		"prompt": "Write the body of the pull request for this change in the tldraw repo. Reviewers read it first, before the diff. Use the notes and the diff below.",
+		"input": "## Notes\n\n- Dropping an audio-only .webm file on the canvas crashed the editor with \"Something went wrong\" (issue #11218).\n- Before, getVideoSize returned videoWidth/videoHeight, which are 0 for files with no video track, so a 0×0 video asset was built.\n- Creating the shape then threw a ValidationError because the video shape's w prop must be a non-zero positive number.\n- Audio-only .mp4 and .mov files and any image or custom asset with size 0 crashed the editor the same way.\n- Before, replacing a video or image did not catch decode failures and pointed the shape at the new asset before upload, so a failed upload left the shape on an asset with no src.\n- Now getVideoSize rejects when the video has no dimensions, and getAssetInfo rejects any asset whose w or h is not a positive number.\n- Drop and replace catch these rejections and show the \"Upload failed\" toast, not \"File type is not allowed\", because video/webm is allowed but the file has no video.\n- createShapesForAssets now skips zero-size assets so no other caller can crash the editor this way.\n- When an upload fails on replace, the handler shows the toast, restores the shape's previous media, and removes the new asset unless another shape already uses it.\n- The replace handler now creates its temporary asset preview only after the file decodes.\n- MediaHelpers.getVideoSize is public and used to resolve { w: 0, h: 0 } for audio-only files, but it now rejects, which changes behavior for other callers.\n\n## Diff\n\n```diff\ndiff --git a/packages/tldraw/src/lib/defaultExternalContentHandlers.ts b/packages/tldraw/src/lib/defaultExternalContentHandlers.ts\nindex 0cc4918d085a..45448d0e8714 100644\n--- a/packages/tldraw/src/lib/defaultExternalContentHandlers.ts\n+++ b/packages/tldraw/src/lib/defaultExternalContentHandlers.ts\n@@ -203,12 +203,25 @@ export async function defaultHandleExternalFileReplaceContent(\n \n \tconst hash = getHashForBuffer(await sanitizedFile.arrayBuffer())\n \tconst assetId = AssetRecordType.createId(hash)\n-\teditor.createTemporaryAssetPreview(assetId, sanitizedFile)\n-\tconst assetInfoPartial = (await getAssetInfo(editor, sanitizedFile, assetId)) as\n-\t\t| TLImageAsset\n-\t\t| TLVideoAsset\n-\t\t| null\n+\t// Callers don't await replacement, so an undecodable file (e.g. an audio-only video,\n+\t// #11218) would otherwise reject unhandled with no toast.\n+\tlet assetInfoPartial: TLImageAsset | TLVideoAsset | null\n+\ttry {\n+\t\tassetInfoPartial = (await getAssetInfo(editor, sanitizedFile, assetId)) as\n+\t\t\t| TLImageAsset\n+\t\t\t| TLVideoAsset\n+\t\t\t| null\n+\t} catch (error) {\n+\t\toptions.toasts.addToast({\n+\t\t\ttitle: options.msg(messages.assetsFilesUploadFailed.id),\n+\t\t\tseverity: 'error',\n+\t\t})\n+\t\tconsole.error(error)\n+\t\treturn\n+\t}\n \tif (!assetInfoPartial) return\n+\tconst assetExisted = !!editor.getAsset(assetId)\n+\teditor.createTemporaryAssetPreview(assetId, sanitizedFile)\n \teditor.createAssets([assetInfoPartial])\n \n \t// And update the shape\n@@ -266,11 +279,25 @@ export async function defaultHandleExternalFileReplaceContent(\n \t\t])\n \t}\n \n-\tconst asset = (await editor.getAssetForExternalContent({\n-\t\ttype: 'file',\n-\t\tfile: sanitizedFile,\n-\t\tassetId,\n-\t})) as TLAsset\n+\tlet asset: TLAsset | undefined\n+\ttry {\n+\t\tasset = await editor.getAssetForExternalContent({\n+\t\t\ttype: 'file',\n+\t\t\tfile: sanitizedFile,\n+\t\t\tassetId,\n+\t\t})\n+\t\tif (!asset) throw Error('Could not create an asset')\n+\t} catch (error) {\n+\t\t// The shape already shows the new asset's local preview, which has no src to persist.\n+\t\toptions.toasts.addToast({\n+\t\t\ttitle: options.msg(messages.assetsFilesUploadFailed.id),\n+\t\t\tseverity: 'error',\n+\t\t})\n+\t\tconsole.error(error)\n+\t\teditor.updateShapes([shape])\n+\t\tif (!assetExisted) editor.deleteAssets([assetId])\n+\t\treturn\n+\t}\n \n \teditor.updateAssets([{ ...asset, id: assetId }])\n \n@@ -763,6 +790,11 @@ export async function createShapesForAssets(\n \tassets: TLAsset[],\n \tposition: VecLike\n ): Promise<TLShapeId[]> {\n+\tassets = assets.filter((asset) => {\n+\t\tif (hasValidSize(asset)) return true\n+\t\tconsole.error(`Skipped asset ${asset.id}: it has no size`)\n+\t\treturn false\n+\t})\n \tif (!assets.length) return []\n \n \tconst currentPoint = Vec.From(position)\n@@ -989,5 +1021,17 @@ export async function getAssetInfo(editor: Editor, file: File, assetId?: TLAsset\n \tconst assetUtil = editor.getAssetUtilForMimeType(file.type)\n \tif (!assetUtil) return null\n \n-\treturn await assetUtil.getAssetFromFile(file, assetId)\n+\tconst asset = await assetUtil.getAssetFromFile(file, assetId)\n+\tif (asset && !hasValidSize(asset)) {\n+\t\tthrow new Error(`Asset from \"${file.name}\" has no size`)\n+\t}\n+\treturn asset\n+}\n+\n+// Shapes made from a sized asset take its size, and a zero size fails shape validation and\n+// crashes the editor (#11218): e.g. an audio-only video or an SVG with no intrinsic size.\n+function hasValidSize(asset: TLAsset) {\n+\tif (!('w' in asset.props) || !('h' in asset.props)) return true\n+\tconst { w, h } = asset.props\n+\treturn Number.isFinite(w) && Number.isFinite(h) && w > 0 && h > 0\n }\ndiff --git a/packages/tldraw/src/test/defaultHandleExternalFileContent.test.ts b/packages/tldraw/src/test/defaultHandleExternalFileContent.test.ts\nindex 39964ad00fad..dffbebb64e58 100644\n--- a/packages/tldraw/src/test/defaultHandleExternalFileContent.test.ts\n+++ b/packages/tldraw/src/test/defaultHandleExternalFileContent.test.ts\n@@ -1,8 +1,10 @@\n-import { MediaHelpers, TLImageShape } from '@tldraw/editor'\n+import { MediaHelpers, TLImageShape, TLVideoAsset, createShapeId } from '@tldraw/editor'\n import { vi } from 'vitest'\n import { defaultAssetUtils } from '../lib/defaultAssetUtils'\n import {\n+\tcreateShapesForAssets,\n \tdefaultHandleExternalFileContent,\n+\tdefaultHandleExternalFileReplaceContent,\n \tgetAssetInfo,\n } from '../lib/defaultExternalContentHandlers'\n import { TestEditor } from './TestEditor'\n@@ -83,4 +85,187 @@ describe('defaultHandleExternalFileContent', () => {\n \t\texpect(editor.getCurrentPageShapes()).toHaveLength(0)\n \t\texpect(editor.getAssets()).toHaveLength(0)\n \t})\n+\n+\t// An audio-only file has no video track, so the element reports a 0x0 size (#11218).\n+\tit.each([\n+\t\t['audio-only.webm', 'video/webm'],\n+\t\t['audio-only.mp4', 'video/mp4'],\n+\t\t['audio-only.mov', 'video/quicktime'],\n+\t])('shows a toast and creates nothing for %s', async (name, type) => {\n+\t\tconst file = new File(['audio'], name, { type })\n+\t\tvi.spyOn(MediaHelpers, 'usingObjectURL').mockImplementation((_blob, fn) => fn('blob:audio'))\n+\t\tvi.spyOn(MediaHelpers, 'loadVideo').mockResolvedValue({\n+\t\t\tvideoWidth: 0,\n+\t\t\tvideoHeight: 0,\n+\t\t} as HTMLVideoElement)\n+\t\tvi.spyOn(console, 'error').mockImplementation(() => {})\n+\n+\t\tawait defaultHandleExternalFileContent(\n+\t\t\teditor,\n+\t\t\t{ point: { x: 0, y: 0 }, files: [file] },\n+\t\t\tmakeOptions()\n+\t\t)\n+\n+\t\texpect(addToast).toHaveBeenCalledTimes(1)\n+\t\texpect(addToast).toHaveBeenCalledWith({\n+\t\t\ttitle: 'assets.files.upload-failed',\n+\t\t\tseverity: 'error',\n+\t\t})\n+\t\texpect(editor.getCurrentPageShapes()).toHaveLength(0)\n+\t\texpect(editor.getAssets()).toHaveLength(0)\n+\t})\n+\n+\tit('shows a toast and creates nothing for an image with no size', async () => {\n+\t\tconst file = new File(['png'], 'no-size.png', { type: 'image/png' })\n+\t\tvi.spyOn(MediaHelpers, 'getImageSize').mockResolvedValue({ w: 0, h: 0, pixelRatio: 1 })\n+\t\tvi.spyOn(console, 'error').mockImplementation(() => {})\n+\n+\t\tawait defaultHandleExternalFileContent(\n+\t\t\teditor,\n+\t\t\t{ point: { x: 0, y: 0 }, files: [file] },\n+\t\t\tmakeOptions()\n+\t\t)\n+\n+\t\texpect(addToast).toHaveBeenCalledTimes(1)\n+\t\texpect(addToast).toHaveBeenCalledWith({\n+\t\t\ttitle: 'assets.files.upload-failed',\n+\t\t\tseverity: 'error',\n+\t\t})\n+\t\texpect(editor.getCurrentPageShapes()).toHaveLength(0)\n+\t\texpect(editor.getAssets()).toHaveLength(0)\n+\t})\n+})\n+\n+describe('createShapesForAssets', () => {\n+\tit('skips assets with no size and still places the others', async () => {\n+\t\tvi.spyOn(console, 'error').mockImplementation(() => {})\n+\t\tconst videoAsset = (id: string, w: number, h: number): TLVideoAsset => ({\n+\t\t\tid: `asset:${id}` as TLVideoAsset['id'],\n+\t\t\ttypeName: 'asset',\n+\t\t\ttype: 'video',\n+\t\t\tprops: {\n+\t\t\t\tname: id,\n+\t\t\t\tsrc: 'data:ok',\n+\t\t\t\tw,\n+\t\t\t\th,\n+\t\t\t\tfileSize: 1,\n+\t\t\t\tmimeType: 'video/mp4',\n+\t\t\t\tisAnimated: true,\n+\t\t\t},\n+\t\t\tmeta: {},\n+\t\t})\n+\n+\t\tawait createShapesForAssets(editor, [videoAsset('empty', 0, 0), videoAsset('good', 160, 90)], {\n+\t\t\tx: 0,\n+\t\t\ty: 0,\n+\t\t})\n+\n+\t\texpect(editor.getCurrentPageShapes().map((s) => s.props)).toMatchObject([\n+\t\t\t{ assetId: 'asset:good', w: 160, h: 90 },\n+\t\t])\n+\t\texpect(editor.getAssets().map((a) => a.id)).toEqual(['asset:good'])\n+\t})\n+})\n+\n+describe('defaultHandleExternalFileReplaceContent', () => {\n+\tit('shows a toast and keeps the video when the replacement is audio-only', async () => {\n+\t\tconst shapeId = createShapeId()\n+\t\teditor.createShape({ id: shapeId, type: 'video', props: { w: 160, h: 90 } })\n+\t\tconst before = editor.getShape(shapeId)\n+\n+\t\tvi.spyOn(MediaHelpers, 'usingObjectURL').mockImplementation((_blob, fn) => fn('blob:audio'))\n+\t\tvi.spyOn(MediaHelpers, 'loadVideo').mockResolvedValue({\n+\t\t\tvideoWidth: 0,\n+\t\t\tvideoHeight: 0,\n+\t\t} as HTMLVideoElement)\n+\t\tvi.spyOn(console, 'error').mockImplementation(() => {})\n+\n+\t\tawait defaultHandleExternalFileReplaceContent(\n+\t\t\teditor,\n+\t\t\t{\n+\t\t\t\ttype: 'file-replace',\n+\t\t\t\tfile: new File(['audio'], 'audio-only.webm', { type: 'video/webm' }),\n+\t\t\t\tshapeId,\n+\t\t\t\tisImage: false,\n+\t\t\t},\n+\t\t\tmakeOptions()\n+\t\t)\n+\n+\t\texpect(addToast).toHaveBeenCalledTimes(1)\n+\t\texpect(addToast).toHaveBeenCalledWith({\n+\t\t\ttitle: 'assets.files.upload-failed',\n+\t\t\tseverity: 'error',\n+\t\t})\n+\t\texpect(editor.getShape(shapeId)).toEqual(before)\n+\t\texpect(editor.getAssets()).toHaveLength(0)\n+\t})\n+\n+\tit('shows a toast and restores the video when the upload fails', async () => {\n+\t\tconst shapeId = createShapeId()\n+\t\teditor.createShape({ id: shapeId, type: 'video', props: { w: 160, h: 90 } })\n+\t\tconst before = editor.getShape(shapeId)\n+\n+\t\tvi.spyOn(MediaHelpers, 'getVideoSize').mockResolvedValue({ w: 320, h: 180 })\n+\t\tvi.spyOn(editor, 'getAssetForExternalContent').mockRejectedValue(new Error('Upload failed'))\n+\t\tvi.spyOn(console, 'error').mockImplementation(() => {})\n+\n+\t\tawait defaultHandleExternalFileReplaceContent(\n+\t\t\teditor,\n+\t\t\t{\n+\t\t\t\ttype: 'file-replace',\n+\t\t\t\tfile: new File(['video'], 'video.mp4', { type: 'video/mp4' }),\n+\t\t\t\tshapeId,\n+\t\t\t\tisImage: false,\n+\t\t\t},\n+\t\t\tmakeOptions()\n+\t\t)\n+\n+\t\texpect(addToast).toHaveBeenCalledTimes(1)\n+\t\texpect(addToast).toHaveBeenCalledWith({\n+\t\t\ttitle: 'assets.files.upload-failed',\n+\t\t\tseverity: 'error',\n+\t\t})\n+\t\texpect(editor.getShape(shapeId)).toEqual(before)\n+\t\texpect(editor.getAssets()).toHaveLength(0)\n+\t})\n+\n+\t// Replacing a cropped image also moves the shape and rewrites its crop.\n+\tit('shows a toast and restores the cropped image when the upload fails', async () => {\n+\t\tconst shapeId = createShapeId()\n+\t\teditor.createShape({\n+\t\t\tid: shapeId,\n+\t\t\ttype: 'image',\n+\t\t\tx: 40,\n+\t\t\ty: 30,\n+\t\t\tprops: {\n+\t\t\t\tw: 160,\n+\t\t\t\th: 90,\n+\t\t\t\tcrop: { topLeft: { x: 0.1, y: 0.2 }, bottomRight: { x: 0.8, y: 0.9 } },\n+\t\t\t},\n+\t\t})\n+\t\tconst before = editor.getShape(shapeId)\n+\n+\t\tvi.spyOn(MediaHelpers, 'getImageSize').mockResolvedValue({ w: 400, h: 400, pixelRatio: 1 })\n+\t\tvi.spyOn(editor, 'getAssetForExternalContent').mockRejectedValue(new Error('Upload failed'))\n+\t\tvi.spyOn(console, 'error').mockImplementation(() => {})\n+\n+\t\tawait defaultHandleExternalFileReplaceContent(\n+\t\t\teditor,\n+\t\t\t{\n+\t\t\t\ttype: 'file-replace',\n+\t\t\t\tfile: new File(['image'], 'image.png', { type: 'image/png' }),\n+\t\t\t\tshapeId,\n+\t\t\t\tisImage: true,\n+\t\t\t},\n+\t\t\tmakeOptions()\n+\t\t)\n+\n+\t\texpect(addToast).toHaveBeenCalledTimes(1)\n+\t\texpect(addToast).toHaveBeenCalledWith({\n+\t\t\ttitle: 'assets.files.upload-failed',\n+\t\t\tseverity: 'error',\n+\t\t})\n+\t\texpect(editor.getShape(shapeId)).toEqual(before)\n+\t\texpect(editor.getAssets()).toHaveLength(0)\n+\t})\n })\ndiff --git a/packages/utils/src/lib/media/media.ts b/packages/utils/src/lib/media/media.ts\nindex 2ce71815dbda..20b92e9a66ce 100644\n--- a/packages/utils/src/lib/media/media.ts\n+++ b/packages/utils/src/lib/media/media.ts\n@@ -288,7 +288,8 @@ export class MediaHelpers {\n \t *\n \t * @param blob - A Blob containing the video\n \t * @param doc - Optional document to create elements in\n-\t * @returns Promise that resolves to an object with width and height properties\n+\t * @returns Promise that resolves to an object with width and height properties. Rejects if the\n+\t * video has no dimensions, for example an audio-only file.\n \t * @example\n \t * ```ts\n \t * const file = new File([...], 'video.mp4', { type: 'video/mp4' })\n@@ -300,6 +301,11 @@ export class MediaHelpers {\n \tstatic async getVideoSize(blob: Blob, doc?: Document): Promise<{ w: number; h: number }> {\n \t\treturn MediaHelpers.usingObjectURL(blob, async (url) => {\n \t\t\tconst video = await MediaHelpers.loadVideo(url, doc)\n+\t\t\t// A file with no video track (e.g. audio-only .webm) loads with a 0x0 size, which\n+\t\t\t// fails video shape validation (#11218).\n+\t\t\tif (!video.videoWidth || !video.videoHeight) {\n+\t\t\t\tthrow new Error('Video has no dimensions')\n+\t\t\t}\n \t\t\treturn { w: video.videoWidth, h: video.videoHeight }\n \t\t})\n \t}\n```",
+		"facts": [
+			"Dropping an audio-only .webm file on the canvas crashed the editor with \"Something went wrong\" (issue #11218).",
+			"Before, getVideoSize returned videoWidth/videoHeight, which are 0 for files with no video track, so a 0×0 video asset was built.",
+			"Creating the shape then threw a ValidationError because the video shape's w prop must be a non-zero positive number.",
+			"Audio-only .mp4 and .mov files and any image or custom asset with size 0 crashed the editor the same way.",
+			"Before, replacing a video or image did not catch decode failures and pointed the shape at the new asset before upload, so a failed upload left the shape on an asset with no src.",
+			"Now getVideoSize rejects when the video has no dimensions, and getAssetInfo rejects any asset whose w or h is not a positive number.",
+			"Drop and replace catch these rejections and show the \"Upload failed\" toast, not \"File type is not allowed\", because video/webm is allowed but the file has no video.",
+			"createShapesForAssets now skips zero-size assets so no other caller can crash the editor this way.",
+			"When an upload fails on replace, the handler shows the toast, restores the shape's previous media, and removes the new asset unless another shape already uses it.",
+			"The replace handler now creates its temporary asset preview only after the file decodes.",
+			"MediaHelpers.getVideoSize is public and used to resolve { w: 0, h: 0 } for audio-only files, but it now rejects, which changes behavior for other callers."
+		],
+		"names": [
+			"getVideoSize",
+			"getAssetInfo",
+			"createShapesForAssets",
+			"ValidationError"
+		],
+		"referenceWords": 288
+	},
+	{
+		"id": "pr-icon-fallback",
+		"kind": "pr",
+		"mode": "write",
+		"prompt": "Write the body of the pull request for this change in the tldraw repo. Reviewers read it first, before the diff. Use the notes and the diff below.",
+		"input": "## Notes\n\n- `TldrawUiIcon` crashed with the error `useAssetUrls must be used within an AssetUrlsProvider` when rendered outside `<Tldraw>` or `TldrawUiContextProvider`.\n- Before the change, `TldrawUiIcon` read asset URLs through `useAssetUrls()`, which throws when no provider exists.\n- Because of this crash, standalone components in `@tldraw/commenting` such as `CommentsList`, `SendButton` and `ReactionPicker` could not use the shared icon set.\n- As a result, the commenting package inlined its own SVG icons instead of using the shared ones.\n- After the change, `TldrawUiIcon` falls back to `defaultUiAssetUrls` when there is no provider.\n- `defaultUiAssetUrls` are the same defaults that `<Tldraw>` starts from.\n- Inside a provider, behaviour is unchanged.\n- Rendering `<TldrawUiIcon icon=\"check\" label=\"Check\" />` with no provider now shows the default icon instead of throwing.\n- The fix unblocks moving `@tldraw/commenting` off its inline icons without requiring a provider for its standalone components.\n\n## Diff\n\n```diff\ndiff --git a/packages/tldraw/src/lib/ui/components/primitives/TldrawUiIcon.test.tsx b/packages/tldraw/src/lib/ui/components/primitives/TldrawUiIcon.test.tsx\nnew file mode 100644\nindex 000000000000..781263c3d7d6\n--- /dev/null\n+++ b/packages/tldraw/src/lib/ui/components/primitives/TldrawUiIcon.test.tsx\n@@ -0,0 +1,29 @@\n+import { render } from '@testing-library/react'\n+import { describe, expect, it } from 'vitest'\n+import { defaultUiAssetUrls } from '../../assetUrls'\n+import { AssetUrlsProvider } from '../../context/asset-urls'\n+import { TldrawUiIcon } from './TldrawUiIcon'\n+\n+function maskOf(container: HTMLElement) {\n+\treturn container.querySelector<HTMLElement>('.tlui-icon')!.getAttribute('style')\n+}\n+\n+describe('TldrawUiIcon', () => {\n+\tit('uses the default icon urls when rendered outside an AssetUrlsProvider', () => {\n+\t\tconst { container } = render(<TldrawUiIcon icon=\"check\" label=\"Check\" />)\n+\t\texpect(maskOf(container)).toContain(defaultUiAssetUrls.icons.check)\n+\t})\n+\n+\tit('uses the provided icon urls inside an AssetUrlsProvider', () => {\n+\t\tconst assetUrls = {\n+\t\t\t...defaultUiAssetUrls,\n+\t\t\ticons: { ...defaultUiAssetUrls.icons, check: 'https://example.com/check.svg' },\n+\t\t}\n+\t\tconst { container } = render(\n+\t\t\t<AssetUrlsProvider assetUrls={assetUrls}>\n+\t\t\t\t<TldrawUiIcon icon=\"check\" label=\"Check\" />\n+\t\t\t</AssetUrlsProvider>\n+\t\t)\n+\t\texpect(maskOf(container)).toContain('https://example.com/check.svg')\n+\t})\n+})\ndiff --git a/packages/tldraw/src/lib/ui/components/primitives/TldrawUiIcon.tsx b/packages/tldraw/src/lib/ui/components/primitives/TldrawUiIcon.tsx\nindex 9c90d13b42bb..d57d3b14ed15 100644\n--- a/packages/tldraw/src/lib/ui/components/primitives/TldrawUiIcon.tsx\n+++ b/packages/tldraw/src/lib/ui/components/primitives/TldrawUiIcon.tsx\n@@ -1,6 +1,6 @@\n import classNames from 'classnames'\n import { cloneElement, memo, ReactElement, useLayoutEffect, useRef } from 'react'\n-import { useAssetUrls } from '../../context/asset-urls'\n+import { useAssetUrlsOrDefaults } from '../../context/asset-urls'\n import { TLUiIconType } from '../../icon-types'\n \n /** @public */\n@@ -70,7 +70,7 @@ function TldrawUIIconInner({\n \tclassName,\n \t...props\n }: TLUiIconProps & { icon: TLUiIconType | Exclude<string, TLUiIconType> }) {\n-\tconst assetUrls = useAssetUrls()\n+\tconst assetUrls = useAssetUrlsOrDefaults()\n \tconst asset = assetUrls.icons[icon as TLUiIconType] ?? assetUrls.icons['question-mark-circle']\n \tconst ref = useRef<HTMLDivElement>(null)\n \ndiff --git a/packages/tldraw/src/lib/ui/context/asset-urls.tsx b/packages/tldraw/src/lib/ui/context/asset-urls.tsx\nindex 07c92e831792..4daed0f4d974 100644\n--- a/packages/tldraw/src/lib/ui/context/asset-urls.tsx\n+++ b/packages/tldraw/src/lib/ui/context/asset-urls.tsx\n@@ -1,6 +1,6 @@\n import { Image, noop } from '@tldraw/editor'\n import { createContext, useContext, useEffect } from 'react'\n-import { TLUiAssetUrls } from '../assetUrls'\n+import { TLUiAssetUrls, defaultUiAssetUrls } from '../assetUrls'\n \n /** @internal */\n type UiAssetUrlsContextType = TLUiAssetUrls | null\n@@ -52,3 +52,14 @@ export function useAssetUrls() {\n \n \treturn assetUrls\n }\n+\n+/**\n+ * Like {@link useAssetUrls}, but falls back to the default asset URLs instead of throwing when\n+ * there's no provider. Components exported for use outside `<Tldraw>` (such as\n+ * `@tldraw/commenting`'s comment list) render `TldrawUiIcon`, and must not crash there.\n+ *\n+ * @internal\n+ */\n+export function useAssetUrlsOrDefaults(): TLUiAssetUrls {\n+\treturn useContext(AssetUrlsContext) ?? defaultUiAssetUrls\n+}\n```",
+		"facts": [
+			"`TldrawUiIcon` crashed with the error `useAssetUrls must be used within an AssetUrlsProvider` when rendered outside `<Tldraw>` or `TldrawUiContextProvider`.",
+			"Before the change, `TldrawUiIcon` read asset URLs through `useAssetUrls()`, which throws when no provider exists.",
+			"Because of this crash, standalone components in `@tldraw/commenting` such as `CommentsList`, `SendButton` and `ReactionPicker` could not use the shared icon set.",
+			"As a result, the commenting package inlined its own SVG icons instead of using the shared ones.",
+			"After the change, `TldrawUiIcon` falls back to `defaultUiAssetUrls` when there is no provider.",
+			"`defaultUiAssetUrls` are the same defaults that `<Tldraw>` starts from.",
+			"Inside a provider, behaviour is unchanged.",
+			"Rendering `<TldrawUiIcon icon=\"check\" label=\"Check\" />` with no provider now shows the default icon instead of throwing.",
+			"The fix unblocks moving `@tldraw/commenting` off its inline icons without requiring a provider for its standalone components."
+		],
+		"names": [
+			"TldrawUiIcon",
+			"AssetUrlsProvider",
+			"defaultUiAssetUrls"
+		],
+		"referenceWords": 94
+	},
+	{
+		"id": "pr-mcp-rename",
+		"kind": "pr",
+		"mode": "write",
+		"prompt": "Write the body of the pull request for this change in the tldraw repo. Reviewers read it first, before the diff. Use the notes and the diff below.",
+		"input": "## Notes\n\n- The MCP server's `apply_ops` `rename` op on a frame reported success but did not change the frame's name.\n- After the rename, `get_cluster_info` still showed the old name, even after four tries.\n- The only effect of the rename was stamping `meta.agentEdit`, and the op still reported success.\n- The cause was that the `update_shape` canvas action only wrote text to `props.richText` and silently skipped shapes without it.\n- Frames store their label in `props.name`, not `props.richText`, so the rename had no effect on them.\n- `get_cluster_info` was working correctly and returned the true, unchanged data.\n- The fix makes `update_shape` write `props.name` for frames.\n- For any other shape with no label, `update_shape` now throws \"This shape cannot contain a text label\", the same error `duplicate` already gives.\n- A rename or `place` with `text` on a line, image or similar shape now returns an op error instead of claiming success.\n- After the fix, renaming a frame shows the new name both on the canvas and in `get_cluster_info`.\n\n## Diff\n\n```diff\ndiff --git a/apps/dotcom/client/src/tla/utils/canvas-ops/actions.ts b/apps/dotcom/client/src/tla/utils/canvas-ops/actions.ts\nindex 798f5afccca9..b18af623b1e3 100644\n--- a/apps/dotcom/client/src/tla/utils/canvas-ops/actions.ts\n+++ b/apps/dotcom/client/src/tla/utils/canvas-ops/actions.ts\n@@ -347,8 +347,12 @@ function applyAction(\n \t\t\t\t]\n \t\t\t\tprops.scale = (current.scale as number) * Math.max(0.01, Math.min(...ratios))\n \t\t\t}\n-\t\t\tif (action.text !== undefined && 'richText' in current) {\n-\t\t\t\tprops.richText = toRichText(action.text)\n+\t\t\t// A frame's label is its plain-text name. Skipping text a shape cannot hold would still stamp\n+\t\t\t// agentEdit and report the rename as done.\n+\t\t\tif (action.text !== undefined) {\n+\t\t\t\tif ('richText' in current) props.richText = toRichText(action.text)\n+\t\t\t\telse if (shape.type === 'frame') props.name = action.text\n+\t\t\t\telse throw new Error('This shape cannot contain a text label')\n \t\t\t}\n \t\t\tif (action.color !== undefined && 'color' in current) {\n \t\t\t\tprops.color = action.color\ndiff --git a/apps/dotcom/client/src/tla/utils/canvas-ops/ops.test.ts b/apps/dotcom/client/src/tla/utils/canvas-ops/ops.test.ts\nindex 9250c8c6d126..9d37d3354309 100644\n--- a/apps/dotcom/client/src/tla/utils/canvas-ops/ops.test.ts\n+++ b/apps/dotcom/client/src/tla/utils/canvas-ops/ops.test.ts\n@@ -487,6 +487,27 @@ describe('rename, restyle, remove, untangle, resize', () => {\n \t\t)\n \t})\n \n+\tit('rename sets a frame’s name', () => {\n+\t\teditor.createShape({\n+\t\t\tid: id('frame'),\n+\t\t\ttype: 'frame',\n+\t\t\tx: 0,\n+\t\t\ty: 0,\n+\t\t\tprops: { w: 300, h: 200, name: '你好' },\n+\t\t})\n+\t\tconst result = applyOps(editor, [{ op: 'rename', target: 'frame', text: 'Backlog' }])\n+\t\texpect(result.errors).toEqual([])\n+\t\texpect(editor.getShape(id('frame'))!.props).toMatchObject({ name: 'Backlog' })\n+\t})\n+\n+\tit('rename reports an error for a shape that cannot hold a label', () => {\n+\t\teditor.createShape({ id: id('line'), type: 'line', x: 0, y: 0 })\n+\t\tconst before = editor.getShape(id('line'))\n+\t\tconst result = applyOps(editor, [{ op: 'rename', target: 'line', text: 'Label' }])\n+\t\texpect(result.errors).toEqual([expect.stringContaining('cannot contain a text label')])\n+\t\texpect(editor.getShape(id('line'))).toEqual(before)\n+\t})\n+\n \tit('restyles a shape like another', () => {\n \t\tseedDiagram()\n \t\tapplyOps(editor, [{ op: 'restyle', targets: ['api'], like: 'db' }])\n```",
+		"facts": [
+			"The MCP server's `apply_ops` `rename` op on a frame reported success but did not change the frame's name.",
+			"After the rename, `get_cluster_info` still showed the old name, even after four tries.",
+			"The only effect of the rename was stamping `meta.agentEdit`, and the op still reported success.",
+			"The cause was that the `update_shape` canvas action only wrote text to `props.richText` and silently skipped shapes without it.",
+			"Frames store their label in `props.name`, not `props.richText`, so the rename had no effect on them.",
+			"`get_cluster_info` was working correctly and returned the true, unchanged data.",
+			"The fix makes `update_shape` write `props.name` for frames.",
+			"For any other shape with no label, `update_shape` now throws \"This shape cannot contain a text label\", the same error `duplicate` already gives.",
+			"A rename or `place` with `text` on a line, image or similar shape now returns an op error instead of claiming success.",
+			"After the fix, renaming a frame shows the new name both on the canvas and in `get_cluster_info`."
+		],
+		"names": [
+			"apply_ops",
+			"update_shape",
+			"props.name",
+			"get_cluster_info"
+		],
+		"referenceWords": 132
+	},
+	{
+		"id": "pr-bookmark-user-agent",
+		"kind": "pr",
+		"mode": "write",
+		"prompt": "Write the body of the pull request for this change in the tldraw repo. Reviewers read it first, before the diff. Use the notes and the diff below.",
+		"input": "## Notes\n\n- When tldraw.com unfurls a pasted link, the sync worker copies the page's preview image and favicon onto tldraw's own asset host.\n- The copy is done by `trySaveImage` in `packages/worker-shared/src/bookmarks.ts`.\n- Before the change, the image fetch sent no user agent.\n- Wikimedia rejects requests without a user agent with a 403, so the copy failed silently.\n- As a result, bookmarks kept pointing at the original Wikimedia hosts (`thumb.wikimedia.org` / `en.wikipedia.org`) instead of tldraw's asset host.\n- After the change, the image fetch sends the user agent `tldraw-bot/1.0 (+https://tldraw.com)`.\n- The unfurl library already sent a similar user agent for the page fetch itself; only the image fetch lacked one.\n- The bug was found while working on the ChatGPT/Codex plugin, whose sandboxed view can only load images from tldraw's own hosts, so a failed copy appeared as a missing preview.\n- After the fix, Wikipedia link previews should have their image and favicon served from tldraw's asset host rather than Wikimedia, and other sites requiring a user agent should also work.\n- Curl checks showed the Wikimedia image and favicon return 403 without a user agent and 200 with this one.\n- Caveat: it is still unconfirmed on the preview deploy whether Cloudflare image resizing forwards the user agent header to the origin.\n\n## Diff\n\n```diff\ndiff --git a/packages/worker-shared/src/bookmarks.test.ts b/packages/worker-shared/src/bookmarks.test.ts\nindex 33159009d502..23d7db151bd2 100644\n--- a/packages/worker-shared/src/bookmarks.test.ts\n+++ b/packages/worker-shared/src/bookmarks.test.ts\n@@ -137,6 +137,10 @@ describe('bookmarks', () => {\n \n \t\t\t// Should update metadata with processed image URLs\n \t\t\texpect(result.image).toBe('https://cdn.example.com/processed-image')\n+\t\t\t// Hosts like Wikimedia refuse an image request with no user agent.\n+\t\t\tfor (const [, init] of mockFetch.mock.calls) {\n+\t\t\t\texpect(init.headers['user-agent']).toMatch(/^tldraw-bot\\//)\n+\t\t\t}\n \t\t\texpect(result.favicon).toBe('https://cdn.example.com/processed-favicon')\n \t\t})\n \ndiff --git a/packages/worker-shared/src/bookmarks.ts b/packages/worker-shared/src/bookmarks.ts\nindex d73792e544fc..aa9b8532c117 100644\n--- a/packages/worker-shared/src/bookmarks.ts\n+++ b/packages/worker-shared/src/bookmarks.ts\n@@ -11,6 +11,8 @@ const queryValidator = T.object({\n \turl: T.httpUrl,\n })\n \n+const BOT_USER_AGENT = 'tldraw-bot/1.0 (+https://tldraw.com)'\n+\n type UploadImage = (\n \theaders: Headers,\n \tbody: ReadableStream | null,\n@@ -101,6 +103,9 @@ async function trySaveImage<const K extends string>(\n \n \ttry {\n \t\tconst imageResponse = await fetch(initialUrl, {\n+\t\t\t// Some hosts (Wikimedia among them) answer 403 to a request with no user agent, which\n+\t\t\t// would leave the bookmark pointing at the original image instead of our copy.\n+\t\t\theaders: { 'user-agent': BOT_USER_AGENT },\n \t\t\tcf: {\n \t\t\t\timage: {\n \t\t\t\t\twidth: size,\n```",
+		"facts": [
+			"When tldraw.com unfurls a pasted link, the sync worker copies the page's preview image and favicon onto tldraw's own asset host.",
+			"The copy is done by `trySaveImage` in `packages/worker-shared/src/bookmarks.ts`.",
+			"Before the change, the image fetch sent no user agent.",
+			"Wikimedia rejects requests without a user agent with a 403, so the copy failed silently.",
+			"As a result, bookmarks kept pointing at the original Wikimedia hosts (`thumb.wikimedia.org` / `en.wikipedia.org`) instead of tldraw's asset host.",
+			"After the change, the image fetch sends the user agent `tldraw-bot/1.0 (+https://tldraw.com)`.",
+			"The unfurl library already sent a similar user agent for the page fetch itself; only the image fetch lacked one.",
+			"The bug was found while working on the ChatGPT/Codex plugin, whose sandboxed view can only load images from tldraw's own hosts, so a failed copy appeared as a missing preview.",
+			"After the fix, Wikipedia link previews should have their image and favicon served from tldraw's asset host rather than Wikimedia, and other sites requiring a user agent should also work.",
+			"Curl checks showed the Wikimedia image and favicon return 403 without a user agent and 200 with this one.",
+			"Caveat: it is still unconfirmed on the preview deploy whether Cloudflare image resizing forwards the user agent header to the origin."
+		],
+		"names": [
+			"trySaveImage",
+			"tldraw-bot/1.0"
+		],
+		"referenceWords": 115
+	},
+	{
+		"id": "pr-comment-dismiss",
+		"kind": "pr",
+		"mode": "edit",
+		"prompt": "Review the writing of this pull request description and fix it. Keep the template headings.",
+		"input": "This PR fixes a bug where clicking empty canvas while writing a new comment moved the comment composer to the click instead of dismissing it.\n\n### Before\n\nThe comment tool stays active while a new comment's composer is open. `PendingComposer`'s capture-phase `pointerdown` listener cleared `pendingComment` on any outside press, and then the same press reached `CommentIdle.onPointerDown`, which started a fresh placement at the click point. So clicking away just re-placed the composer and you stayed in the comment tool.\n\n### After\n\nA press on the canvas while a composer is open ends the placement: `CommentIdle.onPointerDown` switches to the select tool, and the tool's `onExit` drops the composer. The draft text is still kept in the draft store. The dismiss listener now skips presses inside the editor's `.tl-canvas` so the tool can see the composer was open. Clicks on the UI or on comment pins (which render through `EditorPortal`, outside `.tl-canvas`) still just close the composer, as before.\n\n### Implementation notes\n\nThe dismissing click is consumed: it doesn't select a shape under the pointer or clear the selection. Right-click and middle-button or spacebar pans on the canvas no longer close the composer, since those presses don't reach the tool's `onPointerDown`.\n\n### Change type\n\n- [x] `bugfix`\n\n### Test plan\n\n1. Pick the comment tool and click the canvas to open a composer.\n2. Click empty canvas elsewhere: the composer closes and the select tool is active.\n3. Pick the comment tool again: the draft text is restored.\n\n- [x] Unit tests: the updated test in `comment-tool.test.ts` fails on `main` (the second click re-places the composer)\n\n### Release notes\n\n- Clicking the canvas while writing a new comment now cancels it and returns to the select tool, instead of moving the comment.\n\n### Code changes\n\n| Section   | LOC change |\n| --------- | ---------- |\n| Core code | +11 / -2   |\n| Tests     | +3 / -6    |",
+		"facts": [
+			"This PR fixes a bug where clicking empty canvas while writing a new comment moved the comment composer instead of dismissing it.",
+			"Before, PendingComposer's capture-phase pointerdown listener cleared pendingComment on any outside press.",
+			"Before, the same press then reached CommentIdle.onPointerDown, which started a new placement at the click point, so the user stayed in the comment tool.",
+			"After, a canvas press while a composer is open makes CommentIdle.onPointerDown switch to the select tool, and the tool's onExit drops the composer.",
+			"The draft text is still kept in the draft store, so picking the comment tool again restores it.",
+			"The dismiss listener now skips presses inside the editor's .tl-canvas so the tool can see that the composer was open.",
+			"Clicks on the UI or on comment pins (rendered via EditorPortal outside .tl-canvas) still just close the composer as before.",
+			"The dismissing click is consumed: it does not select a shape under the pointer or clear the selection.",
+			"Right-click and middle-button or spacebar pans on the canvas no longer close the composer, because those presses don't reach the tool's onPointerDown.",
+			"A unit test in comment-tool.test.ts was updated and fails on main because the second click re-places the composer."
+		],
+		"names": [
+			"CommentIdle.onPointerDown",
+			"PendingComposer",
+			".tl-canvas",
+			"EditorPortal"
+		],
+		"referenceWords": 192
+	},
+	{
+		"id": "pr-node-sqlite",
+		"kind": "pr",
+		"mode": "edit",
+		"prompt": "Review the writing of this pull request description and fix it. Keep the template headings.",
+		"input": "In order to make the Node sync starter projects install and run without compiling a native module, this PR switches `templates/simple-server-example` and `templates/socketio-server-example` from `better-sqlite3` to Node's built-in `node:sqlite` (`DatabaseSync`). `NodeSqliteWrapper` already supports both, so each template's change is just the import and constructor.\n\n### Before\n\nBoth templates depended on `better-sqlite3`, a native addon. Installing a starter meant downloading a prebuilt binary or compiling one with a C++ toolchain, and the repo had to allow its install script in `pnpm-workspace.yaml`.\n\n### After\n\nEach template opens its room database with `new DatabaseSync(path)` from `node:sqlite` and passes it to `NodeSqliteWrapper` as before. `better-sqlite3` and `@types/better-sqlite3` are gone from both templates, and the `better-sqlite3: true` entry is removed from `allowBuilds`. Nothing else in the repo depended on it. `NodeSqliteWrapper` and the sync docs still mention `better-sqlite3` because the SDK still supports it.\n\n### Implementation notes\n\nNode version: both templates now declare `\"engines\": { \"node\": \">=22.13.0\" }`. The repo root allows `>=22.12.0`, but on 22.12 `node:sqlite` still needs `--experimental-sqlite`. From 22.13 it works without a flag. I chose to raise the minimum by one patch instead of adding the flag to the dev scripts. The flag would be dead weight on every newer Node and would break if a later release drops it.\n\nOn Node 22 and 24, `node:sqlite` prints a one-time `ExperimentalWarning` at startup. I didn't suppress it, because `--no-warnings` or a `process.emitWarning` override would also hide unrelated warnings in a starter people copy. The READMEs say it's expected and safe to ignore. Node 26 doesn't print it.\n\nThe docs in `apps/docs/content/docs/sync.mdx` only link to these templates and show generic snippets that cover both drivers, so they're unchanged.\n\n### Change type\n\n- [x] `improvement`\n\n### Test plan\n\n1. `pnpm install`, then in `templates/simple-server-example` run `pnpm dev-server`.\n2. Connect a client (or `pnpm dev`), draw something, and check that `.rooms/<roomId>.db` gets created.\n3. Restart the server and reconnect. The drawing should still be there.\n4. Repeat for `templates/socketio-server-example`.\n\nI ran steps 1–4 for both templates on Node 26 with a small throwaway client (raw WebSocket for the simple server, socket.io-client for the other). It pushed a page record, got `commit`, then after a server restart reconnected and found the page in the connect hydrate. I couldn't run Node 22.13 or 24 locally, so the warning behavior there comes from Node's docs. CI runs on 24.17.\n\n- [ ] Unit tests\n- [ ] End to end tests\n\n### Release notes\n\n- The Node and socket.io sync server templates now use Node's built-in `node:sqlite` instead of `better-sqlite3`, so they no longer need a native module. They require Node.js 22.13 or later.",
+		"facts": [
+			"The PR switches the simple-server and socketio-server sync templates from better-sqlite3 to Node's built-in node:sqlite (DatabaseSync).",
+			"The goal is to let the starters install and run without compiling or downloading a native module.",
+			"Before, both templates depended on the native better-sqlite3 addon, which needed a prebuilt binary or a C++ toolchain, and the repo had to allow its install script in pnpm-workspace.yaml.",
+			"After, each template opens its room database with new DatabaseSync(path) and passes it to NodeSqliteWrapper as before, since the wrapper already supports both drivers.",
+			"better-sqlite3 and @types/better-sqlite3 are removed from both templates, and the better-sqlite3 entry is removed from allowBuilds.",
+			"Both templates now require Node >=22.13.0, one patch above the repo root's >=22.12.0, because node:sqlite needs --experimental-sqlite on 22.12.",
+			"The author raised the minimum Node version instead of adding the flag to dev scripts, since the flag would be dead weight on newer Node and could break if later removed.",
+			"On Node 22 and 24, node:sqlite prints a one-time ExperimentalWarning at startup, which is deliberately not suppressed and is documented in the READMEs as safe to ignore; Node 26 does not print it.",
+			"NodeSqliteWrapper and the sync docs still mention better-sqlite3 because the SDK still supports it, and the docs are unchanged.",
+			"The author verified persistence across a server restart for both templates on Node 26 with a throwaway client.",
+			"Node 22.13 and 24 were not tested locally, so the warning behavior there is based on Node's docs; CI runs on Node 24.17."
+		],
+		"names": [
+			"node:sqlite",
+			"better-sqlite3",
+			"DatabaseSync",
+			"NodeSqliteWrapper",
+			"allowBuilds",
+			"ExperimentalWarning"
+		],
+		"referenceWords": 268
+	},
+	{
+		"id": "commit-dedupe-check",
+		"kind": "commit",
+		"mode": "write",
+		"prompt": "Write the commit message for this change: a subject line, a blank line, and a body. Use the notes and the diff below.",
+		"input": "## Notes\n\n- The change removes the `pnpm dedupe --check` step from the Checks CI workflow.\n- `autoDedupe: true` in `pnpm-workspace.yaml` already dedupes on every install that writes the lockfile.\n- `pnpm dedupe` resolves version ranges against the registry again, so the check can fail even when nobody changed the lockfile.\n- When a new npm release clears `minimumReleaseAge`, the check can collapse versions in an unchanged lockfile.\n- Before the change, such a failure turned every branch red until someone committed a dedupe.\n- This happened in tldraw-internal on 2026-11-09, which motivated the removal.\n- After the change, duplicates that land without a resolving install stay until the next install that writes the lockfile.\n- Examples of how duplicates can land without an install are a clean merge of two branches, `--no-verify`, and a web edit.\n- The cost of lingering duplicates is disk space and bundle size, not correctness.\n\n## Diff\n\n```diff\ndiff --git a/.github/workflows/checks.yml b/.github/workflows/checks.yml\nindex 8ec5bd38e6e6..bad91277c743 100644\n--- a/.github/workflows/checks.yml\n+++ b/.github/workflows/checks.yml\n@@ -43,9 +43,6 @@ jobs:\n \n       - uses: ./.github/actions/setup\n \n-      - name: Check for duplicate dependencies\n-        run: pnpm dedupe --check\n-\n       - name: Check packages\n         run: pnpm check-packages\n \ndiff --git a/pnpm-workspace.yaml b/pnpm-workspace.yaml\nindex 703e300409e0..7ab344dc7d46 100644\n--- a/pnpm-workspace.yaml\n+++ b/pnpm-workspace.yaml\n@@ -9,9 +9,9 @@ packages:\n # Yarn didn't install missing peers; keep the dependency graph identical across the migration.\n autoInstallPeers: false\n \n-# Deduplicate on every install that writes the lockfile, so `pnpm dedupe --check` in CI passes\n-# without a manual `pnpm dedupe`. When the duplicate is also a peer of another dependency, it\n-# takes a second `pnpm install`.\n+# Deduplicate on every install that writes the lockfile, so adding or changing a dependency\n+# doesn't need a manual `pnpm dedupe`. When the duplicate is also a peer of another dependency,\n+# it takes a second `pnpm install`.\n autoDedupe: true\n \n # Don't run third-party dependency build/install scripts by default. Packages that genuinely\n```",
+		"facts": [
+			"The change removes the `pnpm dedupe --check` step from the Checks CI workflow.",
+			"`autoDedupe: true` in `pnpm-workspace.yaml` already dedupes on every install that writes the lockfile.",
+			"`pnpm dedupe` resolves version ranges against the registry again, so the check can fail even when nobody changed the lockfile.",
+			"When a new npm release clears `minimumReleaseAge`, the check can collapse versions in an unchanged lockfile.",
+			"Before the change, such a failure turned every branch red until someone committed a dedupe.",
+			"This happened in tldraw-internal on 2026-11-09, which motivated the removal.",
+			"After the change, duplicates that land without a resolving install stay until the next install that writes the lockfile.",
+			"Examples of how duplicates can land without an install are a clean merge of two branches, `--no-verify`, and a web edit.",
+			"The cost of lingering duplicates is disk space and bundle size, not correctness."
+		],
+		"names": [
+			"pnpm dedupe --check",
+			"autoDedupe",
+			"minimumReleaseAge"
+		],
+		"referenceWords": 102
+	},
+	{
+		"id": "comment-get-asset-info",
+		"kind": "comment",
+		"mode": "write",
+		"prompt": "Write the TSDoc comment for this public function in the tldraw SDK. It is part of the API reference. Answer with only the comment block.",
+		"input": "## Notes\n\n- getAssetInfo makes an asset record for a dropped or pasted file.\n- If no asset id is given, it makes one from a hash of the file contents, so the same file gets the same id.\n- It picks the asset util for the file's MIME type and returns null when no asset util handles that type.\n- It throws when the asset has a width or height that is not a finite positive number, for example an audio-only video file.\n- Assets without a width and height, such as bookmarks, are not checked for size.\n\n## Code\n\n```ts\nexport async function getAssetInfo(editor: Editor, file: File, assetId?: TLAssetId) {\n\tif (!assetId) {\n\t\tconst hash = getHashForBuffer(await file.arrayBuffer())\n\t\tassetId = AssetRecordType.createId(hash)\n\t}\n\n\tconst assetUtil = editor.getAssetUtilForMimeType(file.type)\n\tif (!assetUtil) return null\n\n\tconst asset = await assetUtil.getAssetFromFile(file, assetId)\n\tif (asset && !hasValidSize(asset)) {\n\t\tthrow new Error(`Asset from \"${file.name}\" has no size`)\n\t}\n\treturn asset\n}\n\nfunction hasValidSize(asset: TLAsset) {\n\tif (!('w' in asset.props) || !('h' in asset.props)) return true\n\tconst { w, h } = asset.props\n\treturn Number.isFinite(w) && Number.isFinite(h) && w > 0 && h > 0\n}\n```",
+		"facts": [
+			"getAssetInfo makes an asset record for a dropped or pasted file.",
+			"If no asset id is given, it makes one from a hash of the file contents, so the same file gets the same id.",
+			"It picks the asset util for the file's MIME type and returns null when no asset util handles that type.",
+			"It throws when the asset has a width or height that is not a finite positive number, for example an audio-only video file.",
+			"Assets without a width and height, such as bookmarks, are not checked for size."
+		],
+		"names": [
+			"null"
+		],
+		"referenceWords": 60
+	},
+	{
+		"id": "comment-user-agent",
+		"kind": "comment",
+		"mode": "write",
+		"prompt": "Write the code comment for the `headers` line in this function. Answer with only the comment lines.",
+		"input": "## Notes\n\n- Some hosts, Wikimedia among them, answer 403 to an image request that has no user agent.\n- When the image fetch fails, the bookmark keeps pointing at the original image instead of our copy.\n\n## Code\n\n```ts\nasync function trySaveImage<const K extends string>(\n\tkey: K,\n\tmetadata: { [_ in K]?: string },\n\tid: string,\n\tsize: number,\n\tuploadImage: UploadImage\n): Promise<void> {\n\tconst initialUrl = metadata[key]\n\tif (!initialUrl) return\n\n\ttry {\n\t\tconst imageResponse = await fetch(initialUrl, {\n\t\t\theaders: { 'user-agent': BOT_USER_AGENT },\n\t\t\tcf: {\n\t\t\t\timage: {\n\t\t\t\t\twidth: size,\n\t\t\t\t\tfit: 'scale-down',\n\t\t\t\t\tquality: 80,\n\t\t\t\t},\n\t\t\t},\n\t\t})\n\t\tif (!imageResponse.ok) throw new Error('Failed to fetch image')\n\n\t\tconst contentType = imageResponse.headers.get('content-type')\n\t\tif (!contentType) throw new Error('No content type')\n\t\tif (!contentType.startsWith('image/')) throw new Error('Not an image')\n\n\t\tconst objectName = `bookmark-${key}-${id}`\n\t\tmetadata[key] = await uploadImage(\n\t\t\timageResponse.headers as unknown as Headers,\n\t\t\timageResponse.body as unknown as ReadableStream | null,\n\t\t\tobjectName\n\t\t)\n\t} catch (error) {\n\t\tconsole.error(`Error saving ${key}:`, error)\n\t}\n}\n```",
+		"facts": [
+			"Some hosts, Wikimedia among them, answer 403 to an image request that has no user agent.",
+			"When the image fetch fails, the bookmark keeps pointing at the original image instead of our copy."
+		],
+		"names": [],
+		"referenceWords": 30
+	},
+	{
+		"id": "doc-node-sqlite-readme",
+		"kind": "doc",
+		"mode": "write",
+		"prompt": "Write the \"Database\" section of the README for `templates/simple-server-example`, a starter that people copy to run a tldraw sync server on Node. Use the notes and the code below.",
+		"input": "## Notes\n\n- The server saves each room to its own SQLite database file in the .rooms directory.\n- Room ids are sanitized before they become file names, so a room id cannot reach a path outside .rooms.\n- It uses Node's built-in node:sqlite module through NodeSqliteWrapper and SQLiteSyncStorage, so there is no native module to install or compile.\n- It needs Node.js 22.13 or later; on 22.12 node:sqlite still needs the --experimental-sqlite flag.\n- On Node.js 22 and 24, node:sqlite prints a one-time ExperimentalWarning when the server starts, and it is safe to ignore.\n- A room's database closes when its last client disconnects.\n- For a production example on Cloudflare, see templates/sync-cloudflare.\n\n## Code\n\n```ts\nimport { mkdirSync } from 'fs'\nimport { DatabaseSync } from 'node:sqlite'\nimport { join } from 'path'\nimport { NodeSqliteWrapper, SQLiteSyncStorage, TLSocketRoom } from '@tldraw/sync-core'\n\n// For this example we're saving data to a SQLite database on the local filesystem\nconst DIR = './.rooms'\nmkdirSync(DIR, { recursive: true })\n\n// Sanitize roomId to prevent path traversal attacks\nfunction sanitizeRoomId(roomId: string): string {\n\treturn roomId.replace(/[^a-zA-Z0-9_-]/g, '_')\n}\n\n// We'll keep an in-memory map of active rooms\nconst rooms = new Map<string, TLSocketRoom<any, void>>()\n\nexport function makeOrLoadRoom(roomId: string): TLSocketRoom<any, void> {\n\troomId = sanitizeRoomId(roomId)\n\n\tconst existing = rooms.get(roomId)\n\tif (existing && !existing.isClosed()) {\n\t\treturn existing\n\t}\n\n\tconsole.log('loading room', roomId)\n\t// Open the database - file is created if it doesn't exist\n\tconst db = new DatabaseSync(join(DIR, `${roomId}.db`))\n\tconst sql = new NodeSqliteWrapper(db)\n\tconst storage = new SQLiteSyncStorage({ sql })\n\n\tconst room = new TLSocketRoom({\n\t\tstorage,\n\t\tonSessionRemoved(room, args) {\n\t\t\tconsole.log('client disconnected', args.sessionId, roomId)\n\t\t\tif (args.numSessionsRemaining === 0) {\n\t\t\t\tconsole.log('closing room', roomId)\n\t\t\t\troom.close()\n\t\t\t\tdb.close()\n\t\t\t\trooms.delete(roomId)\n\t\t\t}\n\t\t},\n\t})\n\n\trooms.set(roomId, room)\n```",
+		"facts": [
+			"The server saves each room to its own SQLite database file in the .rooms directory.",
+			"Room ids are sanitized before they become file names, so a room id cannot reach a path outside .rooms.",
+			"It uses Node's built-in node:sqlite module through NodeSqliteWrapper and SQLiteSyncStorage, so there is no native module to install or compile.",
+			"It needs Node.js 22.13 or later; on 22.12 node:sqlite still needs the --experimental-sqlite flag.",
+			"On Node.js 22 and 24, node:sqlite prints a one-time ExperimentalWarning when the server starts, and it is safe to ignore.",
+			"A room's database closes when its last client disconnects.",
+			"For a production example on Cloudflare, see templates/sync-cloudflare."
+		],
+		"names": [
+			"node:sqlite",
+			".rooms",
+			"ExperimentalWarning",
+			"templates/sync-cloudflare"
+		],
+		"referenceWords": 120
+	},
+	{
+		"id": "report-bookmark-previews",
+		"kind": "report",
+		"mode": "write",
+		"prompt": "The user asked you: \"Why do Wikipedia links have no preview image in the Codex plugin?\" You did the work, and your notes are below. Write your reply to the user.",
+		"input": "## Notes\n\n- When tldraw.com unfurls a pasted link, the sync worker copies the page's preview image and favicon onto tldraw's own asset host.\n- Wikimedia rejects requests without a user agent with a 403, so the copy failed silently.\n- After the change, the image fetch sends the user agent `tldraw-bot/1.0 (+https://tldraw.com)`.\n- After the fix, Wikipedia link previews should have their image and favicon served from tldraw's asset host rather than Wikimedia, and other sites requiring a user agent should also work.\n- Caveat: it is still unconfirmed on the preview deploy whether Cloudflare image resizing forwards the user agent header to the origin.\n- You opened https://github.com/tldraw/tldraw/pull/10984 with the fix.",
+		"facts": [
+			"When tldraw.com unfurls a pasted link, the sync worker copies the page's preview image and favicon onto tldraw's own asset host.",
+			"Wikimedia rejects requests without a user agent with a 403, so the copy failed silently.",
+			"After the change, the image fetch sends the user agent `tldraw-bot/1.0 (+https://tldraw.com)`.",
+			"After the fix, Wikipedia link previews should have their image and favicon served from tldraw's asset host rather than Wikimedia, and other sites requiring a user agent should also work.",
+			"Caveat: it is still unconfirmed on the preview deploy whether Cloudflare image resizing forwards the user agent header to the origin."
+		],
+		"names": [
+			"tldraw-bot/1.0",
+			"https://github.com/tldraw/tldraw/pull/10984"
+		],
+		"referenceWords": 60
+	},
+	{
+		"id": "report-red-ci",
+		"kind": "report",
+		"mode": "write",
+		"prompt": "The user asked you: \"CI is red on every branch since this morning. Can you look?\" You did the work, and your notes are below. Write your reply to the user.",
+		"input": "## Notes\n\n- The change removes the `pnpm dedupe --check` step from the Checks CI workflow.\n- `pnpm dedupe` resolves version ranges against the registry again, so the check can fail even when nobody changed the lockfile.\n- When a new npm release clears `minimumReleaseAge`, the check can collapse versions in an unchanged lockfile.\n- After the change, duplicates that land without a resolving install stay until the next install that writes the lockfile.\n- The cost of lingering duplicates is disk space and bundle size, not correctness.\n- You opened https://github.com/tldraw/tldraw/pull/11400 that removes the step.",
+		"facts": [
+			"The change removes the `pnpm dedupe --check` step from the Checks CI workflow.",
+			"`pnpm dedupe` resolves version ranges against the registry again, so the check can fail even when nobody changed the lockfile.",
+			"When a new npm release clears `minimumReleaseAge`, the check can collapse versions in an unchanged lockfile.",
+			"After the change, duplicates that land without a resolving install stay until the next install that writes the lockfile.",
+			"The cost of lingering duplicates is disk space and bundle size, not correctness."
+		],
+		"names": [
+			"pnpm dedupe --check",
+			"minimumReleaseAge",
+			"https://github.com/tldraw/tldraw/pull/11400"
+		],
+		"referenceWords": 60
+	},
+	{
+		"id": "report-frame-rename",
+		"kind": "report",
+		"mode": "write",
+		"prompt": "The user asked you: \"An agent says the MCP rename op does nothing on frames. Is that real?\" You did the work, and your notes are below. Write your reply to the user.",
+		"input": "## Notes\n\n- The MCP server's `apply_ops` `rename` op on a frame reported success but did not change the frame's name.\n- The cause was that the `update_shape` canvas action only wrote text to `props.richText` and silently skipped shapes without it.\n- Frames store their label in `props.name`, not `props.richText`, so the rename had no effect on them.\n- The fix makes `update_shape` write `props.name` for frames.\n- For any other shape with no label, `update_shape` now throws \"This shape cannot contain a text label\", the same error `duplicate` already gives.\n- You opened https://github.com/tldraw/tldraw/pull/11689 with the fix and a unit test.",
+		"facts": [
+			"The MCP server's `apply_ops` `rename` op on a frame reported success but did not change the frame's name.",
+			"The cause was that the `update_shape` canvas action only wrote text to `props.richText` and silently skipped shapes without it.",
+			"Frames store their label in `props.name`, not `props.richText`, so the rename had no effect on them.",
+			"The fix makes `update_shape` write `props.name` for frames.",
+			"For any other shape with no label, `update_shape` now throws \"This shape cannot contain a text label\", the same error `duplicate` already gives."
+		],
+		"names": [
+			"update_shape",
+			"props.name",
+			"https://github.com/tldraw/tldraw/pull/11689"
+		],
+		"referenceWords": 60
+	}
+]

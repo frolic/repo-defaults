@@ -22,11 +22,11 @@ The workflow has three passes. You follow every rule while you write. Then the l
 Follow words.md and these structure rules while you draft:
 
 - Put the verb in the first few words, after a short subject (S1, S2).
-- Write one main clause per sentence. Make a reason or a purpose a subordinate clause (S3, P1).
+- Write one main clause per sentence. Don't join two full clauses with ", so", ", and", a semicolon, a colon, or a dash. Write two sentences, or make the reason a "because" clause (S3, P1).
 - Put long objects and new information at the end (S4, S6).
 - Say what happens in a specific case, often with "if", not the rule for a class of things (S7).
 - Write from general to specific, so that the reader can stop at any point and still know the whole change (H1 to H5). Open with a short, plain sentence. Give plain context before the first API name, file, or number. Keep most sentences at the level of behaviour, keep side detail out of parentheses, and keep list items short.
-- Leave out details the reader can assume (G1).
+- Leave out details the reader can assume (G1). A fact from your notes or the source is not such a detail: keep what happened, its cause, its effect for the user, and the event that started the change.
 
 ### 2. Lint
 
@@ -42,9 +42,9 @@ Rewrite only the flagged sentences, using the fix for each rule in the rule book
 
 ### 3. Review
 
-The review covers what the linter can't see: the rules in words.md, and S2 for subjects without a relative clause, S4, S6, P1, and G1. Give it to a separate agent with read-only instructions, because the writer added each detail on purpose and tends to keep it. If you can't start an agent, do the pass yourself and read the text as a new reader.
+The review covers what the linter can't see: the rules in words.md, and S2 for subjects without a relative clause, S4, S6, P1, and G1. Review every draft before you finish, also when the linter passes. Read it again as a new reader, one sentence at a time, and follow the reviewer instructions below. Write down each finding before you fix any. You added each detail on purpose and tend to keep it, so be strict in the deletion test.
 
-To review a change, collect the prose it adds or edits. Diff it against its base branch, usually `main`, and include uncommitted edits (`git diff main...HEAD` and `git diff`). Keep the prose: Markdown files, comments in code, the commit messages on the branch, and the PR title and body if they exist. Skip generated tables. Label each passage with its `file:line`, or with `commit <sha>` or `PR body`. If no prose is left, say so and stop.
+To review a whole change, such as a branch before a PR, give the review to a separate agent with read-only instructions. Collect the prose the change adds or edits. Diff it against its base branch, usually `main`, and include uncommitted edits (`git diff main...HEAD` and `git diff`). Keep the prose: Markdown files, comments in code, the commit messages on the branch, and the PR title and body if they exist. Skip generated tables. Label each passage with its `file:line`, or with `commit <sha>` or `PR body`. If no prose is left, say so and stop.
 
 Give the reviewer words.md, rulebook.md, any writing rules the repo's own `AGENTS.md` adds, and the prose. Don't paste the code or the rest of the diff: the reviewer opens the code around a comment only to find its actor, so it reads the prose as a reader of the docs does. Add these instructions verbatim:
 
@@ -64,6 +64,7 @@ Then read each finding. Dismiss a rewrite that drops a fact or a reason, or read
 - Don't change quoted text, code, API names, or release-note lines that a template requires.
 - If a rule conflicts with what the user asked for, follow the user and say which rule you broke.
 - A flag is a hint. If a flagged sentence is already the clearest way to say it, keep it.
+- Before you finish, compare the final text with your notes or the source. Put back each fact that a pass dropped.
 
 ## Notice and fix misses
 
