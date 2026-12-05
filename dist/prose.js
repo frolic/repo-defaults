@@ -8,7 +8,7 @@ const pattern = /\b(?:an?|any|each|every) (?:app|application|caller|user|program
 // "the README says how". Link the words instead: "Some parts [aren't built yet](architecture.md)."
 const docVerbs = String.raw `(?:also )?(?:says|lists|shows|holds|has|describes|covers|explains|defines|tells|gives|records|walks|spells|documents|outlines|details)\b`;
 const docNounVerbs = docVerbs.replace('|has|', '|');
-const docPattern = new RegExp(String.raw `\]\([^)\s]*\) ${docVerbs}|\x60[^\x60\s]+\.mdx?\x60 ${docVerbs}|\bREADME ${docVerbs}|\b(?:doc|docs|page|section|table|guide|glossary|chapter|this file|the file|that file) ${docNounVerbs}`, 'i');
+const docPattern = new RegExp(String.raw `\]\([^)\s]*\) ${docVerbs}|\x60[^\x60\s]+\.mdx?\x60 ${docVerbs}|\bREADME ${docVerbs}|\b(?:doc|docs|section|guide|glossary|chapter|this file|the file|that file) ${docNounVerbs}`, 'i');
 /** Returns the made-up actor phrase in `line`, or `undefined` if it has none. */
 export function findMadeUpActor(line) {
     const text = line.replaceAll(/"[^"]*"/g, '');
