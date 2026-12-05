@@ -73,6 +73,21 @@ The per-sentence flag needs a finite main verb, so a label such as "A name for d
 
 Docs also use a generic subject to define a concept ("A zoom can occur when …"). That is fine now and then: this is a rate rule.
 
+## S8 Make the real actor the subject
+
+Measured by: reviewer. No word list catches this, because the same nouns and verbs are also used literally.
+
+Agents put a stand-in where the real actor belongs. The stand-in is a document, a link, or a section that "says", "lists", or "shows". Or it is a whole class of things, such as "apps" or "devices", that does what the reader or the system does. The pattern is the shape, not the words.
+
+- Before: Loess is a prototype. Architecture lists what isn't built yet.
+- After: Loess is a prototype, and some parts [aren't built yet](architecture.md#not-built).
+- Before: Apps keep their data in circles.
+- After: Loess stores your app's data in circles.
+- Before: Run it as the setup guide says.
+- After: Run it with the steps in the [setup guide](setup.md).
+
+Ask who really does it: you, the tool, or the system. Make that the subject, or link the words that name the thing. Keep a literal sentence, such as "a page holds 4 KiB" about a database page.
+
 ## G1 Leave out what the reader can assume
 
 Measured by: reviewer, with the deletion test in SKILL.md. The trailing clause has the same grammar as useful human clauses ("We define a function that calculates the score"). A clause on a noun is at least as common in human text in every form we measured, so the linter cannot flag it. The difference is in meaning: whether the reader already expects the detail.

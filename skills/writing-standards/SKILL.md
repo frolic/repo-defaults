@@ -42,7 +42,7 @@ Rewrite only the flagged sentences, using the fix for each rule in the rule book
 
 ### 3. Review
 
-The review covers what the linter can't see: the rules in words.md, and S2 for subjects without a relative clause, S4, S6, P1, and G1. Review every draft before you finish, also when the linter passes. Read it again as a new reader, one sentence at a time, and follow the reviewer instructions below. Write down each finding before you fix any. You added each detail on purpose and tend to keep it, so be strict in the deletion test.
+The review covers what the linter can't see: the rules in words.md, and S2 for subjects without a relative clause, S4, S6, S8, P1, and G1. Review every draft before you finish, also when the linter passes. Read it again as a new reader, one sentence at a time, and follow the reviewer instructions below. Write down each finding before you fix any. You added each detail on purpose and tend to keep it, so be strict in the deletion test.
 
 To review a whole change, such as a branch before a PR, give the review to a separate agent with read-only instructions. Collect the prose the change adds or edits. Diff it against its base branch, usually `main`, and include uncommitted edits (`git diff main...HEAD` and `git diff`). Keep the prose: Markdown files, comments in code, the commit messages on the branch, and the PR title and body if they exist. Skip generated tables. Label each passage with its `file:line`, or with `commit <sha>` or `PR body`. If no prose is left, say so and stop.
 
@@ -53,6 +53,8 @@ Give the reviewer words.md, rulebook.md, any writing rules the repo's own `AGENT
 > Check the structure of each sentence before its words. A rewrite that keeps the original sentence's shape and only replaces words is not a fix. When the actor matters and the sentence hides it, make the actor the subject. Rewrite clauses in an unnatural order the way a person would say them.
 >
 > Flag every sentence built around a made-up actor, such as "an app that supports older browsers adds its own", including in commit messages and the PR title and body. Rewrite it to talk to the reader or to name the real thing that acts.
+>
+> Flag every sentence whose subject is a stand-in for the real actor (S8): a document that acts, as in "Architecture lists what isn't built yet", or a class of things doing what the reader or the system does, as in "Apps keep their data in circles". Judge the shape, not the words. Rewrite it so the reader, the tool, or the system is the subject, or link the words that name the thing.
 >
 > Do the deletion test. In every sentence, find each clause or phrase attached to a noun: a relative clause, a participle, an appositive, or a parenthesis. Delete it and ask what the reader loses. If the reader would assume the detail anyway, cut it, unless it is the point of the sentence or a surprise.
 

@@ -7,19 +7,9 @@ import { join, relative } from 'node:path';
 const pattern =
   /\b(?:an?|any|each|every) (?:app|application|caller|user|program|developer|consumer)s? (?:that|who) /i;
 
-// Finds a doc made the actor, as in "[Architecture](architecture.md) lists what isn't built" or
-// "the README says how". Link the words instead: "Some parts [aren't built yet](architecture.md)."
-const docVerbs = String.raw`(?:also )?(?:says|lists|shows|holds|has|describes|covers|explains|defines|tells|gives|records|walks|spells|documents|outlines|details)\b`;
-const docNounVerbs = docVerbs.replace('|has|', '|');
-const docPattern = new RegExp(
-  String.raw`\]\([^)\s]*\) ${docVerbs}|\x60[^\x60\s]+\.mdx?\x60 ${docVerbs}|\bREADME ${docVerbs}|\b(?:doc|docs|section|guide|glossary|chapter|this file|the file|that file) ${docNounVerbs}`,
-  'i',
-);
-
 /** Returns the made-up actor phrase in `line`, or `undefined` if it has none. */
 export function findMadeUpActor(line: string): string | undefined {
-  const text = line.replaceAll(/"[^"]*"/g, '');
-  return (pattern.exec(text) ?? docPattern.exec(text))?.[0];
+  return pattern.exec(line.replaceAll(/"[^"]*"/g, ''))?.[0];
 }
 
 // Finds a list of three or more items without a comma before the last `and` or `or`, such as
