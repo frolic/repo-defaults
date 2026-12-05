@@ -49,7 +49,7 @@ claude plugin marketplace add frolic/repo-defaults
 claude plugin install writing-standards@repo-defaults
 ```
 
-Turn on auto-update for the marketplace in `/plugin`, under Marketplaces, to get new commits. Cloud sessions don't load plugins. They load the skills saved to your claude.ai account, so save the skill there too. Its linter is one file that needs only Node. When the rule book and the linter aren't next to its SKILL.md, the skill tells your agent to download them from this repo.
+Turn on auto-update for the marketplace in `/plugin`, under Marketplaces, to get new commits. Cloud sessions don't load plugins. They load the skills saved to your claude.ai account, so save the skill there too. Its linter is one file that needs only Node. When the rule book and the linter aren't next to its SKILL.md, your agent downloads them from this repo.
 
 ## Change the defaults
 

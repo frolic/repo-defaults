@@ -79,10 +79,10 @@ Measured by: reviewer. No word list catches this, because the same nouns and ver
 
 Agents put a stand-in where the real actor belongs. The stand-in is a document, a link, or a section that "says", "lists", or "shows". Or it is a whole class of things, such as "apps" or "devices", that does what the reader or the system does. The pattern is the shape, not the words.
 
-- Before: Loess is a prototype. Architecture lists what isn't built yet.
-- After: Loess is a prototype, and some parts [aren't built yet](architecture.md#not-built).
-- Before: Apps keep their data in circles.
-- After: Loess stores your app's data in circles.
+- Before: The service is a prototype. Architecture lists what isn't built yet.
+- After: The service is a prototype, and some parts [aren't built yet](architecture.md#not-built).
+- Before: Apps keep their data in folders.
+- After: The sync service stores your app's data in folders.
 - Before: Run it as the setup guide says.
 - After: Run it with the steps in the [setup guide](setup.md).
 
@@ -113,7 +113,7 @@ Measured by: linter (first sentence length). Human: the first sentence has a med
 In the first sentence, say what the change or the page does, in plain words, with no code identifiers if possible. Take each later sentence one level deeper: the area, then the concept, then the API, then the code. Do not open with "In order to X, this PR Y": it puts the reason in front of the verb.
 
 - Before: In order to keep prompt-injected agent code from escaping the desktop app's local `POST /api/search` endpoint, this PR runs that code in a vm2 `VM` instead of a bare `vm.runInNewContext`.
-- After: Agent search code now runs in a sandbox. Before, injected code could escape the desktop app's local search endpoint. It now runs in a vm2 `VM`.
+- After: Agent search code now runs in a sandbox. Before, injected code could escape the desktop app's local search endpoint. The sandbox is a vm2 `VM`.
 
 ## H2 Give plain context before the first detail
 
@@ -136,7 +136,7 @@ Measured by: linter. Human documents: 1.1 parentheses per 10 sentences. Agent: 3
 
 The per-sentence flag ignores call syntax ("`getX()`"), a whole sentence in parentheses, a bare issue reference ("(#123)"), and a short gloss in plain words ("(or facepile)"). Humans use these often. The document score counts every parenthesis.
 
-With a parenthesis, you put a second, more specific level inside a sentence, and the reader must read both levels at once. If the detail matters, give it its own sentence after the general one. If it does not, leave it out (G1).
+A parenthesis puts a second, more specific level inside a sentence, so the reader must read both levels at once. If the detail matters, give it its own sentence after the general one. If it does not, leave it out (G1).
 
 ## H5 Keep list items short
 

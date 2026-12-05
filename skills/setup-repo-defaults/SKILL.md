@@ -5,7 +5,7 @@ description: Set up a repo to use repo-defaults, or check that a repo's setup is
 
 # Set up repo-defaults
 
-repo-defaults holds shared rules, config, checks, and skills. Follow this skill to add them to the repo in the current directory. Every step is also in `SETUP.md` in repo-defaults, to do by hand. Here you run the steps that need no judgment with one command, then do the merges that need judgment yourself.
+repo-defaults holds shared rules, config, checks, and skills. Follow this skill to add them to the repo in the current directory. To do every step by hand, follow `SETUP.md` in repo-defaults. Here you run the steps that need no judgment with one command, then do the merges that need judgment yourself.
 
 ## Step 1, Add repo-defaults
 

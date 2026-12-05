@@ -1,6 +1,6 @@
 # Word choice
 
-These rules cover the words of a sentence and what it says. For how the sentence is built, see [rulebook.md](rulebook.md). The prose checks in repo-defaults (`check` in `src/prose.ts` and `check-commit-message`) test the rules that name them.
+These rules cover the words of a sentence and what it says. For how the sentence is built, see [rulebook.md](rulebook.md). The prose checks in repo-defaults (`check` in `src/prose.ts` and `check-commit-message`) test the rules that mention them.
 
 - Write the way you'd explain it to another engineer: in plain, specific words that keep the detail and the reason.
 - Write for a person who reads quickly. Lead with the effect, give one concrete example or number, and cut words that only make sense to the person who built the change.
@@ -10,7 +10,7 @@ These rules cover the words of a sentence and what it says. For how the sentence
 - Say what a thing does with its own verb: "a reader follows the head", not "the head is what a reader follows". A passive such as "is treated as body content" is fine when the actor is obvious.
 - Keep words in the order a person would say them. Write "a CR without a following LF", not "a CR that no LF follows", which makes the reader work out who follows whom. Use the name a thing already has ("continuation lines") instead of describing it with a clause, and put a condition in an "if" or "when" clause instead of packing it into a noun phrase. Rewording an awkward sentence word by word keeps its shape: say the fact again from scratch.
 - Don't invent an actor to state a fact or give advice. "An app that supports older browsers adds its own" and "a caller who wants a few tries writes a counter" describe nobody. Talk to the reader ("if you support older browsers, add them yourself") or name the real thing that acts (`Spf.check` reads the clock). This applies to commit messages, PR titles, and PR bodies too. The prose checks (`check` in `src/prose.ts`) reject "a caller who", "an app that", and similar phrases in Markdown and in source, and `check-commit-message` runs the same check on commit messages. Nothing checks a PR title or body, so read them for it before you open or edit a PR.
-- Put a comma before the `and` or `or` that ends a list of three or more items: "`crypto.subtle`, `Blob`, and `fetch`", not "`crypto.subtle`, `Blob` and `fetch`". If an item has its own `and` or `or`, separate the items with semicolons or reword the sentence, so the reader can tell where each item ends. The prose checks look for these lists in Markdown, comments, and test names, and `check-commit-message` checks commit messages. The check guesses at lists, so if it flags a sentence that isn't one, reword the sentence until it reads clearly.
+- Put a comma before the `and` or `or` that ends a list of three or more items: "`crypto.subtle`, `Blob`, and `fetch`", not "`crypto.subtle`, `Blob` and `fetch`". If an item has its own `and` or `or`, separate the items with semicolons or reword the sentence, so the reader can tell where each item ends. The prose checks look for these lists in Markdown, comments, and test names, and `check-commit-message` checks commit messages. The check can't always tell a list from other commas, so if it flags a sentence that isn't a list, reword the sentence until it reads clearly.
 - Write package names as plain text, never in a code span or `<code>`, as in "mail builds on mime-headers and @acme/base64" and "the ws package". This covers your own packages, the libraries they replace, and any other npm package. A subpath such as `@acme/streams/node` is an import specifier and stays code, and so does a line of code such as `import * as Base64 from '@acme/base64'`. In JSDoc, TypeScript reads an `@` after a space as the start of a tag, so write the package's short name there instead: "a `Dns.Resolver` from the dns package". The prose checks reject a scoped name in a code span, a code span followed by "package", and a link to a package page whose text is a code span.
 - Say what the code does with a value: "stores" or "references", not a vague "names".
 - Don't write rules as slogans or aphorisms ("a write lands only on the version it saw"). Name the mechanism.
@@ -43,7 +43,7 @@ These rules cover the words of a sentence and what it says. For how the sentence
 
 ## Kinds of docs
 
-Give each doc one job: a tutorial, for learning by doing; a how-to guide, for reaching a goal; a reference, for looking up facts; or an explanation, for why. If you find two jobs in one doc, split it and link the parts.
+Give each doc one job: teach by doing (a tutorial), reach a goal (a how-to guide), look up facts (a reference), or explain why (an explanation). If you find two jobs in one doc, split it and link the parts.
 
 Each row of this table is a pattern to avoid, not only the one sentence. When you or a reviewer finds a new pattern, add a row, using the real sentence where there is one. An example shows a pattern more clearly than a rule does, so add a row for each new pattern instead of only rewording a rule.
 

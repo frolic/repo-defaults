@@ -39,7 +39,7 @@ Be ambitious. Do not stop at "this could be a bit cleaner". Look for a restructu
 3. **No new jargon.** A new term needs a strong reason and a clear definition in the docs. Prefer the project's existing words and common words. Flag a new name for a thing that already has a name.
 4. **Simple names.** Choose a name that says what the caller gets. Use full words, not abbreviations. Don't name a thing for how the code works or where it came from.
 5. **Boundaries that make removal easy.** Each part does one job behind a small interface. It must be possible to delete or replace a part and change only the code that calls it. Flag:
-   - an import that goes the wrong way, or one part that knows the internals of another
+   - an import that goes the wrong way, or one part that depends on the internals of another
    - feature logic in a shared module, or logic outside the layer that owns the concept
    - a near copy of a helper that the code base already has
    - a file that the change pushes past about 1000 lines

@@ -9,7 +9,7 @@
 
 ## Each step
 
-Each step is independent, so take only the ones you want. The examples use the paths of the copy. For a git dependency, swap in the paths from this table:
+Each step is independent, so take only the ones you want. The examples show the paths of the copy. For a git dependency, swap in the paths from this table:
 
 | For                 | Copy                                      | Git dependency                          |
 | ------------------- | ----------------------------------------- | --------------------------------------- |
@@ -103,7 +103,7 @@ The update script runs it again for you. It links each skill into `.claude/skill
 - **Removed skills:** a link into repo-defaults whose skill is gone is deleted.
 - **More skills:** pass `--list` to see every vendored skill, and name skills to link them too: `node repo-defaults/src/linkSkills.ts grill-me humanlayer-skills/rpi`. Later runs, including the update's, keep a skill linked this way and write it again from the new copy, so you name it only once.
 - **Repeated names:** write `<source>/<skill>` when two sources have a skill with that name, such as `pstack/teach`.
-- **Your own copy:** link-skills leaves alone a skill that your repo keeps as a real folder.
+- **Your own copy:** link-skills doesn't change a skill that your repo keeps as a real folder.
 
 To keep your repo's picks, put the command in a package.json script.
 

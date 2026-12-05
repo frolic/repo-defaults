@@ -1,6 +1,6 @@
 # TypeScript
 
-Follow these rules in every TypeScript repo that includes repo-defaults. Most of the style follows [wevm/ox](https://github.com/wevm/ox/blob/main/AGENTS.md). Where a rule names a check, the `lint` settings in `src/oxc.ts` turn it on, and the `tsconfig/strict.json` preset sets the compiler options these rules need.
+Follow these rules in every TypeScript repo that includes repo-defaults. Most of the style follows [wevm/ox](https://github.com/wevm/ox/blob/main/AGENTS.md). Where a rule names a check, the `lint` settings in `src/oxc.ts` turn it on, and the `tsconfig/strict.json` preset sets the compiler options that these rules are written for.
 
 ## Style
 

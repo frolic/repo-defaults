@@ -7,7 +7,7 @@ Write clearly, and leave out the habits of agent prose. The `writing-standards` 
 - Put the verb in the first few words, after a short subject. Write one main clause per sentence, and make a reason or a condition a subordinate clause.
 - Write from general to specific. Open with a short, plain sentence, and give plain context before the first API name, file, or number.
 - Don't invent an actor ("an app that supports older browsers adds its own"). Talk to the reader or name the real thing that acts. The prose checks (`check` in `src/prose.ts`) and `check-commit-message` reject these phrases.
-- Make the real actor the subject, not a stand-in such as a doc ("Architecture lists what isn't built yet") or a class of things ("Apps keep their data in circles"). Write "Loess stores your app's data in circles", or link the words that name the thing. The review pass checks this, because no word list can tell it from a literal sentence.
+- Make the real actor the subject, not a stand-in such as a doc ("Architecture lists what isn't built yet") or a class of things ("Apps keep their data in folders"). Write "The sync service stores your app's data in folders", or link the words that name the thing. Check this in the review pass, because no word list can tell it from a literal sentence.
 - Put a comma before the `and` or `or` that ends a list of three or more items. The prose checks and `check-commit-message` look for these lists.
 - Write package names as plain text, never in a code span. The prose checks reject a scoped name in a code span.
 - No em dashes. The prose checks reject them, with the AI vocabulary and the figurative verbs.

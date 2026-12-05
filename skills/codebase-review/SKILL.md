@@ -16,7 +16,7 @@ The output is one plan and a short reply. Do not edit code, commit, or open a pu
 The reviewers use the text of the sections "What to look for", "What not to report", and "How to report" in `.claude/skills/pr-review/SKILL.md`. For a whole-tree review, add these:
 
 - **Data first.** Fred Brooks: "Show me your tables, and I won't usually need your flowcharts." Start each piece from its records, its state as one type, its tables or keys, and the events that change it. The functions follow from the data.
-- **Read the requirements from the apps.** Look at what the app code builds, works around, or copies to learn what the store must do.
+- **Take requirements from the apps.** To learn what the store must do, look at what the apps build, work around, or copy.
 - **Design it again first.** Each reviewer sketches the design it would build today for its area, then compares the code with that sketch.
 - **Illegal states cannot be built.** A union is a tagged union. No optional field, flag, sentinel, or string that code parses back represents a state.
 - **One owner for each state.** Each piece of state has exactly one owner.

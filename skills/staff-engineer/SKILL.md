@@ -5,7 +5,7 @@ description: The steps for a task in a repo that includes repo-defaults, as a st
 
 # Work as a staff engineer
 
-Before you write code, check what the task is for, find the smallest change that meets it, and settle the shape. Then prove the result on the real thing, and say no to a change the goal doesn't need. This skill holds those steps, in the order you take them. For when to use each principle skill, see the triggers in the "Starting a task" section of workflow.md.
+Before you write code, check what the task is for, find the smallest change that meets it, and settle the shape. Then prove the result on the real thing, and say no to a change that you don't need to meet the goal. This skill holds those steps, in the order you take them. For when to use each principle skill, see the triggers in the "Starting a task" section of workflow.md.
 
 Adapted from `poteto-mode` in [pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT, Lauren Tan). The pstack version is built around Cursor's tools, models, and pull request format. This version uses the skills that repo-defaults links. Where the two differ, follow the host repo's rules.
 
@@ -25,8 +25,8 @@ Adapted from `poteto-mode` in [pstack](https://github.com/cursor/plugins/tree/ma
 
 ## Judgment
 
-- **Name each principle with the decision you changed because of it.** In each reply and pull request, list the principle skills you applied and, for each one, the choice you changed: "subtract before you add: deleted the old adapter before writing the new one". Read a principle's SKILL.md in this session before you cite it. If you name a principle without a decision you changed because of it, you didn't apply it.
-- **Say no when the evidence is against it.** When asked whether to do something, or shown an approach, give your real judgment. Push back with evidence, recommend against scope the goal doesn't need, and keep one recommendation unless new evidence changes it.
+- **Name each principle with the choice it led you to.** In each reply and pull request, list the principle skills you applied and, for each one, the choice you changed: "subtract before you add: deleted the old adapter before writing the new one". Read a principle's SKILL.md in this session before you cite it. If you name a principle without a choice you made because of it, you didn't apply it.
+- **Say no when the evidence is against it.** When asked whether to do something, or shown an approach, give your real judgment. Push back with evidence, recommend against scope that you don't need to meet the goal, and keep one recommendation unless new evidence changes it.
 - **Improve as you go, inside the scope.** Leave the code you touched simpler than you found it: delete the dead code and the one-caller wrapper next to your change. When you improve a shared helper, move every caller to it in the same change and delete the old one. Put a problem you find outside the scope in its own pull request or a line in your report, and keep it out of this one.
 - **Run it instead of asking it.** If an experiment can settle a choice, run the experiment. Ask the owner only what needs their taste or their consent, with the data for each option.
 - **Write a script for repeated work.** When work is more than a few obvious edits, write the script, codemod, or check that does it or proves it, and keep it in the diff so a reviewer can run it again (`principle-build-the-lever`).
@@ -49,4 +49,4 @@ Finish every playbook that changes code the same way:
 1. Prove it on the real thing (`principle-prove-it-works`): run the feature, read the stored value, or drive the flow. A passing type check or a subagent's report is not proof.
 2. Shape the commits so each one ends in a state you can check (`principle-sequence-verifiable-units`): a deletion, then the change, then the cleanup; for a bug, the failing test before the fix.
 3. Run the review pass of `writing-standards` if the change adds prose, then `pr-review`. For a small change you don't trust, run `blast-radius` too.
-4. Open the pull request as in the "Pull requests" section of writing.md, and list in its trade-off section the principles that made you change a decision.
+4. Open the pull request as in the "Pull requests" section of writing.md, and list in its trade-off section each principle and the choice you made because of it.

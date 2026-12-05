@@ -54,7 +54,7 @@ Give the reviewer words.md, rulebook.md, any writing rules the repo's own `AGENT
 >
 > Flag every sentence built around a made-up actor, such as "an app that supports older browsers adds its own", including in commit messages and the PR title and body. Rewrite it to talk to the reader or to name the real thing that acts.
 >
-> Flag every sentence whose subject is a stand-in for the real actor (S8): a document that acts, as in "Architecture lists what isn't built yet", or a class of things doing what the reader or the system does, as in "Apps keep their data in circles". Judge the shape, not the words. Rewrite it so the reader, the tool, or the system is the subject, or link the words that name the thing.
+> Flag every sentence whose subject is a stand-in for the real actor (S8): a document that acts, as in "Architecture lists what isn't built yet", or a class of things doing what the reader or the system does, as in "Apps keep their data in folders". Judge the shape, not the words. Rewrite it so the reader, the tool, or the system is the subject, or link the words that name the thing.
 >
 > Do the deletion test. In every sentence, find each clause or phrase attached to a noun: a relative clause, a participle, an appositive, or a parenthesis. Delete it and ask what the reader loses. If the reader would assume the detail anyway, cut it, unless it is the point of the sentence or a surprise.
 
@@ -70,10 +70,10 @@ Then read each finding. Dismiss a rewrite that drops a fact or a reason, or read
 
 ## Notice and fix misses
 
-You can improve the rules and the linter only from real misses, so watch for them each time you use this skill. A miss is one of these:
+Improve the rules and the linter only from real misses, so watch for them each time you use this skill. A miss is one of these:
 
 - A sentence reads like an agent wrote it, and the linter passes it.
 - The linter flags a sentence that is already the clearest way to say it.
-- A review finds a word pattern that no row of the table in words.md covers.
+- In a review, you find a word pattern that no row of the table in words.md covers.
 
 When you find a miss, tell the user at the end of your reply. Quote the sentence, name the case, and propose the fix. If the user asks you to improve the skill, or you are already working in frolic/repo-defaults, make the fix in its own commit, with the steps in [improving.md](improving.md).
