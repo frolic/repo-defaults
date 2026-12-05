@@ -74,4 +74,4 @@ The rules and the linter improve only from real misses, so watch for them each t
 - The linter flags a sentence that is already the clearest way to say it.
 - A review finds a word pattern that no row of the table in words.md covers.
 
-When you find a miss, tell the user at the end of your reply. Quote the sentence, name the case, and propose the fix. If the user asks you to improve the skill, or you are already working in frolic/repo-defaults, make the fix as [improving.md](improving.md) says, in its own commit.
+When you find a miss, tell the user at the end of your reply. Quote the sentence, name the case, and propose the fix. If the user asks you to improve the skill, or you are already working in frolic/repo-defaults, make the fix in its own commit, with the steps in [improving.md](improving.md).

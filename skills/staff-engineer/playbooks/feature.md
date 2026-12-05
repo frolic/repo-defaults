@@ -10,6 +10,6 @@ You own the design. Settle the shape before anyone writes logic, and verify the 
 6. Subtract before you add (`principle-subtract-before-you-add`): delete the dead code, the unused option, and the old path that the feature replaces, in its own commit first.
 7. Build the smallest change that reaches the design (`principle-laziness-protocol`). Split the work by the files each part writes: independent parts can run in parallel, and parts that write the same file run one after another. A subagent that builds a part gets the brief described in the skill's "Delegate" section.
 8. Write the tests at the interface, as a caller sees it (`principle-test-behavior-not-implementation`), and count the requests and bytes a flow costs when the change can change them.
-9. Finish as the skill's "Finish" section says.
+9. Follow the skill's "Finish" section.
 
 Reply with what you built, the shape you chose and the option you didn't, and any choice left for the owner.

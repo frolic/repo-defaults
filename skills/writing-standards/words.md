@@ -1,6 +1,6 @@
 # Word choice
 
-These rules cover the words of a sentence and what it says. [rulebook.md](rulebook.md) covers how the sentence is built. The prose checks in repo-defaults (`check` in `src/prose.ts` and `check-commit-message`) test the rules that name them.
+These rules cover the words of a sentence and what it says. For how the sentence is built, see [rulebook.md](rulebook.md). The prose checks in repo-defaults (`check` in `src/prose.ts` and `check-commit-message`) test the rules that name them.
 
 - Write the way you'd explain it to another engineer: in plain, specific words that keep the detail and the reason.
 - Write for a person who reads quickly. Lead with the effect, give one concrete example or number, and cut words that only make sense to the person who built the change.

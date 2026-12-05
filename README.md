@@ -2,7 +2,7 @@
 
 Writing rules, TypeScript style, config, checks, and agent skills to share across repos.
 
-Include it as a copy committed at `repo-defaults/`, or as a git dependency. With the copy, every clone and every cloud agent session has the files. Neither needs a build step, and nothing is published to npm yet. To set up a repo, add it, run `node repo-defaults/src/init.ts`, and ask your agent to run the `setup-repo-defaults` skill. [SETUP.md](SETUP.md) has the details.
+Include it as a copy committed at `repo-defaults/`, or as a git dependency. With the copy, every clone and every cloud agent session has the files. Neither needs a build step, and nothing is published to npm yet. To set up a repo, add it, run `node repo-defaults/src/init.ts`, and ask your agent to run the `setup-repo-defaults` skill. See [SETUP.md](SETUP.md) for the details.
 
 ## What's inside
 
@@ -83,7 +83,7 @@ pnpm check
 pnpm check:types
 ```
 
-Node 24 or later runs the TypeScript files directly. [AGENTS.md](AGENTS.md) describes the layout.
+Node 24 or later runs the TypeScript files directly. See [AGENTS.md](AGENTS.md) for the layout.
 
 ## License
 

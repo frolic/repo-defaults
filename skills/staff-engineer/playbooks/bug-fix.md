@@ -8,6 +8,6 @@ Fix the cause, not the symptom. Each line of the fix rests on evidence from a ru
 4. Fix the first place the system went wrong. A guard is a fix only when the state it handles is legitimate. If the fix crosses a function boundary, run `architect` for its shape. If the fix needs a third special case in the same part, the design above it is wrong: redesign that part instead.
 5. Commit the failing test first and the fix on top (`tdd`), when the bug has a cheap test at the interface. In the test and in the commit message, name the invariant the bug broke.
 6. Revert each change you made for a hypothesis that the evidence didn't support.
-7. Finish as the skill's "Finish" section says, and run the original reproduction again on the same surface.
+7. Follow the skill's "Finish" section, and run the original reproduction again on the same surface.
 
 Reply with what was broken, the cause, the fix, and the failing and then passing output of the reproduction.

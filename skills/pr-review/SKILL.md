@@ -48,7 +48,7 @@ Be ambitious. Do not stop at "this could be a bit cleaner". Look for a restructu
 8. **Correctness.** Look for bugs, races, data loss, state that an error can leave half updated, and security mistakes.
 9. **Docs and tests.** A change that makes a doc or README wrong fixes it. A new rule or behaviour has a test that proves it. A test calls the code as a user does and checks a literal result. Flag a test that still passes when the code under test returns nothing.
 10. **Comments.** Each comment in the code that the change touches is one that the Comments section of `typescript.md` allows. The prose pass checks how they read. Flag a comment that a name, a type, a smaller function, or a test could say instead, with the better shape. The ways are in the Comments section of `.claude/skills/codebase-review/SKILL.md`. Flag JSDoc that only repeats the name.
-11. **One focus.** The pull request keeps one focus, as `workflow.md` says. Flag work with another focus, such as a rename in a docs sweep, and say which pull request it belongs in. Docs and comments that follow the change are part of it.
+11. **One focus.** The pull request keeps one focus (see `workflow.md`). Flag work with another focus, such as a rename in a docs sweep, and say which pull request it belongs in. Docs and comments that follow the change are part of it.
 
 ## What not to report
 

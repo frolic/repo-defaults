@@ -153,7 +153,7 @@ In lefthook, pass the message file as `{1}` instead of `"$1"`.
 
 ### 8. Package scripts
 
-[workflow.md](workflow.md#checks-and-ci) lists where each check runs. Define these scripts with your repo's tools:
+See [workflow.md](workflow.md#checks-and-ci) for where each check runs. Define these scripts with your repo's tools:
 
 | Script         | Runs                                          | Example                            |
 | -------------- | --------------------------------------------- | ---------------------------------- |

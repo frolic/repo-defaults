@@ -86,6 +86,21 @@ test('findMadeUpActor finds an app, caller, or user that acts', () => {
   expect(findMadeUpActor('Never write "an app that adds its own".')).toBeUndefined();
 });
 
+test('findMadeUpActor finds a doc that acts', () => {
+  expect(findMadeUpActor("[Architecture](docs/architecture.md) lists what isn't built.")).toBe(
+    '](docs/architecture.md) lists',
+  );
+  expect(findMadeUpActor('as [Decide upstream](docs/how-we-work.md#decide-upstream) says.')).toBe(
+    '](docs/how-we-work.md#decide-upstream) says',
+  );
+  expect(findMadeUpActor('`docs/client.md` explains the options.')).toBe(
+    '`docs/client.md` explains',
+  );
+  expect(findMadeUpActor('The host README has the details.')).toBe('README has');
+  expect(findMadeUpActor("Some parts [aren't built yet](docs/architecture.md).")).toBeUndefined();
+  expect(findMadeUpActor('See [Architecture](docs/architecture.md) for the parts.')).toBeUndefined();
+});
+
 test('findCodePackageName finds package names and skips subpaths', () => {
   expect(findCodePackageName('Errors extend the classes in `@acme/errors`.')).toBe(
     '`@acme/errors`',
