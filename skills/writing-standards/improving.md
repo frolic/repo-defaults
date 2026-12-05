@@ -18,7 +18,7 @@ When a sentence reads like an agent wrote it and the linter passes it:
 6. Add the rule to `rulebook.md` with its human and agent rates and a before and after example, then remove the `todo`.
 7. Run `pnpm build:lint` to rebuild `lint.mjs`, the bundle of `lint.ts` and its dependencies. The test fails when `lint.mjs` is stale.
 
-When the linter flags a sentence that is already the clearest way to say it, add the sentence to `examples.json` with `expect` set to `pass` and a `note` on why it reads well. Then change the check as steps 4 to 7 say, and make sure that both corpus tests still pass.
+When the linter flags a sentence that is already the clearest way to say it, add the sentence to `examples.json` with `expect` set to `pass` and a `note` on why it reads well. Then change the check by steps 4 to 7, and make sure that both corpus tests still pass.
 
 Keep the corpus files as a fixed sample. If you replace them, measure every rule again.
 
@@ -35,13 +35,13 @@ Run it before and after a change. Keep a change only if no metric gets worse.
 
 ## Measuring the skill on drafts
 
-The `drafts` category in uphill scores what the skill produces, not the linter alone. `.agents/uphill/drafts/tasks.json` holds 13 fixed writing tasks, such as PR bodies, code comments, and replies to a user. For each task, it lists the notes or the draft, the facts that a reader must learn, and the code names to keep.
+The `drafts` category in uphill scores drafts that a model writes with the skill, not the linter alone. `.agents/uphill/drafts/tasks.json` holds 13 fixed writing tasks, such as PR bodies, code comments, and replies to a user. For each task, it lists the notes or the draft, the facts that a reader must learn, and the code names to keep.
 
 1. Change `SKILL.md`.
 2. Run `node .agents/uphill/drafts/generate.ts`. It writes 4 drafts for each task with the skill, in about 5 minutes, and a model judges facts kept and review findings. The drafts go to `.uphill/drafts/<hash>/`, which git ignores. The hash covers the skill files, the tasks, and the harness. The writer is Opus 5.5, and `DRAFTS_WRITER` names another model.
 3. Run `pnpm exec uphill drafts --compact`. It scores the cached drafts in about a second.
 
-Keep a change only if the review findings or the flagged sentences go down, and the guard metrics stay the same. The guards are facts kept, code names kept, and length. They stop a climb that wins by dropping facts or by writing fragments. Two runs of the same skill can differ by 0.6 findings per 10 sentences and by 2 points of facts kept. Treat a smaller change as noise. The review judge reads a frozen copy of the review instructions from `generate.ts`, because a change to `SKILL.md` must not change its own judge.
+Keep a change only if the review findings or the flagged sentences go down, and the guard metrics stay the same. The guards are facts kept, code names kept, and length. They catch a change that raises the score by dropping facts or by writing fragments. Two runs of the same skill can differ by 0.6 findings per 10 sentences and by 2 points of facts kept. Treat a smaller change as noise. The review judge reads a frozen copy of the review instructions from `generate.ts`, because a change to `SKILL.md` must not change its own judge.
 
 To test a line from a user's CLAUDE.md, put it in a file and set `DRAFTS_CLAUDE_MD` to its path for both commands.
 

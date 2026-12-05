@@ -7,28 +7,28 @@ description: Review the whole codebase with parallel agents, data first, and wri
 
 The goal is a finished codebase: a set of pieces that fit together, stacked on each other or next to each other. Each piece has one role, a clear reason to exist, a small interface, and clear boundaries. Each piece is written as well as it can be with the tools the project chose. The code is plain enough to need almost no comments, and each feature is easy to delete.
 
-This skill reviews the whole tree, not one change. For one change, use the `pr-review` skill.
+Use this skill to review the whole tree, not one change. For one change, use the `pr-review` skill.
 
 The output is one plan and a short reply. Do not edit code, commit, or open a pull request in this skill. The person picks what to start.
 
 ## Principles
 
-The reviewers use the text of the sections "What to look for", "What not to report", and "How to report" in `.claude/skills/pr-review/SKILL.md`. A whole-tree review adds these:
+The reviewers use the text of the sections "What to look for", "What not to report", and "How to report" in `.claude/skills/pr-review/SKILL.md`. For a whole-tree review, add these:
 
 - **Data first.** Fred Brooks: "Show me your tables, and I won't usually need your flowcharts." Start each piece from its records, its state as one type, its tables or keys, and the events that change it. The functions follow from the data.
-- **Requirements come from the apps.** What the apps build, work around, or copy shows what the store must do.
+- **Take requirements from the apps.** To learn what the store must do, look at what the apps build, work around, or copy.
 - **Design it again first.** Each reviewer sketches the design it would build today for its area, then compares the code with that sketch.
 - **Illegal states cannot be built.** A union is a tagged union. No optional field, flag, sentinel, or string that code parses back represents a state.
 - **One owner for each state.** Each piece of state has exactly one owner.
-- **Boundaries.** Where the words of one piece appear inside another, the overlap is either inherent (the two pieces implement one rule, and the docs say so) or accidental (the rule is in the wrong piece and moves).
-- **No old path beside the new one.** A change moves the callers, then deletes the old path.
+- **Boundaries.** Where the words of one piece appear inside another, the overlap is either inherent (the two pieces implement one rule, and the docs record it) or accidental (the rule is in the wrong piece and must move).
+- **No old path beside the new one.** In one change, move the callers, then delete the old path.
 - **Small verifiable units.** Each pull request in the plan ends in a state that its checks prove.
-- **Rules in structure.** A rule that a comment or a doc repeats becomes a type, a lint, or a test.
+- **Rules in structure.** Turn a rule that a comment or a doc repeats into a type, a lint, or a test.
 - **No comments that code can say.** See "Comments" below.
 - **Break it on purpose.** For each piece, list what can fail at each step: a request that fails or loses its response, a retry, a reload in the middle, two tabs, a second click, a late first value, data in an old shape, and a hostile host or member. Follow each one through the real callers to what the person sees. A defect is proved when a focused test with the real code shows it.
 - **Name the class, not only the case.** Each defect is an instance of a pattern, such as "an error becomes empty" or "a write has no identity across a retry". Name the pattern, and the structure that makes every instance of it impossible.
 
-These adapt the pstack skills (github.com/cursor/plugins): the investigation, `architect`, and `multi-phase-plan` playbooks of `poteto-mode`, `no-comments`, and the `principle-*` skills.
+These are adapted from the pstack skills (github.com/cursor/plugins): the investigation, `architect`, and `multi-phase-plan` playbooks of `poteto-mode`, `no-comments`, and the `principle-*` skills.
 
 ## Steps
 
@@ -44,12 +44,12 @@ These adapt the pstack skills (github.com/cursor/plugins): the investigation, `a
 
 ## Reviewer brief
 
-The brief holds these parts:
+Put these parts in the brief:
 
 - The repository path and the head commit. Read `CLAUDE.md` and the docs first.
 - The goal in the person's own words.
 - The measurements from step 1.
-- The earlier runs, with their paths, and the items that step 2 found done. Check the current code before you call an earlier item open.
+- The earlier runs, with their paths, and the items that you found done in step 2. Check the current code before you call an earlier item open.
 - The rules: read only; give `file:line` for each claim; count lines with `wc` where size matters.
 - Formats: any format that stored data already uses. Mark a change to them FORMAT. The person weighs each one.
 - The work in flight that the reviewer must not overlap.
@@ -68,46 +68,46 @@ The brief holds these parts:
 
 ## The plan
 
-The plan has these sections, in this order:
+Give the plan these sections, in this order:
 
 1. **Verdict.** What is close to final, and the few things that stand between the codebase and done.
 2. **The pieces.** One table: piece, its one role, its data, its kind, and whether it is final today. Then the rules that hold across all pieces.
 3. **Defects.** Only the ones you checked in the code, with evidence, who sees each one, and its class of impact. Mark each one as reproduced, source checked, or probable.
-4. **Defect patterns.** One row for each group from step 7: the pattern, its defects, and the structural change that makes the group impossible. The changes in section 11 do the structural change, not one fix for each defect, where the group has more than one defect.
+4. **Defect patterns.** One row for each group from step 7: the pattern, its defects, and the structural change that makes the group impossible. Where the group has more than one defect, plan the structural change in section 11, not one fix for each defect.
 5. **Findings by area.** A short list for each area, with a link to its reviewer file for the evidence. Include the conflicts from step 6.
 6. **The data fixes, in one list.** A table: today, final, where.
 7. **Boundaries.** The accidental overlaps, and where each rule moves.
 8. **Comments.** For each way in "Comments" below, an example from the tree.
 9. **Deletion.** The code that can be deleted now, as one pull request. Then a table of each feature: how far it reaches today, what it is after the plan, and which change sets its boundary.
-10. **Keeps.** What the review left unchanged, and why.
-11. **The changes, in order.** One line for each pull request, with its size and net lines, in stages from the bottom of the stack up. Stage 0 deletes the code of section 9 and fixes the defects that are a group of one. Each later stage makes one group of pieces final before the next stage builds on them. Put the FORMAT changes in one stage. Name the dependencies and the work in flight that a change must wait for.
+10. **Keeps.** What you left unchanged, and why.
+11. **The changes, in order.** One line for each pull request, with its size and net lines, in stages from the bottom of the stack up. In stage 0, delete the code of section 9 and fix the defects that are a group of one. In each later stage, make one group of pieces final before you build on them in the next stage. Put the FORMAT changes in one stage. Name the dependencies and the work in flight that a change must wait for.
 12. **Decisions for the person.** Each with options and a recommendation.
 13. **What done means.** The checklist for the whole codebase.
 
 ## Comments
 
-The rule is in the Comments section of `typescript.md`, and the `no-comments` skill applies it to a package. Each pull request also removes or replaces the comments in the code that it touches.
+The rule is in the Comments section of `typescript.md`, and you can run the `no-comments` skill to apply it to a package. In each pull request, also remove or replace the comments in the code that it touches.
 
 Ways to let the code say it:
 
-- A comment that lists the cases of a value becomes a tagged union.
-- A comment that says what `undefined` or `null` means becomes a result type with a name for each case.
-- A comment that says when a field is empty becomes a required field or a second type.
-- A comment that explains a magic value becomes a named constant.
-- A comment that gives the encoding of bytes becomes a schema with that name.
-- A comment that explains a rule inside a function becomes a small function or predicate named for the rule.
-- A comment repeated on a parameter in many files becomes one type for the group of parameters.
-- A comment that explains a workaround goes when the rule moves to the piece that owns it.
-- A comment that explains a word from another piece goes when the code uses one word for one idea.
-- A comment that explains why an order or a race matters becomes a test whose name says it.
-- A comment that explains what a function hides becomes a better name or a split.
-- A comment that restates the name goes.
+- Turn a comment that lists the cases of a value into a tagged union.
+- Turn a comment that says what `undefined` or `null` means into a result type with a name for each case.
+- Turn a comment that says when a field is empty into a required field or a second type.
+- Turn a comment that explains a magic value into a named constant.
+- Turn a comment that gives the encoding of bytes into a schema with that name.
+- Turn a comment that explains a rule inside a function into a small function or predicate named for the rule.
+- Turn a comment repeated on a parameter in many files into one type for the group of parameters.
+- Delete a comment that explains a workaround when you move the rule to the piece that owns it.
+- Delete a comment that explains a word from another piece when you change the code to use one word for one idea.
+- Turn a comment that explains why an order or a race matters into a test whose name says it.
+- Replace a comment that explains what a function hides with a better name or a split.
+- Delete a comment that restates the name.
 
-What stays: the contract of an export (a unit, a limit, or what a caller must do), a behaviour forced by a platform or protocol we can't change, a lint suppression with a reason, and a link to an issue.
+Keep these comments: the contract of an export (a unit, a limit, or what a caller must do), a behaviour forced by a platform or protocol we can't change, a lint suppression with a reason, and a link to an issue.
 
 ## Deletion
 
-A feature is easy to delete when it is one row in a table and one folder in each package it reaches, and the shared code knows it only through the row. To test this, delete the folder and the row. The code still compiles, and only the feature's own tests fail.
+A feature is easy to delete when it is one row in a table and one folder in each package it reaches, and the shared code refers to it only through the row. To test this, delete the folder and the row. The code still compiles, and only the feature's own tests fail.
 
 To measure how far a feature reaches, count the non-test source files and lines that mention it in each package, for example with `rg -c`.
 

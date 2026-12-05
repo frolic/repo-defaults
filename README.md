@@ -2,7 +2,7 @@
 
 Writing rules, TypeScript style, config, checks, and agent skills to share across repos.
 
-Include it as a copy committed at `repo-defaults/`, or as a git dependency. With the copy, every clone and every cloud agent session has the files. Neither needs a build step, and nothing is published to npm yet. To set up a repo, add it, run `node repo-defaults/src/init.ts`, and ask your agent to run the `setup-repo-defaults` skill. [SETUP.md](SETUP.md) has the details.
+Include it as a copy committed at `repo-defaults/`, or as a git dependency. With the copy, every clone and every cloud agent session has the files. Neither needs a build step, and nothing is published to npm yet. To set up a repo, add it, run `node repo-defaults/src/init.ts`, and ask your agent to run the `setup-repo-defaults` skill. See [SETUP.md](SETUP.md) for the details.
 
 ## What's inside
 
@@ -32,24 +32,24 @@ Include it as a copy committed at `repo-defaults/`, or as a git dependency. With
 
 - `templates/github/workflows/`: a Checks workflow for `main` and the merge queue, and a Full suite workflow for releases.
 - `templates/github/pr-buttons.yml`: pull request buttons that run the full suite and deploy a preview.
-- `templates/claude/settings.json`: stops Claude Code from starting CI runs and from skipping hooks.
+- `templates/claude/settings.json`: permission rules, so Claude Code refuses to start CI runs or skip hooks.
 
 **Skills**
 
-- `skills/`: `staff-engineer`, `setup-repo-defaults`, `writing-standards`, `pr-review`, `codebase-review`, and `walkthrough`. `staff-engineer` holds the playbook for each kind of task, and the "Starting a task" section of workflow.md holds the triggers that say which principle skill applies when.
+- `skills/`: `staff-engineer`, `setup-repo-defaults`, `writing-standards`, `pr-review`, `codebase-review`, and `walkthrough`. `staff-engineer` holds the playbook for each kind of task, and the "Starting a task" section of workflow.md lists when to use each principle skill.
 - `vendor/`: whole skill sets from [pstack](https://github.com/cursor/plugins/tree/main/pstack), [Matt Pocock](https://github.com/mattpocock/skills), and [HumanLayer](https://github.com/humanlayer/skills), copied unchanged by `pnpm vendor`.
 - `vendor.json`: where each set comes from, its upstream commit, and the skills linked by default.
 
 ## Use writing-standards in every session
 
-The `writing-standards` skill also installs as a Claude Code plugin, so it loads in every project on your machine, not only in repos that include repo-defaults:
+You can also install the `writing-standards` skill as a Claude Code plugin, so Claude Code loads it in every project on your machine, not only in repos that include repo-defaults:
 
 ```sh
 claude plugin marketplace add frolic/repo-defaults
 claude plugin install writing-standards@repo-defaults
 ```
 
-Turn on auto-update for the marketplace in `/plugin`, under Marketplaces, to get new commits. Cloud sessions don't load plugins. They load the skills saved to your claude.ai account, so save the skill there too. Its linter is one file that needs only Node, and the skill downloads the rule book and the linter from this repo when they aren't next to its SKILL.md.
+Turn on auto-update for the marketplace in `/plugin`, under Marketplaces, to get new commits. Cloud sessions don't load plugins. They load the skills saved to your claude.ai account, so save the skill there too. Its linter is one file that needs only Node. When the rule book and the linter aren't next to its SKILL.md, your agent downloads them from this repo.
 
 ## Change the defaults
 
@@ -83,7 +83,7 @@ pnpm check
 pnpm check:types
 ```
 
-Node 24 or later runs the TypeScript files directly. [AGENTS.md](AGENTS.md) describes the layout.
+Node 24 or later runs the TypeScript files directly. See [AGENTS.md](AGENTS.md) for the layout.
 
 ## License
 
