@@ -11,25 +11,25 @@ Write clearly, and leave out the habits of agent prose. The `writing-standards` 
 - Put a comma before the `and` or `or` that ends a list of three or more items. The prose checks and `check-commit-message` look for these lists.
 - Write package names as plain text, never in a code span. The prose checks reject a scoped name in a code span.
 - No em dashes. The prose checks reject them, with the AI vocabulary and the figurative verbs.
-- Keep docs, comments, commit messages, and PR bodies blameless and self-contained: don't name people, private projects, or other repos. A commit message says why the change is made and what else was considered.
+- Keep docs, comments, commit messages, and PR bodies blameless and self-contained: don't name people, private projects, or other repos. In a commit message, say why you made the change and what else you considered.
 
 ## Docs
 
-- The code and `docs/` are the source of truth. A decision made in a chat or a pull request moves into `docs/`.
-- `docs/` and the READMEs describe the present. Reasons and history go in commit messages.
-- A change that makes a doc or a README wrong fixes it in the same commit.
-- `docs/proposals/` holds a plan that isn't built yet. As each step is built, its part moves into the other docs and leaves the plan.
+- The code and `docs/` are the source of truth. Move a decision made in a chat or a pull request into `docs/`.
+- In `docs/` and the READMEs, describe the present. Put reasons and history in commit messages.
+- If a change makes a doc or a README wrong, fix it in the same commit.
+- `docs/proposals/` holds a plan that isn't built yet. As you build each step, move its part out of the plan and into the other docs.
 
 ## Pull requests
 
 Write a pull request that asks for review so a person who hasn't seen the code or the thread can approve it from the text alone.
 
-- The title says what changes in plain words ("Adding a member reads only the new member's record"), not which function changed.
-- The body has short sections: what changes, the trade-off, the other option, and the tests. It ends with one direct question.
-- "What changes" leads with the effect on a person or an app, with a concrete number where one exists ("1 read, not 4").
+- In the title, say what changes in plain words ("Adding a member reads only the new member's record"), not which function changed.
+- Give the body short sections: what changes, the trade-off, the other option, and the tests. End it with one direct question.
+- Open "What changes" with the effect on a person or an app, with a concrete number where one exists ("1 read, not 4").
 - Name a function or a file only where the reviewer needs it to check the change. Describe the behavior, not the code path.
-- Leave out internal ids (plan items, review rounds), test file names, timing logs, and how the change was built. These go in the commit message, or nowhere.
+- Leave out internal ids (plan items, review rounds), test file names, timing logs, and how the change was built. Put these in the commit message, or nowhere.
 
 ## Review
 
-Before you finish a change that adds or edits prose, run the review pass of the `writing-standards` skill. A second agent reads only the prose the change adds or edits, checks it against the rules, and suggests rewrites. When you also run `interrogate`, run this pass as well, because `interrogate` reviews the code and not the prose.
+Before you finish a change that adds or edits prose, run the review pass of the `writing-standards` skill. A second agent reads only the prose the change adds or edits, checks it against the rules, and suggests rewrites. When you also run `interrogate`, run this pass as well, because the `interrogate` agents review the code and not the prose.

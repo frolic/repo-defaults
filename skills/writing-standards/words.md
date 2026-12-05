@@ -16,7 +16,7 @@ These rules cover the words of a sentence and what it says. For how the sentence
 - Don't write rules as slogans or aphorisms ("a write lands only on the version it saw"). Name the mechanism.
 - No "X. So Y. So Z." chains. Write a cause as a subordinate clause in the sentence with its effect: "when the read misses, the device asks the host". Keep neighbouring sentences at similar lengths, and don't put a short fragment next to a long sentence.
 - No AI vocabulary (delve, crucial, leverage), no "not just X but Y", no forced groups of three, no em dashes, no filler or hedging, and no clipped fragments with arrows.
-- A commit message says why the change is made and what else was considered.
+- In a commit message, say why you made the change and what else you considered.
 - Keep docs, comments, commit messages, and PR bodies blameless and neutral. Describe what the code does and why, not who asked for it, approved it, or wrote it, and don't name people or private projects and apps. Write "an audit of three apps that use the library", not the apps' names.
 - Keep each repo self-contained, even when you work across several repos and orgs. Don't name, link to, or quote another repo, project, or site in a repo's code, docs, commit messages, pull requests, or comments, unless the repo depends on it, as a host repo depends on repo-defaults. Don't mention the owner or anything personal about them. Describe the use case instead, with an example: "a Vite app that imports `./styles.css`", not the project that has one.
 - Justify a change by what it does, not by where it came from. Leave out the review, request, repo, or thread that led to it. Write "The rule now allows `./styles.css`, which a bundler imports", not "A site that adopted the rule had 27 CSS imports it reported".
@@ -43,7 +43,7 @@ These rules cover the words of a sentence and what it says. For how the sentence
 
 ## Kinds of docs
 
-Give each doc one job. A tutorial teaches by doing, a how-to guide reaches a goal, a reference lists facts, and an explanation says why. If a doc does two jobs, split it and link the parts.
+Give each doc one job: a tutorial, for learning by doing; a how-to guide, for reaching a goal; a reference, for looking up facts; or an explanation, for why. If you find two jobs in one doc, split it and link the parts.
 
 Each row of this table is a pattern to avoid, not only the one sentence. When you or a reviewer finds a new pattern, add a row, using the real sentence where there is one. An example shows a pattern more clearly than a rule does, so add a row for each new pattern instead of only rewording a rule.
 

@@ -1,6 +1,6 @@
 # Refactor
 
-You own the contract. The structure changes and the behavior doesn't. If the cleanup finds a bug or a missing feature, split it out, and ship the structural change first.
+You own the contract. Change the structure and keep the behavior. If you find a bug or a missing feature during the cleanup, split it out, and ship the structural change first.
 
 1. Pin the behavior before you move anything: a test at the interface, a snapshot, or a script that compares the old and new output. A type check and a lint pass are not a pin.
 2. Name the structure the code is missing (`principle-model-the-domain`): a state machine instead of flags, a table instead of branches, or a type instead of a repeated assumption about a shape. If the code is already clear where it is, leave it.

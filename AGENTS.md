@@ -1,6 +1,6 @@
 # repo-defaults agent guide
 
-This repo holds the rules and tooling that other repos include as a committed copy at `repo-defaults/` or as a git dependency. Follow [writing.md](writing.md), [typescript.md](typescript.md), [principles.md](principles.md), and [workflow.md](workflow.md) here too. See [README.md](README.md) for how a repo includes each file. Log a choice the docs don't settle in [decisions.md](decisions.md).
+This repo holds the rules and tooling that other repos include as a committed copy at `repo-defaults/` or as a git dependency. Follow [writing.md](writing.md), [typescript.md](typescript.md), [principles.md](principles.md), and [workflow.md](workflow.md) here too. See [README.md](README.md) for how a repo includes each file. When you make a choice that no doc covers, log it in [decisions.md](decisions.md).
 
 ## Commands
 
@@ -14,11 +14,11 @@ This repo holds the rules and tooling that other repos include as a committed co
 
 ## Rules for this repo
 
-- Every file here is used by other repos, so a change changes them all on their next update. Keep rules generic: a rule that only one repo needs goes in that repo's AGENTS.md.
+- Every file here is used by other repos, so a change changes them all on their next update. Keep rules generic: put a rule that only one repo needs in that repo's AGENTS.md.
 - Keep each file usable from both a checkout and `node_modules`. Node runs the files in `src/` directly from a checkout, so relative imports in `src/` end in `.ts`, and `tsconfig.build.json` rewrites them to `.js` for `dist/`. Each module in `package.json` `exports` has a `src` condition for the checkout and `types` and `default` conditions for `dist/`.
-- A host repo gets only the files that `files` in `package.json` lists, both as a copy and as a git dependency. A copy also leaves out `dist/`, so anything a host runs from a copy, such as a hook, runs the file in `src/` when `dist/` is missing. Add a new file or folder that a host needs to that list, and leave out docs, images, and tests that no skill or script reads.
+- A host repo gets only the files that `files` in `package.json` lists, both as a copy and as a git dependency. A copy also has no `dist/`, so anything that runs from a copy, such as a hook, runs the file in `src/` when `dist/` is missing. Add a new file or folder that a host needs to that list, and leave out docs, images, and tests that no skill or script reads.
 - `src/oxlint.ts` imports no relative `.ts` files, because oxlint loads it on its own. It loads the bundled writing linter, `lint.mjs`, which Node runs as it is.
 - `src/` may use `node:*` modules. These files run in Node at development time and never in a host repo's published code.
 - Don't edit the files under `vendor/<name>`. Change them upstream, or keep a changed copy in `skills/`, and update the source with `pnpm vendor update`.
-- When a rule in writing.md or typescript.md gets a check, name the check in the rule.
+- When you add a check for a rule in writing.md or typescript.md, name the check in the rule.
 - `hooks/` are POSIX shell scripts that call package scripts by their names in workflow.md, so they work in any repo. Put a repo's own commands in its package scripts, not in the hooks.

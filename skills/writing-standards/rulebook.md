@@ -1,6 +1,6 @@
 # Sentence structure rule book
 
-These rules describe how sentences are built, not which words they use. They come from a comparison of 3,582 sentences in the tldraw docs (end of 2025), 6,612 sentences in 2024 PR descriptions, and 11,630 sentences in 2026 PR descriptions, most of which agents wrote. A rule is here only when the two human sets agree and the agent set differs by about 2× or more.
+These rules are about how sentences are built, not which words they use. They come from a comparison of 3,582 sentences in the tldraw docs (end of 2025), 6,612 sentences in 2024 PR descriptions, and 11,630 sentences in 2026 PR descriptions, most of which agents wrote. A rule is here only when the two human sets agree and the agent set differs by about 2× or more.
 
 Most rules are rates, not bans. Humans also write long sentences and joined clauses, only less often. Fix the sentences the linter flags until the document score is under the limit. Do not try to remove every flag.
 
@@ -35,7 +35,7 @@ The pattern is "X; Y", "X: Y", "X — Y", "X, so Y", or "X, and the Y does Z", w
 - Before: Lemlist push responses gain `runId`; results are unchanged.
 - After: Lemlist push responses now include `runId`. The results stay the same.
 - Before: The `Dialog` wrapper had no callers left, so it is removed.
-- After: This PR removes the `Dialog` wrapper because nothing calls it.
+- After: I removed the `Dialog` wrapper because nothing calls it.
 
 ## S4 Put the weight after the verb
 
@@ -71,7 +71,7 @@ Agents write sentences like laws: "A method that needs X throws Y", "Each util t
 
 The per-sentence flag needs a finite main verb, so a label such as "A name for debugging" passes. It flags 1.6% of human sentences and 6.5% of agent sentences.
 
-Docs also use a generic subject to define a concept ("A zoom can occur when …"). That is fine now and then: this is a rate rule.
+Doc writers also use a generic subject to define a concept ("A zoom can occur when …"). That is fine now and then: this is a rate rule.
 
 ## S8 Make the real actor the subject
 
@@ -96,24 +96,24 @@ Agents spell out details that follow from the context, often as a trailing claus
 
 ## P1 State purpose and condition as clauses
 
-Measured by: reviewer. Human text uses to-clauses ("Run the examples to check the imports") and if-clauses ("If you set the inset to 0, …") about 4× as often as agent text.
+Measured by: reviewer. Humans write to-clauses ("Run the examples to check the imports") and if-clauses ("If you set the inset to 0, …") about 4× as often as agents.
 
 Agents state a cause and a result ("X, so Y"). Humans state an action and its purpose ("Do X to get Y"), or a condition and its outcome.
 
 ## Information hierarchy
 
-Write from general to specific, so that readers can stop at any point. Readers who stop after the first sentence know what the change does. Readers who stop after the first paragraph also know the area and the main idea. Only readers who read to the end need the API names, file paths, and numbers. News articles use the same order (the inverted pyramid).
+Write from general to specific, so that readers can stop at any point. Readers who stop after the first sentence know what the change does. Readers who stop after the first paragraph also know the area and the main idea. Only readers who read to the end need the API names, file paths, and numbers. News writers use the same order (the inverted pyramid).
 
-The H rules measure this order. "Detail" here means a concrete token: a code span, a number, a file path, an issue reference, or a camelCase name. The linter finds these by their shape, not from a word list.
+The linter measures this order with the H rules. "Detail" here means a concrete token: a code span, a number, a file path, an issue reference, or a camelCase name. The linter finds these by their shape, not from a word list.
 
 ## H1 Start broad, then go specific
 
 Measured by: linter (first sentence length). Human: the first sentence has a median of 11 to 12 words. Agent: 23 to 24.
 
-The first sentence says what the change or the page does, in plain words, with no code identifiers if possible. Each later sentence goes one level deeper: the area, then the concept, then the API, then the code. Do not open with "In order to X, this PR Y": it puts the reason in front of the verb.
+In the first sentence, say what the change or the page does, in plain words, with no code identifiers if possible. Take each later sentence one level deeper: the area, then the concept, then the API, then the code. Do not open with "In order to X, this PR Y": it puts the reason in front of the verb.
 
 - Before: In order to keep prompt-injected agent code from escaping the desktop app's local `POST /api/search` endpoint, this PR runs that code in a vm2 `VM` instead of a bare `vm.runInNewContext`.
-- After: This PR runs agent search code in a sandbox. Before, injected code could escape the desktop app's local search endpoint. It now runs in a vm2 `VM`.
+- After: Agent search code now runs in a sandbox. Before, injected code could escape the desktop app's local search endpoint. It now runs in a vm2 `VM`.
 
 ## H2 Give plain context before the first detail
 
@@ -136,7 +136,7 @@ Measured by: linter. Human documents: 1.1 parentheses per 10 sentences. Agent: 3
 
 The per-sentence flag ignores call syntax ("`getX()`"), a whole sentence in parentheses, a bare issue reference ("(#123)"), and a short gloss in plain words ("(or facepile)"). Humans use these often. The document score counts every parenthesis.
 
-A parenthesis puts a second, more specific level inside a sentence, and the reader must read both levels at once. If the detail matters, give it its own sentence after the general one. If it does not, leave it out (G1).
+With a parenthesis, you put a second, more specific level inside a sentence, and the reader must read both levels at once. If the detail matters, give it its own sentence after the general one. If it does not, leave it out (G1).
 
 ## H5 Keep list items short
 
@@ -154,6 +154,6 @@ Agents put 3-word fragments ("No backfill.") next to 30-word sentences. Write fu
 
 Per sentence, the linter flags S1, S2 (relative clause form), S3, S5, S7, H3, and H4. It also flags four word rules from words.md, with the checks in `src/prose.ts`: W1 a made-up actor, W2 a list without a serial comma, W3 a ruled-out word or an em dash, and W4 a package name in a code span. For each document it measures S1, S3, S5, H1 to H5 and C1. It turns each into a distance from the human average, in standard deviations, and takes the mean. The limit is the score of the 90th-percentile human document. Documents with fewer than 4 sentences are not scored.
 
-On the calibration set, 4% of human docs, 15% of 2024 PRs and 87% of 2026 agent-marked PRs score above the limit. Before the H2 to H5 measures, the agent rate was 68%. These numbers come from the same documents that set the baseline, so expect a higher false-positive rate on new text. Treat the score as advice, not as a CI gate.
+On the calibration set, 4% of human docs, 15% of 2024 PRs and 87% of 2026 agent-marked PRs score above the limit. Before the H2 to H5 measures, the agent rate was 68%. These numbers come from the same documents that the baseline was measured on, so expect a higher false-positive rate on new text. Treat the score as advice, not as a CI gate.
 
 The linter uses part-of-speech tags from `compromise`, not a full parser. It finds the main verb in about 83% of sentences the same way a dependency parser (spaCy) does. Per-sentence flags are hints. The document score is more reliable than any single flag.
