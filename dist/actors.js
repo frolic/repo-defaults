@@ -17,20 +17,17 @@ const people = [
     'nobody',
     'person',
     'people',
-    'owner',
-    'member',
     'user',
-    'author',
-    'maintainer',
-    'lead',
     'developer',
     'reviewer',
+    'author',
+    'maintainer',
     'contributor',
-    'admin',
-    'attacker',
     'team',
+    'friend',
+    'attacker',
+    'admin',
     'agent',
-    'joiner',
 ];
 const optOut = /(?:<!--|\/\/|\/\*) *actor-ok: *[^\s>-]/;
 const install = [
@@ -40,14 +37,19 @@ const install = [
     'or point the PYTHON environment variable at a virtual environment that has them.',
 ].join('\n');
 /**
- * Returns the sentences in `files` where a thing is the subject of an action. An action is any
- * verb that isn't a copula: "The host holds data" and "The page is read by a query" are findings,
- * and "A page is 4 KiB", "Data is stored on the host", and "The record is written by an owner"
- * are not. There are two rules:
+ * Returns the sentences in `files` where a thing is the subject of an action, and the sentences
+ * with too many subordinate clauses. An action is any verb that isn't a copula:
+ * "The host holds data" and "The page is read by a query" are findings, and "A page is 4 KiB",
+ * "Data is stored on the host", and "The record is written by a user" are not. There are three
+ * rules:
  *
  * - `made-up-actor`: the subject isn't a person, as in "Storage keeps it sealed", or a thing is
  *   named after "by" in a passive, as in "The page is read by a query".
  * - `vague-subject`: the subject is "it", "this", "that", or "which", as in "It sends the write".
+ * - `stacked-clauses`: a sentence with more than `maxClauses` subordinate clauses. A relative
+ *   clause, an adverbial clause, a complement clause, and a clause after "to" each count as one.
+ *   You get one finding for the sentence, on the line of its first word, with the count in
+ *   `clauses`.
  *
  * A person is a pronoun such as "you", a word in `people`, a name that spaCy tags as a person or
  * as a company, or a clause such as "whoever runs the host". A bare singular noun after "by", as
@@ -58,21 +60,23 @@ const install = [
  * `en_core_web_sm` model is missing.
  *
  * In Markdown, fenced code, headings, quotes, and the project lead's prose between human markers
- * are skipped, and each table cell is read as a sentence. In a JavaScript or TypeScript file,
- * each comment is read without its `@example` and without the name after a tag such as `@param`.
- * Each string literal of four words or more is read too, except code and import paths. To keep a
- * flagged line, put `<!-- actor-ok: reason -->` on it or on the line before. In code, write
- * `// actor-ok: reason` there instead.
+ * are skipped. Each list item and each table cell is read on its own, so a list item is never
+ * read as part of the next one. In a JavaScript or TypeScript file, each comment is read without
+ * its `@example` and without the name after a tag such as `@param`. Each string literal of four
+ * words or more is read too, except code and import paths. To keep a flagged line, put
+ * `<!-- actor-ok: reason -->` on it or on the line before. In code, write `// actor-ok: reason`
+ * there instead.
  *
  * @example
  * const findings = checkActors([join(root, 'README.md')], { root, people: ['signer'] });
  */
 export function checkActors(files, options) {
-    const { root, skip = {} } = options;
+    const { root, maxClauses = 3, skip = {} } = options;
     const texts = files.map((path) => ({ path, text: readFileSync(path, 'utf8') }));
     const input = JSON.stringify({
         files: texts,
         people: [...people, ...(options.people ?? [])],
+        maxClauses,
     });
     const script = fileURLToPath(new URL('../src/actors.py', import.meta.url));
     const result = spawnSync(process.env['PYTHON'] ?? 'python3', [script], {

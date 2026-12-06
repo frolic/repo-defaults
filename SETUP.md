@@ -125,7 +125,7 @@ test('the prose follows writing.md', () => {
 
 Pass `tables` for files whose tables quote sentences to avoid in the first column, and `skip` to leave a file out of one rule. To cap a doc's length, test `countWords(file)` against a number you lower as the doc shrinks.
 
-Run `checkActors` to find the sentences where a thing is the subject of an action, as in "the host holds data", where a passive names a thing after "by", as in "the page is read by a query", and where "it" or "this" is the subject. A sentence with a person as the subject, a passive with no doer ("data is stored on the host") or with a person after "by" ("written by an owner"), or "is" ("a page is 4 KiB") is left alone. You need Python 3, spaCy, and its English model for the parse, so install them on each machine where you run your tests, CI included:
+Run `checkActors` to find the sentences where a thing is the subject of an action, as in "the host holds data", where a passive names a thing after "by", as in "the page is read by a query", and where "it" or "this" is the subject. A sentence with a person as the subject, a passive with no doer ("data is stored on the host") or with a person after "by" ("written by a user"), or "is" ("a page is 4 KiB") is left alone. You also get a `stacked-clauses` finding for a sentence with 4 or more subordinate clauses. You need Python 3, spaCy, and its English model for the parse, so install them on each machine where you run your tests, CI included:
 
 ```sh
 python3 -m pip install spacy
@@ -145,7 +145,7 @@ test('the prose names who acts', () => {
 });
 ```
 
-Pass `people` to add the nouns your docs use for people, and `skip` to leave a file out of one rule. To keep a sentence the check flags, put `<!-- actor-ok: reason -->`, or `// actor-ok: reason` in code, on its line or on the line before.
+The default people are pronouns and generic words such as "user" and "reviewer". Pass `people` to add the roles your docs use, such as "owner". Pass `maxClauses` to change the limit of 3 subordinate clauses, and `skip` to leave a file out of one rule. To keep a sentence the check flags, put `<!-- actor-ok: reason -->`, or `// actor-ok: reason` in code, on its line or on the line before.
 
 ### 7. Git hooks
 

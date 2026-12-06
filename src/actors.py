@@ -2,18 +2,23 @@
 
 `checkActors` in actors.ts runs this file. It reads JSON on stdin:
 
-    { "files": [{ "path": "...", "text": "..." }], "people": [...] }
+    { "files": [{ "path": "...", "text": "..." }], "people": [...], "maxClauses": 3 }
 
 and writes a JSON array of findings on stdout:
 
     [{ "path", "line", "rule", "text", "verb", "subject" }]
 
-spaCy's dependency parse decides each rule. Each rule reads only a lexical verb: spaCy's `VERB`,
-not a copula or an auxiliary (`AUX`).
+A stacked-clauses finding has `clauses` in place of `verb` and `subject`.
+
+spaCy's dependency parse decides each rule. The two actor rules read only a lexical verb: spaCy's
+`VERB`, not a copula or an auxiliary (`AUX`).
 
 - made-up-actor: an active verb's subject isn't a person, or a thing is named after "by" in a
   passive (spaCy's `agent`), as in "the page is read by a query".
 - vague-subject: an active verb's subject is "it", "this", "that", or "which".
+- stacked-clauses: a sentence has more than `maxClauses` subordinate clauses. Each `VERB` or `AUX`
+  whose dependency is in `SUBORDINATE` counts as one clause. The finding is on the line of the
+  sentence's first word.
 
 A person is a word in `people`, a `PERSON` or `ORG` entity, or a clausal subject ("whoever runs
 the host") whose own subject is a person. A conjoined verb takes the subject of the verb it joins,
@@ -44,6 +49,7 @@ except OSError:
 
 VAGUE = {"it", "this", "that", "which"}
 RELATIVE = {"that", "which", "who", "whom"}
+SUBORDINATE = {"relcl", "advcl", "acl", "ccomp", "csubj", "xcomp"}
 
 FENCE = re.compile(r"^\s*(```|~~~)")
 HEADING = re.compile(r"^\s*#{1,6}\s")
@@ -434,15 +440,32 @@ def findings(doc, people: set[str]):
             yield "made-up-actor", verb, subject
 
 
+def clause_count(sentence) -> int:
+    return sum(1 for token in sentence if token.dep_ in SUBORDINATE and token.pos_ in ("VERB", "AUX"))
+
+
 def main():
     request = json.load(sys.stdin)
     people = {word.lower() for word in request["people"]}
+    max_clauses = request["maxClauses"]
     units = []
     for file in request["files"]:
         for text, starts in paragraphs(file["path"], file["text"]):
             units.append((file["path"], text, starts))
     out = []
     for (path, text, starts), doc in zip(units, nlp.pipe(text for _, text, _ in units)):
+        for sentence in doc.sents:
+            clauses = clause_count(sentence)
+            if clauses > max_clauses:
+                out.append(
+                    {
+                        "path": path,
+                        "line": line_of(starts, sentence[0].idx),
+                        "rule": "stacked-clauses",
+                        "text": sentence.text.strip(),
+                        "clauses": clauses,
+                    }
+                )
         for rule, verb, subject in findings(doc, people):
             out.append(
                 {

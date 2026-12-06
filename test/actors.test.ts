@@ -6,11 +6,14 @@ import { checkActors } from '../src/actors.ts';
 
 const dir = mkdtempSync(join(tmpdir(), 'actors-'));
 
-const check = (text: string, name = 'doc.md') => {
+const write = (text: string, name: string) => {
   const path = join(dir, name);
   writeFileSync(path, text);
-  return checkActors([path], { root: dir });
+  return path;
 };
+
+const check = (text: string, name = 'doc.md', people: readonly string[] = []) =>
+  checkActors([write(text, name)], { root: dir, people });
 
 // Each sentence is its own paragraph, so sentence `index` is on line `2 * index + 1`, and we
 // check them all in one Python run.
@@ -55,7 +58,63 @@ test('a person as the subject, a passive with no doer or a person as the doer, a
     'You keep your app’s data in folders on the host.',
     'An agent opens the pull request, and a joiner sends a request.',
   ];
-  expect(check(passing.map((sentence) => `${sentence}\n`).join('\n'))).toEqual([]);
+  expect(
+    check(passing.map((sentence) => `${sentence}\n`).join('\n'), 'doc.md', ['owner', 'joiner']),
+  ).toEqual([]);
+});
+
+test('a role outside the defaults is a person only when you pass it in people', () => {
+  expect(check('The owner signs the record.\n')).toEqual([
+    expect.objectContaining({ rule: 'made-up-actor', verb: 'signs', subject: 'The owner' }),
+  ]);
+  expect(check('The owner signs the record.\n', 'doc.md', ['owner'])).toEqual([]);
+});
+
+const stacked =
+  'Not built: a crypto wallet, for which you’d need a small library to check secp256k1, because WebCrypto doesn’t have it, and email recovery, which is only safe with a delay that every other owner can stop.';
+
+test('you get one finding for a sentence with more than three subordinate clauses, on the line of its first word', () => {
+  const findings = check(`Some text.\n\nYou read this on two lines.\n${stacked}\n`, 'doc.md', [
+    'owner',
+  ]).filter((finding) => finding.rule === 'stacked-clauses');
+  expect(findings).toEqual([
+    expect.objectContaining({ line: 4, rule: 'stacked-clauses', clauses: 5 }),
+  ]);
+});
+
+test('you pass with three subordinate clauses, and you set the limit with maxClauses', () => {
+  const sentence =
+    'The database is stored encrypted on the host, so whoever runs the host can’t read it unless they also run one of the circle’s committers.';
+  const clauses = (maxClauses?: number) =>
+    checkActors([write(`${sentence}\n`, 'doc.md')], {
+      root: dir,
+      ...(maxClauses === undefined ? {} : { maxClauses }),
+    }).filter((finding) => finding.rule === 'stacked-clauses');
+  expect(clauses()).toEqual([]);
+  expect(clauses(2)).toEqual([expect.objectContaining({ line: 1, clauses: 3 })]);
+});
+
+test('each list item and each table cell is its own sentence', () => {
+  const items = [
+    'Run the tests that you changed',
+    'Read the file that you edit',
+    'Name the check that you add',
+    'Keep the rules that you wrote',
+    'Fix the bug that you found',
+  ];
+  const text = [
+    ...items.map((item) => `- ${item}`),
+    '',
+    ...items.map((item, index) => `${index + 1}. ${item}`),
+    '',
+    `| ${items.join(' | ')} |`,
+    '',
+  ].join('\n');
+  expect(check(text).filter((finding) => finding.rule === 'stacked-clauses')).toEqual([]);
+  const joined = check(`${items.join(', and ')}.\n`);
+  expect(joined.filter((finding) => finding.rule === 'stacked-clauses')).toEqual([
+    expect.objectContaining({ rule: 'stacked-clauses', clauses: 5 }),
+  ]);
 });
 
 test('in TypeScript, you get findings from comments and from strings with a sentence, on their own lines', () => {

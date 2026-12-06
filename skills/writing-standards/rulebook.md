@@ -92,6 +92,17 @@ Look at the shape, not the words. Make a person the subject of each action: "you
 - Before: Encryption needs no step the user has to understand.
 - After: Your users never have to set up or think about encryption.
 
+## S9 Keep to three subordinate clauses
+
+Measured by: `checkActors` in `src/actors.ts`, as `stacked-clauses`, with spaCy's parse of each sentence. In the goals and architecture docs of one repo, we found 4 or more in 6% of sentences.
+
+You lose track of a sentence when you have to hold one clause in mind while you read the next. A relative clause, an adverbial clause, a complement clause, and a clause after "to" each count as one. Each list item and each table cell is read as its own sentence.
+
+Look at the shape, not the words. Give each idea its own sentence, or a list item when the ideas are parallel.
+
+- Before: Not built: a crypto wallet, for which you'd need a small library to check secp256k1, because WebCrypto doesn't have it, and email recovery, which is only safe with a delay that every other owner can stop.
+- After: Two parts aren't built. You'd need a small library for a crypto wallet, because WebCrypto has no secp256k1. Email recovery is safe only with a delay, and any other owner can stop it.
+
 ## G1 Leave out what the reader can assume
 
 Measured by: reviewer, with the deletion test in SKILL.md. The trailing clause has the same grammar as useful human clauses ("We define a function that calculates the score"). A clause on a noun is at least as common in human text in every form we measured, so the linter cannot flag it. The difference is in meaning: whether the reader already expects the detail.
