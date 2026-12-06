@@ -75,7 +75,7 @@ Doc writers also use a generic subject to define a concept ("A zoom can occur wh
 
 ## S8 Say who does it: you, or a named person
 
-Measured by: reviewer. No word list catches this, because the same nouns and verbs are also used literally.
+Measured by: `checkActors` in `src/actors.ts`, which reads spaCy's parse of each sentence, because no word list can tell these shapes from literal uses of the same words.
 
 Agents avoid naming who acts. They do it in two ways, and both read as machine prose:
 

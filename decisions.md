@@ -2,6 +2,12 @@
 
 Choices made in this repo, with the options considered and the reason for each. Newest first.
 
+## The actor check parses sentences with spaCy, and fails when spaCy is missing
+
+- **Options:** a word list in `src/prose.ts`; a part-of-speech tagger in JavaScript, such as compromise; spaCy's dependency parse in Python.
+- **Trade-offs:** a word list can't tell "the server refuses" from "the server stores", and a tagger finds the verb but not its subject. spaCy's parse gives each verb its subject, its passive auxiliary, and its agent, but each machine that runs the check needs Python, spaCy, and the `en_core_web_sm` model.
+- **Chosen:** `checkActors` in `src/actors.ts` runs `src/actors.py`, and throws with the install commands when Python, spaCy, or the model is missing, so a repo never passes the check without running it. A conjoined verb takes the subject of the verb it joins, a relative clause takes the noun it describes, and a clausal subject counts as a person when its own subject is one. The list of verbs a thing may do adds download, upload, fetch, and receive to the prototype's list, because "your device downloads only that view's data" names the literal act.
+
 ## One writing skill, and writing.md keeps only the short form
 
 - **Options:** keep writing.md, prose-review, and writing-standards side by side; merge them into one skill and delete writing.md; merge them into one skill and keep a short writing.md.

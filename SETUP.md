@@ -57,14 +57,14 @@ Use `tsconfig/library.json` instead for a published library. The presets leave o
 ### 3. oxfmt and oxlint
 
 ```ts
-import { defineConfig } from "vite-plus";
-import { fmt, lint } from "./repo-defaults/src/oxc.ts";
+import { defineConfig } from 'vite-plus';
+import { fmt, lint } from './repo-defaults/src/oxc.ts';
 
 export default defineConfig({
   fmt,
   lint: {
     ...lint,
-    rules: { ...lint.rules, "no-console": "off" },
+    rules: { ...lint.rules, 'no-console': 'off' },
     overrides: [...lint.overrides],
   },
 });
@@ -112,18 +112,40 @@ To keep your repo's picks, put the command in a package.json script.
 Run `check` from a test, so it runs with the rest of your tests:
 
 ```ts
-import { join } from "node:path";
-import { expect, test } from "vitest";
-import { check, walk } from "../repo-defaults/src/prose.ts";
+import { join } from 'node:path';
+import { expect, test } from 'vitest';
+import { check, walk } from '../repo-defaults/src/prose.ts';
 
-const root = join(import.meta.dirname, "..");
+const root = join(import.meta.dirname, '..');
 
-test("the prose follows writing.md", () => {
-  expect(check(walk(root, { skip: [join(root, "repo-defaults")] }), { root })).toEqual([]);
+test('the prose follows writing.md', () => {
+  expect(check(walk(root, { skip: [join(root, 'repo-defaults')] }), { root })).toEqual([]);
 });
 ```
 
 Pass `tables` for files whose tables quote sentences to avoid in the first column, and `skip` to leave a file out of one rule. To cap a doc's length, test `countWords(file)` against a number you lower as the doc shrinks.
+
+`checkActors` finds the sentences that hide who acts: a thing with a person's verb, a passive with no one doing it, and "it" or "this" as such a subject. It parses each sentence with spaCy, so install Python 3, spaCy, and its English model on each machine that runs your tests, CI included:
+
+```sh
+python3 -m pip install spacy
+python3 -m spacy download en_core_web_sm
+```
+
+To keep them in a virtual environment, run `python3 -m venv .venv`, run the two commands with `.venv/bin/python3` in place of `python3`, and set `PYTHON=.venv/bin/python3` when you run the tests. If Python, spaCy, or the model is missing, `checkActors` throws with these commands. Then call it from the prose test, on your Markdown files:
+
+```ts
+import { checkActors } from '../repo-defaults/src/actors.ts';
+
+test('the prose names who acts', () => {
+  const docs = walk(root, { skip: [join(root, 'repo-defaults')] }).filter((file) =>
+    file.endsWith('.md'),
+  );
+  expect(checkActors(docs, { root, people: ['owner'] })).toEqual([]);
+});
+```
+
+Pass `people` to add the nouns your docs use for people, `verbs` to add verbs a thing may literally do, and `skip` to leave a file out of one rule. To keep a sentence the check flags, put `<!-- actor-ok: reason -->` on its line or on the line before.
 
 ### 7. Git hooks
 
