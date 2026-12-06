@@ -6,14 +6,14 @@ import { checkActors } from '../src/actors.ts';
 
 const dir = mkdtempSync(join(tmpdir(), 'actors-'));
 
-const check = (text: string) => {
-  const path = join(dir, 'doc.md');
+const check = (text: string, name = 'doc.md') => {
+  const path = join(dir, name);
   writeFileSync(path, text);
   return checkActors([path], { root: dir });
 };
 
-// Each sentence is its own paragraph, so sentence `index` sits on line `2 * index + 1`, and one
-// Python run checks them all.
+// Each sentence is its own paragraph, so sentence `index` is on line `2 * index + 1`, and we
+// check them all in one Python run.
 const failing = [
   ['The host holds data.', 'made-up-actor', ['holds']],
   ['Storage keeps it sealed and can’t read it.', 'made-up-actor', ['keeps', 'read']],
@@ -26,6 +26,12 @@ const failing = [
   ['The circle’s program checks it.', 'made-up-actor', ['checks']],
   ['Architecture shows what each imports.', 'made-up-actor', ['shows']],
   ['It sends the write again.', 'vague-subject', ['sends']],
+  ['The committer settles the request.', 'made-up-actor', ['settles']],
+  [
+    'When a page that isn’t held by the database is read by a query',
+    'made-up-actor',
+    ['held', 'read'],
+  ],
 ] as const;
 
 test('each thing that is the subject of an action fails with its rule', () => {
@@ -37,18 +43,44 @@ test('each thing that is the subject of an action fails with its rule', () => {
   });
 });
 
-test('a person as the subject, a passive, and a copula pass', () => {
+test('a person as the subject, a passive with no doer or a person as the doer, and a copula pass', () => {
   const passing = [
     'Data is stored on the host.',
+    'The record is written by an owner.',
+    'Rows are sorted by key.',
     'You download only the data for a view.',
     'Whoever runs the host can’t read it.',
     'Cloudflare creates the bucket.',
     'A page is 4 KiB.',
     'You keep your app’s data in folders on the host.',
-    'A committer runs the program on each write.',
     'An agent opens the pull request, and a joiner sends a request.',
   ];
   expect(check(passing.map((sentence) => `${sentence}\n`).join('\n'))).toEqual([]);
+});
+
+test('in TypeScript, you get findings from comments and from strings with a sentence, on their own lines', () => {
+  const source = [
+    "import { send } from './the host stores the head.ts';",
+    '',
+    '/**',
+    ' * The outbox sends the write again.',
+    ' *',
+    ' * @param write You pass the write to send.',
+    ' * @example',
+    " * send('the server refuses it');",
+    ' */',
+    "const rules = { meaning: 'The committer commits it.' };",
+    "it('the host stores the head', () => {});",
+    "it('stores the head on the host', () => {});",
+    "const code = 'the server => refuses it';",
+    "it('the server refuses it', () => {}); // actor-ok: the test quotes the error",
+    '',
+  ].join('\n');
+  expect(check(source, 'code.ts')).toEqual([
+    expect.objectContaining({ line: 4, rule: 'made-up-actor', verb: 'sends' }),
+    expect.objectContaining({ line: 10, rule: 'made-up-actor', verb: 'commits' }),
+    expect.objectContaining({ line: 11, rule: 'made-up-actor', verb: 'stores' }),
+  ]);
 });
 
 test('a finding gives the source line, past code, quotes, headings, and human prose', () => {

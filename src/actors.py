@@ -8,15 +8,22 @@ and writes a JSON array of findings on stdout:
 
     [{ "path", "line", "rule", "text", "verb", "subject" }]
 
-spaCy's dependency parse decides each rule. Each rule reads only an active lexical verb: spaCy's
-`VERB`, not a copula or an auxiliary (`AUX`), and not a verb with an `auxpass` child.
+spaCy's dependency parse decides each rule. Each rule reads only a lexical verb: spaCy's `VERB`,
+not a copula or an auxiliary (`AUX`).
 
-- made-up-actor: the verb's subject isn't a person.
-- vague-subject: the verb's subject is "it", "this", "that", or "which".
+- made-up-actor: an active verb's subject isn't a person, or a thing is named after "by" in a
+  passive (spaCy's `agent`), as in "the page is read by a query".
+- vague-subject: an active verb's subject is "it", "this", "that", or "which".
 
 A person is a word in `people`, a `PERSON` or `ORG` entity, or a clausal subject ("whoever runs
 the host") whose own subject is a person. A conjoined verb takes the subject of the verb it joins,
-and a relative clause takes the noun it describes.
+and a relative clause takes the noun it describes. A passive with no "by" phrase ("data is stored
+on the host") and a "by" phrase with a bare singular noun ("sorted by key", "by default") are not
+flagged.
+
+A Markdown file is read as prose. In any other file, the JavaScript or TypeScript source is
+scanned: each comment is read as prose, without its `@example` and without the names after tags
+such as `@param`, and so is each string literal that holds a sentence.
 """
 
 import json
@@ -42,7 +49,18 @@ FENCE = re.compile(r"^\s*(```|~~~)")
 HEADING = re.compile(r"^\s*#{1,6}\s")
 TABLE_RULE = re.compile(r"^[\s|:-]+$")
 ITEM = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+")
-COMMENT = re.compile(r"^\s*(?://+|/\*\*?|\*/?)\s?(.*)$")
+
+WORD = re.compile(r"[A-Za-z_$][\w$]*")
+NUMBER = re.compile(r"[\w.]+")
+REGEX_AFTER = {
+    "return", "typeof", "case", "do", "else", "in", "of", "new", "delete", "void", "throw",
+    "yield", "await", "instanceof",
+}  # fmt: skip
+VALUE = "value"
+TAG = re.compile(r"^\s*@([\w-]+)\s*(?:\{[^}]*\}\s*)?")
+NAMED_TAGS = {"param", "property", "prop", "arg", "argument", "template", "typeParam"}
+DIRECTIVE = re.compile(r"^\s*(?:(?:eslint|oxlint)[\w-]*|(?:biome|prettier)-ignore\S*|(?:istanbul|c8|v8) ignore)")
+CODE_LIKE = re.compile(r"=>|\{|^\s*(?:[/.#]|[a-z][\w+.-]*://)")
 
 
 def mask(line: str) -> str:
@@ -50,6 +68,8 @@ def mask(line: str) -> str:
     line = line.replace("’", "'")
     line = re.sub(r"<!--.*?-->", "", line)
     line = re.sub(r"\{/\*.*?\*/\}", "", line)
+    line = re.sub(r"\{@\w+[^}]*\}", "Code", line)
+    line = re.sub(r"^\s*\*\*[^*]+:\*\*\s*", "", line)
     line = re.sub(r"`[^`]*`", "Code", line)
     line = re.sub(r'"[^"]*"|“[^”]*”', "Quote", line)
     line = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", line)
@@ -86,43 +106,29 @@ def strip_human(lines: list[str]) -> list[str]:
     return out
 
 
-def paragraphs(path: str, text: str):
-    """Yield (text, line starts) for each paragraph, list item, and table cell in a file.
+def unit(parts: list[tuple[int, str]]):
+    """Join (line number, text) parts into one text, with the offset where each line starts."""
+    starts = []
+    texts = []
+    offset = 0
+    for number, part in parts:
+        starts.append((offset, number))
+        texts.append(part)
+        offset += len(part) + 1
+    return " ".join(texts), starts
 
-    `line starts` maps each character offset where a source line begins to its line number.
-    """
-    markdown = re.search(r"\.mdx?$", path) is not None
-    lines = strip_human(text.split("\n"))
-    if markdown and lines and lines[0].strip() == "---":
-        for end in range(1, len(lines)):
-            if lines[end].strip() == "---":
-                lines = [""] * (end + 1) + lines[end + 1 :]
-                break
+
+def blocks(lines):
+    """Yield (text, line starts) for each paragraph, list item, and table cell in numbered lines."""
     fenced = False
     current: list[tuple[int, str]] = []
 
     def flush():
         if current:
-            starts = []
-            parts = []
-            offset = 0
-            for number, part in current:
-                starts.append((offset, number))
-                parts.append(part)
-                offset += len(part) + 1
-            yield " ".join(parts), starts
+            yield unit(current)
             current.clear()
 
-    for index, raw in enumerate(lines):
-        number = index + 1
-        if markdown:
-            line = raw
-        else:
-            comment = COMMENT.match(raw)
-            if comment is None:
-                yield from flush()
-                continue
-            line = comment.group(1)
+    for number, line in lines:
         if FENCE.match(line):
             yield from flush()
             fenced = not fenced
@@ -146,6 +152,214 @@ def paragraphs(path: str, text: str):
             line = ITEM.sub("", line)
         current.append((number, mask(line).strip()))
     yield from flush()
+
+
+def read_template(text: str, i: int, parts: list[list]):
+    """Read a template literal from `i` into `parts` up to its end or its next `${`.
+
+    Returns the index after what was read, and whether the literal ended.
+    """
+    while i < len(text):
+        c = text[i]
+        if c == "\\" and i + 1 < len(text):
+            following = text[i + 1]
+            if following == "\n":
+                parts.append([parts[-1][0] + 1, ""])
+            else:
+                parts[-1][1] += " " if following in "ntr" else following
+            i += 2
+        elif c == "`":
+            return i + 1, True
+        elif text.startswith("${", i):
+            parts[-1][1] += "Code"
+            return i + 2, False
+        elif c == "\n":
+            parts.append([parts[-1][0] + 1, ""])
+            i += 1
+        else:
+            parts[-1][1] += c
+            i += 1
+    return i, True
+
+
+def scan(text: str):
+    """Yield (kind, tokens, parts) for each comment and string literal in JavaScript or TypeScript.
+
+    `kind` is "line", "block", "string", or "import". `tokens` is the number of code tokens before
+    it, so the number is the same for two line comments with no code between them. `parts` is a
+    list of (line number, text).
+    """
+    i = 0
+    line = 1
+    tokens = 0
+    previous = ""
+    before = ""
+    stack: list = []
+
+    def take(token: str):
+        nonlocal previous, before, tokens
+        before, previous = previous, token
+        tokens += 1
+
+    def literal(parts):
+        is_import = previous in ("from", "import") or (previous == "(" and before in ("import", "require"))
+        return ("import" if is_import else "string"), tokens, [(number, part) for number, part in parts]
+
+    def template(start: int, parts: list[list]):
+        nonlocal line
+        end, closed = read_template(text, start, parts)
+        line = parts[-1][0]
+        return end, closed
+
+    while i < len(text):
+        c = text[i]
+        if c == "\n":
+            line += 1
+            i += 1
+        elif c in " \t\r":
+            i += 1
+        elif text.startswith("//", i):
+            end = text.find("\n", i)
+            end = len(text) if end < 0 else end
+            yield "line", tokens, [(line, text[i + 2 : end])]
+            i = end
+        elif text.startswith("/*", i):
+            end = text.find("*/", i + 2)
+            end = len(text) if end < 0 else end
+            parts = text[i + 2 : end].split("\n")
+            yield "block", tokens, [(line + k, part) for k, part in enumerate(parts)]
+            line += len(parts) - 1
+            i = end + 2
+        elif c in "'\"":
+            j = i + 1
+            value = ""
+            while j < len(text) and text[j] not in (c, "\n"):
+                if text[j] == "\\" and j + 1 < len(text) and text[j + 1] != "\n":
+                    value += " " if text[j + 1] in "ntr" else text[j + 1]
+                    j += 2
+                else:
+                    value += text[j]
+                    j += 1
+            yield literal([(line, value)])
+            take(VALUE)
+            i = j + 1 if j < len(text) and text[j] == c else j
+        elif c == "`":
+            parts = [[line, ""]]
+            i, closed = template(i + 1, parts)
+            if closed:
+                yield literal(parts)
+                take(VALUE)
+            else:
+                stack.append(parts)
+        elif c == "{":
+            stack.append("{")
+            take(c)
+            i += 1
+        elif c == "}":
+            top = stack.pop() if stack else "{"
+            if top == "{":
+                take(c)
+                i += 1
+            else:
+                i, closed = template(i + 1, top)
+                if closed:
+                    yield literal(top)
+                    take(VALUE)
+                else:
+                    stack.append(top)
+        elif c == "/" and (
+            previous in REGEX_AFTER or (previous not in (")", "]", "}") and not WORD.fullmatch(previous))
+        ):
+            j = i + 1
+            in_class = False
+            while j < len(text) and text[j] != "\n":
+                if text[j] == "\\":
+                    j += 1
+                elif text[j] == "[":
+                    in_class = True
+                elif text[j] == "]":
+                    in_class = False
+                elif text[j] == "/" and not in_class:
+                    break
+                j += 1
+            i = j + 1
+            while i < len(text) and text[i].isalpha():
+                i += 1
+            take(VALUE)
+        elif WORD.match(text, i):
+            word = WORD.match(text, i).group()
+            take(word)
+            i += len(word)
+        elif c.isdigit():
+            i += len(NUMBER.match(text, i).group())
+            take(VALUE)
+        else:
+            take(c)
+            i += 1
+
+
+def comment_lines(kind: str, parts):
+    """Return a comment's (line number, text) lines, without markers, `@example`, and tag names."""
+    out = []
+    example = False
+    for number, raw in parts:
+        text = re.sub(r"^/*\s?", "", raw) if kind == "line" else re.sub(r"^\s*\*?\s?", "", raw)
+        tag = TAG.match(text)
+        if tag:
+            out.append((number, ""))
+            example = tag.group(1) == "example"
+            text = text[tag.end():]
+            if tag.group(1) in NAMED_TAGS:
+                text = re.sub(r"^(?:\[[^\]]*\]|[\w$.]+)\s*(?:-\s*)?", "", text)
+        if example:
+            continue
+        if DIRECTIVE.match(text):
+            text = text.split(" -- ", 1)[1] if " -- " in text else ""
+        if text.strip().startswith("actor-ok:"):
+            text = ""
+        out.append((number, text))
+    out.append((parts[-1][0], ""))
+    return out
+
+
+def is_sentence(value: str) -> bool:
+    words = value.split()
+    return len(words) >= 4 and any(re.search(r"[A-Za-z]", word) for word in words) and not CODE_LIKE.search(value)
+
+
+def script_units(text: str):
+    """Yield (text, line starts) for each comment paragraph and sentence string in a source file."""
+    group: list[tuple[int, str]] = []
+    last = None
+    for kind, tokens, parts in scan(text):
+        if not (kind == "line" and last == (tokens, parts[0][0] - 1)):
+            yield from blocks(group)
+            group = []
+        last = (tokens, parts[0][0]) if kind == "line" else None
+        if kind == "line":
+            group.extend(comment_lines(kind, parts)[:-1])
+        elif kind == "block":
+            yield from blocks(comment_lines(kind, parts))
+        elif kind == "string" and is_sentence(" ".join(part for _, part in parts)):
+            yield unit([(number, mask(part).strip()) for number, part in parts])
+    yield from blocks(group)
+
+
+def paragraphs(path: str, text: str):
+    """Yield (text, line starts) for each piece of prose in a file.
+
+    `line starts` maps each character offset where a source line begins to its line number.
+    """
+    lines = strip_human(text.split("\n"))
+    if re.search(r"\.mdx?$", path) is None:
+        yield from script_units("\n".join(lines))
+        return
+    if lines and lines[0].strip() == "---":
+        for end in range(1, len(lines)):
+            if lines[end].strip() == "---":
+                lines = [""] * (end + 1) + lines[end + 1 :]
+                break
+    yield from blocks(enumerate(lines, 1))
 
 
 def line_of(starts, offset: int) -> int:
@@ -184,6 +398,17 @@ def subject_of(verb):
         return None
 
 
+def agent_of(verb):
+    """Return the noun in a passive verb's "by" phrase, unless it is a bare singular noun."""
+    for child in verb.children:
+        if child.dep_ == "agent":
+            noun = next((word for word in child.children if word.dep_ == "pobj"), None)
+            if noun is None or (noun.tag_ == "NN" and not any(True for _ in noun.lefts)):
+                return None
+            return noun
+    return None
+
+
 def phrase(token) -> str:
     doc = token.doc
     if token.dep_ in ("csubj", "csubjpass"):
@@ -193,7 +418,12 @@ def phrase(token) -> str:
 
 def findings(doc, people: set[str]):
     for verb in doc:
-        if verb.pos_ != "VERB" or any(child.dep_ == "auxpass" for child in verb.children):
+        if verb.pos_ != "VERB":
+            continue
+        if any(child.dep_ in ("auxpass", "agent") for child in verb.children):
+            agent = agent_of(verb)
+            if agent is not None and not is_person(agent, people):
+                yield "made-up-actor", verb, agent
             continue
         subject = subject_of(verb)
         if subject is None or is_person(subject, people):

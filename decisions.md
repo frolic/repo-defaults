@@ -2,6 +2,12 @@
 
 Choices made in this repo, with the options considered and the reason for each. Newest first.
 
+## Code is checked for made-up actors too, a thing after "by" is flagged, and a role for a thing is not a person
+
+- **Options:** for code, check nothing, check comments only, or check comments and the strings with a sentence in them. For the passive, leave each passive alone, or flag a thing after "by".
+- **Trade-offs:** the project lead found made-up actors in test names and error messages, so with comments only, we miss them. With strings, a string of four words or more is read as a sentence, except code and import paths. In a test name in the imperative ("stores the head on the host"), there is no subject, so it isn't flagged. A passive with a thing after "by" ("read by a query") has the same shape as a thing as the subject. A bare singular noun after "by" ("sorted by key", "by default") is a manner, so it isn't flagged.
+- **Chosen:** in a `.ts` or `.tsx` file, `checkActors` reads each comment, without its `@example` and the names after tags, and each string with a sentence in it, and gives the source line of each finding. A thing after "by" is a `made-up-actor` finding. Committer, reader, writer, operator, and sender are no longer default people, because each can name a device, a stream, or a symbol; team and agent are kept. To keep a line in code, put `// actor-ok: reason` on it.
+
 ## In the actor check, no thing is the subject of an action, and no verb list is kept
 
 - **Options:** keep the list of verbs a thing may do and the rule for passives with no doer; flag every action with a thing as its subject, and no passive.

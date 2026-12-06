@@ -79,7 +79,7 @@ Measured by: `checkActors` in `src/actors.ts`, with spaCy's parse of each senten
 
 Agents make a thing the subject of an action, and readers take it for machine prose. The thing can be a document ("Architecture lists"), a class of things ("Apps keep their data"), a role or a rule ("the writer's role allows"), an abstraction ("encryption needs no step"), or a running part ("the host holds data", "storage learns", "the server refuses", "every device keeps it"). Under this rule, no thing is the subject of any action, even a literal one such as holding or storing.
 
-Look at the shape, not the words. Make a person the subject of each action: "you", "we", a company, or a role such as "the owner". When no person acts, write a passive with the thing as its subject ("data is stored on the host"), or "is" ("a page is 4 KiB"). When a person does act, name that person, not a passive: write "you download only the data for a view", not "only the data for a view is downloaded".
+Look at the shape, not the words. Make a person the subject of each action: "you", "we", a company, or a role such as "the owner". When no person acts, write a passive with the thing as its subject ("data is stored on the host"), or "is" ("a page is 4 KiB"). Don't name a thing after "by" in a passive either ("the page is read by a query"): name a person after "by", or no one. When a person does act, name that person, not a passive: write "you download only the data for a view", not "only the data for a view is downloaded".
 
 - Before: The service is a prototype. Architecture lists what isn't built yet.
 - After: The service is a prototype, and some parts [aren't built yet](architecture.md#not-built).
