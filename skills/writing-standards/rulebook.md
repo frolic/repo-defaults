@@ -75,27 +75,22 @@ Doc writers also use a generic subject to define a concept ("A zoom can occur wh
 
 ## S8 Say who does it: you, or a named person
 
-Measured by: `checkActors` in `src/actors.ts`, which reads spaCy's parse of each sentence, because no word list can tell these shapes from literal uses of the same words.
+Measured by: `checkActors` in `src/actors.ts`, with spaCy's parse of each sentence, for a thing as the subject of an action. In the review pass in SKILL.md, the reviewer checks each passive that hides a person.
 
-Agents avoid naming who acts. They do it in two ways, and both read as machine prose:
+Agents make a thing the subject of an action, and readers take it for machine prose. The thing can be a document ("Architecture lists"), a class of things ("Apps keep their data"), a role or a rule ("the writer's role allows"), an abstraction ("encryption needs no step"), or a running part ("the host holds data", "storage learns", "the server refuses", "every device keeps it"). Under this rule, no thing is the subject of any action, even a literal one such as holding or storing.
 
-- A made-up subject: a thing does what only a person does. The thing can be a document ("Architecture lists"), a class of things ("Apps keep their data"), a role or a rule ("the writer's role allows"), an abstraction ("encryption needs no step"), or a running part given a human verb ("storage learns", "the test proves", "the server refuses", "every device keeps it", "until the phone does that").
-- A hidden actor: a passive with no one doing the action ("Only the data for a view is downloaded").
-
-The pattern is the shape, not the words. Write to the reader as "you", or name the person who acts. Give a running part only what it literally does, such as storing or sending, and only when the reader needs to know which part does it.
+Look at the shape, not the words. Make a person the subject of each action: "you", "we", a company, or a role such as "the owner". When no person acts, write a passive with the thing as its subject ("data is stored on the host"), or "is" ("a page is 4 KiB"). When a person does act, name that person, not a passive: write "you download only the data for a view", not "only the data for a view is downloaded".
 
 - Before: The service is a prototype. Architecture lists what isn't built yet.
 - After: The service is a prototype, and some parts [aren't built yet](architecture.md#not-built).
-- Before: Apps keep their data in folders.
-- After: You keep your app's data in folders on the sync service.
-- Before: Only the data for a view is downloaded.
+- Before: The host holds your app's data.
+- After: Your app's data is stored on the host.
+- Before: Your device downloads only the data for a view.
 - After: When you open a view, you download only its data.
 - Before: The server learns little from the size of the data.
 - After: Whoever runs the server can tell little from the size of the data.
 - Before: Encryption needs no step the user has to understand.
 - After: Your users never have to set up or think about encryption.
-
-Keep a literal fact, such as "a page holds 4 KiB" about a database page.
 
 ## G1 Leave out what the reader can assume
 

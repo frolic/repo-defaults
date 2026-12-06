@@ -1,17 +1,21 @@
 /**
- * Returns the sentences in `files` that hide who acts. There are three rules:
+ * Returns the sentences in `files` where a thing is the subject of an action. An action is any
+ * active verb that isn't a copula: "The host holds data" is a finding, and "A page is 4 KiB" and
+ * "Data is stored on the host" are not. There are two rules:
  *
- * - `made-up-actor`: a thing does what a person does, as in "Storage can't read it".
- * - `agentless-passive`: a passive names no one, as in "The data is downloaded".
- * - `vague-subject`: "it", "this", "that", or "which" does what a person does.
+ * - `made-up-actor`: the subject isn't a person, as in "Storage keeps it sealed".
+ * - `vague-subject`: the subject is "it", "this", "that", or "which", as in "It sends the write".
  *
- * It parses each sentence with spaCy in `actors.py`. Set `PYTHON` to pick the Python; the default
- * is `python3`. It throws an `Error` with the install commands when Python, spaCy, or the
+ * A person is a pronoun such as "you", a word in `people`, a name that spaCy tags as a person or
+ * as a company, or a clause such as "whoever runs the host".
+ *
+ * Each sentence is parsed with spaCy in `actors.py`. To choose the Python, set `PYTHON`; the
+ * default is `python3`. An `Error` with the install commands is thrown when Python, spaCy, or the
  * `en_core_web_sm` model is missing.
  *
- * It skips fenced code, headings, quotes, and the project lead's prose between human markers. It
- * reads each table cell as a sentence. To keep a flagged line, put `<!-- actor-ok: reason -->` on
- * it or on the line before.
+ * Fenced code, headings, quotes, and the project lead's prose between human markers are skipped,
+ * and each table cell is read as a sentence. To keep a flagged line, put
+ * `<!-- actor-ok: reason -->` on it or on the line before.
  *
  * @example
  * const findings = checkActors([join(root, 'README.md')], { root, people: ['committer'] });
@@ -19,10 +23,10 @@
 export declare function checkActors(files: readonly string[], options: checkActors.Options): checkActors.Finding[];
 export declare namespace checkActors {
     /** The sentence shape that a finding breaks. */
-    type Rule = 'made-up-actor' | 'agentless-passive' | 'vague-subject';
+    type Rule = 'made-up-actor' | 'vague-subject';
     /**
-     * A sentence that hides who acts. `path` is relative to `root`, `line` is the source line of
-     * the verb, and `subject` is the subject's words, or `null` for a passive with no subject.
+     * A sentence where a thing is the subject of an action. `path` is relative to `root`, `line` is
+     * the source line of the verb, and `subject` is the subject's words.
      */
     type Finding = {
         path: string;
@@ -30,15 +34,13 @@ export declare namespace checkActors {
         rule: Rule;
         text: string;
         verb: string;
-        subject: string | null;
+        subject: string;
     };
     type Options = {
         /** The directory that each `Finding.path` is relative to. */
         root: string;
         /** Nouns for people to add to the defaults, such as `committer` or `owner`, in singular form. */
         people?: readonly string[] | undefined;
-        /** Verbs a thing may do, to add to the defaults, such as `store` or `send`, as lemmas. */
-        verbs?: readonly string[] | undefined;
         /** Absolute paths of files to leave out of each rule. */
         skip?: Partial<Record<Rule, readonly string[]>> | undefined;
     };

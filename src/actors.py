@@ -1,22 +1,22 @@
-"""Find made-up actors, agentless passives, and vague subjects in prose.
+"""Find things that are the subject of an action in prose.
 
 `checkActors` in actors.ts runs this file. It reads JSON on stdin:
 
-    { "files": [{ "path": "...", "text": "..." }], "people": [...], "verbs": [...] }
+    { "files": [{ "path": "...", "text": "..." }], "people": [...] }
 
 and writes a JSON array of findings on stdout:
 
     [{ "path", "line", "rule", "text", "verb", "subject" }]
 
-spaCy's dependency parse decides each rule:
+spaCy's dependency parse decides each rule. Each rule reads only an active lexical verb: spaCy's
+`VERB`, not a copula or an auxiliary (`AUX`), and not a verb with an `auxpass` child.
 
-- agentless-passive: a verb with an `auxpass` child and no `agent` child.
-- made-up-actor: a verb whose subject isn't a person and whose lemma isn't in `verbs`.
-- vague-subject: "it", "this", "that", or "which" as the subject of a verb outside `verbs`.
+- made-up-actor: the verb's subject isn't a person.
+- vague-subject: the verb's subject is "it", "this", "that", or "which".
 
-A conjoined verb takes the subject of the verb it joins, a relative clause takes the noun it
-describes, and a clausal subject ("whoever runs the host") counts as a person when its own subject
-is one.
+A person is a word in `people`, a `PERSON` or `ORG` entity, or a clausal subject ("whoever runs
+the host") whose own subject is a person. A conjoined verb takes the subject of the verb it joins,
+and a relative clause takes the noun it describes.
 """
 
 import json
@@ -158,7 +158,7 @@ def line_of(starts, offset: int) -> int:
 
 
 def is_person(token, people: set[str]) -> bool:
-    if token.ent_type_ == "PERSON":
+    if token.ent_type_ in ("PERSON", "ORG"):
         return True
     if token.lemma_.lower() in people or token.text.lower() in people:
         return True
@@ -191,17 +191,9 @@ def phrase(token) -> str:
     return doc[token.left_edge.i : token.i + 1].text
 
 
-def findings(doc, people: set[str], verbs: set[str]):
+def findings(doc, people: set[str]):
     for verb in doc:
-        if verb.pos_ not in ("VERB", "AUX"):
-            continue
-        deps = {child.dep_ for child in verb.children}
-        if "auxpass" in deps:
-            if "agent" not in deps:
-                subject = next((c for c in verb.children if c.dep_ in ("nsubjpass", "csubjpass")), None)
-                yield "agentless-passive", verb, subject
-            continue
-        if verb.lemma_.lower() in verbs:
+        if verb.pos_ != "VERB" or any(child.dep_ == "auxpass" for child in verb.children):
             continue
         subject = subject_of(verb)
         if subject is None or is_person(subject, people):
@@ -215,14 +207,13 @@ def findings(doc, people: set[str], verbs: set[str]):
 def main():
     request = json.load(sys.stdin)
     people = {word.lower() for word in request["people"]}
-    verbs = {word.lower() for word in request["verbs"]}
     units = []
     for file in request["files"]:
         for text, starts in paragraphs(file["path"], file["text"]):
             units.append((file["path"], text, starts))
     out = []
     for (path, text, starts), doc in zip(units, nlp.pipe(text for _, text, _ in units)):
-        for rule, verb, subject in findings(doc, people, verbs):
+        for rule, verb, subject in findings(doc, people):
             out.append(
                 {
                     "path": path,
@@ -230,7 +221,7 @@ def main():
                     "rule": rule,
                     "text": verb.sent.text.strip(),
                     "verb": verb.text,
-                    "subject": phrase(subject) if subject is not None else None,
+                    "subject": phrase(subject),
                 }
             )
     json.dump(out, sys.stdout)

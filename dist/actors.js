@@ -34,40 +34,8 @@ const people = [
     'attacker',
     'sender',
     'team',
-];
-const verbs = [
-    'be',
-    'have',
-    'hold',
-    'contain',
-    'store',
-    'send',
-    'return',
-    'run',
-    'commit',
-    'sign',
-    'encrypt',
-    'decrypt',
-    'seal',
-    'fail',
-    'throw',
-    'emit',
-    'call',
-    'write',
-    'cost',
-    'take',
-    'match',
-    'equal',
-    'pass',
-    'start',
-    'end',
-    'stop',
-    'use',
-    'include',
-    'download',
-    'upload',
-    'fetch',
-    'receive',
+    'agent',
+    'joiner',
 ];
 const optOut = /<!-- actor-ok: *\S[^>]*-->/;
 const install = [
@@ -77,19 +45,23 @@ const install = [
     'or point the PYTHON environment variable at a virtual environment that has them.',
 ].join('\n');
 /**
- * Returns the sentences in `files` that hide who acts. There are three rules:
+ * Returns the sentences in `files` where a thing is the subject of an action. An action is any
+ * active verb that isn't a copula: "The host holds data" is a finding, and "A page is 4 KiB" and
+ * "Data is stored on the host" are not. There are two rules:
  *
- * - `made-up-actor`: a thing does what a person does, as in "Storage can't read it".
- * - `agentless-passive`: a passive names no one, as in "The data is downloaded".
- * - `vague-subject`: "it", "this", "that", or "which" does what a person does.
+ * - `made-up-actor`: the subject isn't a person, as in "Storage keeps it sealed".
+ * - `vague-subject`: the subject is "it", "this", "that", or "which", as in "It sends the write".
  *
- * It parses each sentence with spaCy in `actors.py`. Set `PYTHON` to pick the Python; the default
- * is `python3`. It throws an `Error` with the install commands when Python, spaCy, or the
+ * A person is a pronoun such as "you", a word in `people`, a name that spaCy tags as a person or
+ * as a company, or a clause such as "whoever runs the host".
+ *
+ * Each sentence is parsed with spaCy in `actors.py`. To choose the Python, set `PYTHON`; the
+ * default is `python3`. An `Error` with the install commands is thrown when Python, spaCy, or the
  * `en_core_web_sm` model is missing.
  *
- * It skips fenced code, headings, quotes, and the project lead's prose between human markers. It
- * reads each table cell as a sentence. To keep a flagged line, put `<!-- actor-ok: reason -->` on
- * it or on the line before.
+ * Fenced code, headings, quotes, and the project lead's prose between human markers are skipped,
+ * and each table cell is read as a sentence. To keep a flagged line, put
+ * `<!-- actor-ok: reason -->` on it or on the line before.
  *
  * @example
  * const findings = checkActors([join(root, 'README.md')], { root, people: ['committer'] });
@@ -100,7 +72,6 @@ export function checkActors(files, options) {
     const input = JSON.stringify({
         files: texts,
         people: [...people, ...(options.people ?? [])],
-        verbs: [...verbs, ...(options.verbs ?? [])],
     });
     const script = fileURLToPath(new URL('../src/actors.py', import.meta.url));
     const result = spawnSync(process.env['PYTHON'] ?? 'python3', [script], {

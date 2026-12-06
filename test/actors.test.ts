@@ -15,15 +15,20 @@ const check = (text: string) => {
 // Each sentence is its own paragraph, so sentence `index` sits on line `2 * index + 1`, and one
 // Python run checks them all.
 const failing = [
+  ['The host holds data.', 'made-up-actor', ['holds']],
   ['Storage keeps it sealed and can’t read it.', 'made-up-actor', ['keeps', 'read']],
-  ['A device fetches only what its views need.', 'made-up-actor', ['need']],
+  ['A device fetches only what its views need.', 'made-up-actor', ['fetches', 'need']],
+  [
+    'When you open a view, your device downloads only that view’s data.',
+    'made-up-actor',
+    ['downloads'],
+  ],
   ['The circle’s program checks it.', 'made-up-actor', ['checks']],
   ['Architecture shows what each imports.', 'made-up-actor', ['shows']],
-  ['Only the data for a view is downloaded.', 'agentless-passive', ['downloaded']],
-  ['What isn’t built yet is listed in Goals.', 'agentless-passive', ['listed']],
+  ['It sends the write again.', 'vague-subject', ['sends']],
 ] as const;
 
-test('each made-up actor and agentless passive fails with its rule', () => {
+test('each thing that is the subject of an action fails with its rule', () => {
   const findings = check(failing.map(([sentence]) => `${sentence}\n`).join('\n'));
   failing.forEach(([, rule, verbs], index) => {
     for (const verb of verbs) {
@@ -32,13 +37,16 @@ test('each made-up actor and agentless passive fails with its rule', () => {
   });
 });
 
-test('the rewrites that name who acts pass', () => {
+test('a person as the subject, a passive, and a copula pass', () => {
   const passing = [
-    'You keep your app’s data in folders on the host.',
-    'When you open a view, your device downloads only that view’s data.',
+    'Data is stored on the host.',
+    'You download only the data for a view.',
     'Whoever runs the host can’t read it.',
+    'Cloudflare creates the bucket.',
+    'A page is 4 KiB.',
+    'You keep your app’s data in folders on the host.',
     'A committer runs the program on each write.',
-    'The host stores each write.',
+    'An agent opens the pull request, and a joiner sends a request.',
   ];
   expect(check(passing.map((sentence) => `${sentence}\n`).join('\n'))).toEqual([]);
 });

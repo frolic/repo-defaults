@@ -125,14 +125,14 @@ test('the prose follows writing.md', () => {
 
 Pass `tables` for files whose tables quote sentences to avoid in the first column, and `skip` to leave a file out of one rule. To cap a doc's length, test `countWords(file)` against a number you lower as the doc shrinks.
 
-`checkActors` finds the sentences that hide who acts: a thing with a person's verb, a passive with no one doing it, and "it" or "this" as such a subject. It parses each sentence with spaCy, so install Python 3, spaCy, and its English model on each machine that runs your tests, CI included:
+Run `checkActors` to find the sentences where a thing is the subject of an action, as in "the host holds data", and where "it" or "this" is that subject. A sentence with a person as the subject, a passive ("data is stored on the host"), or "is" ("a page is 4 KiB") is left alone. You need Python 3, spaCy, and its English model for the parse, so install them on each machine where you run your tests, CI included:
 
 ```sh
 python3 -m pip install spacy
 python3 -m spacy download en_core_web_sm
 ```
 
-To keep them in a virtual environment, run `python3 -m venv .venv`, run the two commands with `.venv/bin/python3` in place of `python3`, and set `PYTHON=.venv/bin/python3` when you run the tests. If Python, spaCy, or the model is missing, `checkActors` throws with these commands. Then call it from the prose test, on your Markdown files:
+To keep them in a virtual environment, run `python3 -m venv .venv`, run the two commands with `.venv/bin/python3` in place of `python3`, and set `PYTHON=.venv/bin/python3` when you run the tests. If Python, spaCy, or the model is missing, you get an error from `checkActors` with these commands. Then call it from the prose test, on your Markdown files:
 
 ```ts
 import { checkActors } from '../repo-defaults/src/actors.ts';
@@ -141,11 +141,11 @@ test('the prose names who acts', () => {
   const docs = walk(root, { skip: [join(root, 'repo-defaults')] }).filter((file) =>
     file.endsWith('.md'),
   );
-  expect(checkActors(docs, { root, people: ['owner'] })).toEqual([]);
+  expect(checkActors(docs, { root, people: ['signer'] })).toEqual([]);
 });
 ```
 
-Pass `people` to add the nouns your docs use for people, `verbs` to add verbs a thing may literally do, and `skip` to leave a file out of one rule. To keep a sentence the check flags, put `<!-- actor-ok: reason -->` on its line or on the line before.
+Pass `people` to add the nouns your docs use for people, and `skip` to leave a file out of one rule. To keep a sentence the check flags, put `<!-- actor-ok: reason -->` on its line or on the line before.
 
 ### 7. Git hooks
 

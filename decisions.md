@@ -2,6 +2,12 @@
 
 Choices made in this repo, with the options considered and the reason for each. Newest first.
 
+## In the actor check, no thing is the subject of an action, and no verb list is kept
+
+- **Options:** keep the list of verbs a thing may do and the rule for passives with no doer; flag every action with a thing as its subject, and no passive.
+- **Trade-offs:** with a verb list, we decide which words are allowed for a thing, and the project lead asked for a rule on sentence shape, not on words. With no list, "the host stores each write" and "your device downloads only that view's data" fail too, and the writer rewrites them as "each write is stored on the host" or with "you" as the subject. A passive with no doer is the shape the project lead asked for ("data is stored on the host"), so each passive is left alone, and a passive with a hidden person is caught only in review.
+- **Chosen:** in place of the verb list and the agentless-passive rule in the entry below, `checkActors` flags each active lexical verb whose subject isn't a person, and "have" and "hold" are lexical verbs too. A person is a pronoun such as "you", a word in `people`, a name that spaCy tags as a person or as a company, or a "whoever" clause. A copula such as "a page is 4 KiB" is not an action. The `verbs` option is removed, and agent, owner, member, and joiner are among the default people.
+
 ## The actor check parses sentences with spaCy, and fails when spaCy is missing
 
 - **Options:** a word list in `src/prose.ts`; a part-of-speech tagger in JavaScript, such as compromise; spaCy's dependency parse in Python.
