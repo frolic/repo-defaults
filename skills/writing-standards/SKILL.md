@@ -54,7 +54,7 @@ Give the reviewer words.md, rulebook.md, any writing rules the repo's own `AGENT
 >
 > Flag every sentence built around a made-up actor, such as "an app that supports older browsers adds its own", including in commit messages and the PR title and body. Rewrite it to talk to the reader or to name the real thing that acts.
 >
-> Flag every sentence whose subject is a stand-in for the real actor (S8): a document that acts, as in "Architecture lists what isn't built yet", or a class of things doing what the reader or the system does, as in "Apps keep their data in folders". Judge the shape, not the words. Rewrite it so the reader, the tool, or the system is the subject, or link the words that name the thing.
+> Flag every sentence that doesn't say who acts (S8). One kind gives a thing a person's verb: a document, a class of things, a role, a rule, an abstraction, or a running part that lists, keeps, allows, learns, proves, refuses, or "does that". The other kind is a passive with no one doing the action, as in "Only the data for a view is downloaded". Judge the shape, not the words. Rewrite it to "you" or to the person who acts.
 >
 > Do the deletion test. In every sentence, find each clause or phrase attached to a noun: a relative clause, a participle, an appositive, or a parenthesis. Delete it and ask what the reader loses. If the reader would assume the detail anyway, cut it, unless it is the point of the sentence or a surprise.
 

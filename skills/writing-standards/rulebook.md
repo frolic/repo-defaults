@@ -73,20 +73,29 @@ The per-sentence flag needs a finite main verb, so a label such as "A name for d
 
 Doc writers also use a generic subject to define a concept ("A zoom can occur when …"). That is fine now and then: this is a rate rule.
 
-## S8 Make the real actor the subject
+## S8 Say who does it: you, or a named person
 
 Measured by: reviewer. No word list catches this, because the same nouns and verbs are also used literally.
 
-Agents put a stand-in where the real actor belongs. The stand-in is a document, a link, or a section that "says", "lists", or "shows". Or it is a whole class of things, such as "apps" or "devices", that does what the reader or the system does. The pattern is the shape, not the words.
+Agents avoid naming who acts. They do it in two ways, and both read as machine prose:
+
+- A made-up subject: a thing does what only a person does. The thing can be a document ("Architecture lists"), a class of things ("Apps keep their data"), a role or a rule ("the writer's role allows"), an abstraction ("encryption needs no step"), or a running part given a human verb ("storage learns", "the test proves", "the server refuses", "every device keeps it", "until the phone does that").
+- A hidden actor: a passive with no one doing the action ("Only the data for a view is downloaded").
+
+The pattern is the shape, not the words. Write to the reader as "you", or name the person who acts. Give a running part only what it literally does, such as storing or sending, and only when the reader needs to know which part does it.
 
 - Before: The service is a prototype. Architecture lists what isn't built yet.
 - After: The service is a prototype, and some parts [aren't built yet](architecture.md#not-built).
 - Before: Apps keep their data in folders.
-- After: The sync service stores your app's data in folders.
-- Before: Run it as the setup guide says.
-- After: Run it with the steps in the [setup guide](setup.md).
+- After: You keep your app's data in folders on the sync service.
+- Before: Only the data for a view is downloaded.
+- After: When you open a view, you download only its data.
+- Before: The server learns little from the size of the data.
+- After: Whoever runs the server can tell little from the size of the data.
+- Before: Encryption needs no step the user has to understand.
+- After: Your users never have to set up or think about encryption.
 
-Ask who really does it: you, the tool, or the system. Make that the subject, or link the words that name the thing. Keep a literal sentence, such as "a page holds 4 KiB" about a database page.
+Keep a literal fact, such as "a page holds 4 KiB" about a database page.
 
 ## G1 Leave out what the reader can assume
 
