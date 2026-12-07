@@ -7,7 +7,7 @@ description: Write a reviewer's walkthrough of a pull request, ordered by what m
 
 Write a walkthrough that gets a reviewer to understand one pull request as fast as possible. Order it by what matters, not by file path.
 
-Adapted from `pr-review-canvas` in [cursor/plugins](https://github.com/cursor/plugins/tree/main/pr-review-canvas) (MIT, Cursor). That version renders a Cursor Canvas. This one writes Markdown.
+Adapted from `pr-review-canvas` in [cursor/plugins](https://github.com/cursor/plugins/tree/main/pr-review-canvas) (MIT, Cursor). The original is a Cursor Canvas. This version is Markdown.
 
 ## Get the diff
 
@@ -28,7 +28,7 @@ Put the core logic first, while the reviewer's attention is fresh. A change to a
 - **Pseudocode.** When a core hunk is dense (nested conditions, a state machine, a retry loop), add a few lines of pseudocode that show the control flow without the syntax and error handling. Skip it when the diff is easy to read.
 - **A traced example.** When a change alters behaviour in a way that's hard to predict, pick one small realistic input and walk it through the old and the new code. Name the step where they differ and the result someone would see.
 - **Callouts.** Mark something surprising or easy to miss with a short tag (**Subtle**, **Breaking**, **Race**, **Format**, **Perf**) and one sentence. Use them rarely, or they stop meaning anything.
-- **A picture.** When a flow has three or more moving parts, a small mermaid diagram often beats prose. Use one only when it helps.
+- **A picture.** When a flow has three or more moving parts, a small mermaid diagram is often easier to follow than prose. Use one only when it helps.
 
 ## Write it
 
@@ -43,4 +43,4 @@ Keep each note to one or two sentences.
 
 ## Where it goes
 
-Post the walkthrough as one comment on the pull request, ending with the attribution footer. If the PR already has a walkthrough comment, update it instead of adding a second one. A walkthrough longer than about 150 lines is a sign the PR should be split. Say so at the top.
+Post the walkthrough as one comment on the pull request, ending with the attribution footer. If the PR already has a walkthrough comment, update it instead of adding a second one. If the walkthrough runs longer than about 150 lines, the PR should probably be split. Say so at the top.

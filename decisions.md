@@ -2,6 +2,24 @@
 
 Choices made in this repo, with the options considered and the reason for each. Newest first.
 
+## Code is checked for made-up actors too, a thing after "by" is flagged, and a role for a thing is not a person
+
+- **Options:** for code, check nothing, check comments only, or check comments and the strings with a sentence in them. For the passive, leave each passive alone, or flag a thing after "by".
+- **Trade-offs:** the project lead found made-up actors in test names and error messages, so with comments only, we miss them. With strings, a string of four words or more is read as a sentence, except code and import paths. In a test name in the imperative ("stores the head on the host"), there is no subject, so it isn't flagged. A passive with a thing after "by" ("read by a query") has the same shape as a thing as the subject. A bare singular noun after "by" ("sorted by key", "by default") is a manner, so it isn't flagged.
+- **Chosen:** in a `.ts` or `.tsx` file, `checkActors` reads each comment, without its `@example` and the names after tags, and each string with a sentence in it, and gives the source line of each finding. A thing after "by" is a `made-up-actor` finding. Committer, reader, writer, operator, and sender are no longer default people, because each can name a device, a stream, or a symbol; team and agent are kept. To keep a line in code, put `// actor-ok: reason` on it.
+
+## In the actor check, no thing is the subject of an action, and no verb list is kept
+
+- **Options:** keep the list of verbs a thing may do and the rule for passives with no doer; flag every action with a thing as its subject, and no passive.
+- **Trade-offs:** with a verb list, we decide which words are allowed for a thing, and the project lead asked for a rule on sentence shape, not on words. With no list, "the host stores each write" and "your device downloads only that view's data" fail too, and the writer rewrites them as "each write is stored on the host" or with "you" as the subject. A passive with no doer is the shape the project lead asked for ("data is stored on the host"), so each passive is left alone, and a passive with a hidden person is caught only in review.
+- **Chosen:** in place of the verb list and the agentless-passive rule in the entry below, `checkActors` flags each active lexical verb whose subject isn't a person, and "have" and "hold" are lexical verbs too. A person is a pronoun such as "you", a word in `people`, a name that spaCy tags as a person or as a company, or a "whoever" clause. A copula such as "a page is 4 KiB" is not an action. The `verbs` option is removed, and agent, owner, member, and joiner are among the default people.
+
+## The actor check parses sentences with spaCy, and fails when spaCy is missing
+
+- **Options:** a word list in `src/prose.ts`; a part-of-speech tagger in JavaScript, such as compromise; spaCy's dependency parse in Python.
+- **Trade-offs:** a word list can't tell "the server refuses" from "the server stores", and a tagger finds the verb but not its subject. spaCy's parse gives each verb its subject, its passive auxiliary, and its agent, but each machine that runs the check needs Python, spaCy, and the `en_core_web_sm` model.
+- **Chosen:** `checkActors` in `src/actors.ts` runs `src/actors.py`, and throws with the install commands when Python, spaCy, or the model is missing, so a repo never passes the check without running it. A conjoined verb takes the subject of the verb it joins, a relative clause takes the noun it describes, and a clausal subject counts as a person when its own subject is one. The list of verbs a thing may do adds download, upload, fetch, and receive to the prototype's list, because "your device downloads only that view's data" names the literal act.
+
 ## One writing skill, and writing.md keeps only the short form
 
 - **Options:** keep writing.md, prose-review, and writing-standards side by side; merge them into one skill and delete writing.md; merge them into one skill and keep a short writing.md.
