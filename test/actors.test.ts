@@ -142,6 +142,24 @@ test('in TypeScript, you get findings from comments and from strings with a sent
   ]);
 });
 
+test('in TypeScript, SQL and class lists are code, and a line after a closing tag or a `${}` is right', () => {
+  const source = [
+    "const query = sql`SELECT value FROM facts WHERE the host stores it`;",
+    "const other = 'EXISTS (SELECT 1 FROM facts AS waiting WHERE waiting.id = slot.id)';",
+    "const view = <p className='absolute top-[50%] size-8 bg-canvas/80 sm:grid'>text</p>",
+    '// The outbox sends it.',
+    'const joined = `${list',
+    "  .join(', ')}: the host stores the head`;",
+    "it('the server refuses it', () => {});",
+    '',
+  ].join('\n');
+  expect(check(source, 'code.tsx')).toEqual([
+    expect.objectContaining({ line: 4, rule: 'made-up-actor', verb: 'sends' }),
+    expect.objectContaining({ line: 6, rule: 'made-up-actor', verb: 'stores' }),
+    expect.objectContaining({ line: 7, rule: 'made-up-actor', verb: 'refuses' }),
+  ]);
+});
+
 test('a finding gives the source line, past code, quotes, headings, and human prose', () => {
   const text = [
     '# Storage learns nothing',

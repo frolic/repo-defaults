@@ -66,6 +66,11 @@ VALUE = "value"
 TAG = re.compile(r"^\s*@([\w-]+)\s*(?:\{[^}]*\}\s*)?")
 NAMED_TAGS = {"param", "property", "prop", "arg", "argument", "template", "typeParam"}
 DIRECTIVE = re.compile(r"^\s*(?:(?:eslint|oxlint)[\w-]*|(?:biome|prettier)-ignore\S*|(?:istanbul|c8|v8) ignore)")
+SQL = re.compile(
+    r"^\s*(?:SELECT|INSERT|UPDATE|DELETE|CREATE|WITH|DROP|ALTER|PRAGMA)\b|\bSELECT\b.*\bFROM\b|\bINSERT INTO\b|\bDELETE FROM\b"
+)
+# A word with a Tailwind variant, arbitrary value, or modifier, such as `sm:grid`, `top-[50%]`, or `bg-canvas/80`.
+CLASS_WORD = re.compile(r"^[a-z0-9-]*(?::|\[|/|-)[a-z0-9:\[\]()%/.!-]*$")
 CODE_LIKE = re.compile(r"=>|\{|^\s*(?:[/.#]|[a-z][\w+.-]*://)")
 
 
@@ -207,9 +212,11 @@ def scan(text: str):
         before, previous = previous, token
         tokens += 1
 
-    def literal(parts):
+    def literal(parts, tag=""):
         is_import = previous in ("from", "import") or (previous == "(" and before in ("import", "require"))
-        return ("import" if is_import else "string"), tokens, [(number, part) for number, part in parts]
+        is_sql = tag == "sql" or SQL.search(" ".join(part for _, part in parts))
+        kind = "import" if is_import else "code" if is_sql else "string"
+        return kind, tokens, [(number, part) for number, part in parts]
 
     def template(start: int, parts: list[list]):
         nonlocal line
@@ -251,9 +258,10 @@ def scan(text: str):
             i = j + 1 if j < len(text) and text[j] == c else j
         elif c == "`":
             parts = [[line, ""]]
+            tag = previous
             i, closed = template(i + 1, parts)
             if closed:
-                yield literal(parts)
+                yield literal(parts, tag)
                 take(VALUE)
             else:
                 stack.append(parts)
@@ -267,6 +275,8 @@ def scan(text: str):
                 take(c)
                 i += 1
             else:
+                if top[-1][0] != line:
+                    top.append([line, ""])
                 i, closed = template(i + 1, top)
                 if closed:
                     yield literal(top)
@@ -288,6 +298,10 @@ def scan(text: str):
                 elif text[j] == "/" and not in_class:
                     break
                 j += 1
+            if j >= len(text) or text[j] == "\n":
+                take(c)
+                i += 1
+                continue
             i = j + 1
             while i < len(text) and text[i].isalpha():
                 i += 1
@@ -330,7 +344,13 @@ def comment_lines(kind: str, parts):
 
 def is_sentence(value: str) -> bool:
     words = value.split()
-    return len(words) >= 4 and any(re.search(r"[A-Za-z]", word) for word in words) and not CODE_LIKE.search(value)
+    is_class_list = sum(1 for word in words if CLASS_WORD.match(word)) * 2 >= len(words)
+    return (
+        len(words) >= 4
+        and any(re.search(r"[A-Za-z]", word) for word in words)
+        and not CODE_LIKE.search(value)
+        and not is_class_list
+    )
 
 
 def script_units(text: str):
