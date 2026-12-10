@@ -97,3 +97,9 @@ Choices made in this repo, with the options considered and the reason for each. 
 - **Options:** judge the skill by hand on real PRs; generate drafts on every uphill run; generate drafts once for each version of the skill and score the cached drafts.
 - **Trade-offs:** drafts cost model calls and take minutes. Two runs of the same skill also differ. With cached drafts, `uphill` runs fast and gives the same score each time. After each change to the skill, someone must generate the drafts again. The drafts stay out of git, because anyone can generate them again and 4 runs were already 1.6 MB.
 - **Chosen:** `.agents/uphill/drafts/generate.ts` writes and judges 4 drafts for each of 13 tasks, and stores them under a hash of the skill files. `.agents/uphill/metrics/drafts.ts` scores them without a model. Facts kept, code names kept, and length are guard metrics. They stop a climb that wins by cutting facts.
+
+## A site is reviewed as a Claude artifact, not through a dev server
+
+- **Options:** run a Vite dev server and send its hot reload to the reviewer; publish each build as a private multi-file artifact and use its comments and db.
+- **Trade-offs:** a cloud container takes no inbound traffic, and the artifact frame blocks connections to other hosts, so a dev server can't reach the reviewer. An artifact needs a full build per change, which took about 45 s on the first site. A live patch in the artifact db shows a text or CSS change in seconds while the build runs.
+- **Chosen:** the `vite-artifact` skill. Each comment the reviewer sends to Claude gets its own worker, one build runs at a time in the background, and each publish sends only the changed files.

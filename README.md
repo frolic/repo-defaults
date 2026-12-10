@@ -36,7 +36,7 @@ Include it as a copy committed at `repo-defaults/`, or as a git dependency. With
 
 **Skills**
 
-- `skills/`: `staff-engineer`, `setup-repo-defaults`, `writing-standards`, `pr-review`, `codebase-review`, and `walkthrough`. `staff-engineer` holds the playbook for each kind of task, and the "Starting a task" section of workflow.md holds the triggers that say which principle skill applies when.
+- `skills/`: `staff-engineer`, `setup-repo-defaults`, `writing-standards`, `pr-review`, `codebase-review`, `walkthrough`, and `vite-artifact`. `vite-artifact` publishes a site as a Claude artifact and turns each comment on it into an edit and a republish. `staff-engineer` holds the playbook for each kind of task, and the "Starting a task" section of workflow.md holds the triggers that say which principle skill applies when.
 - `vendor/`: whole skill sets from [pstack](https://github.com/cursor/plugins/tree/main/pstack), [Matt Pocock](https://github.com/mattpocock/skills), and [HumanLayer](https://github.com/humanlayer/skills), copied unchanged by `pnpm vendor`.
 - `vendor.json`: where each set comes from, its upstream commit, and the skills linked by default.
 
