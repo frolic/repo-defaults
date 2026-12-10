@@ -1,6 +1,7 @@
-import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
-import { relative } from 'node:path';
+import { spawnSync, type SpawnSyncReturns } from 'node:child_process';
+import { existsSync, readFileSync, rmSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const people = [
@@ -33,11 +34,22 @@ const people = [
 
 const optOut = /(?:<!--|\/\/|\/\*) *actor-ok: *[^\s>-]/;
 
+const spacy = 'spacy==3.8.18';
+const model =
+  'https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl';
+// One virtual environment per spaCy version, shared by every repo and clone on the machine.
+const environment = join(
+  process.env['XDG_CACHE_HOME'] ?? join(homedir(), '.cache'),
+  'repo-defaults',
+  'spacy-3.8.18',
+);
+const environmentPython = join(environment, 'bin', 'python3');
+
 const install = [
   'The actor check needs Python 3 with spaCy and its English model. Install them with:',
-  '  python3 -m pip install spacy',
-  '  python3 -m spacy download en_core_web_sm',
-  'or point the PYTHON environment variable at a virtual environment that has them.',
+  `  python3 -m pip install ${spacy} ${model}`,
+  'or point the PYTHON environment variable at a Python that has them. When PYTHON is not set,',
+  `they are installed in ${environment} on the first run, which needs python3 and the network.`,
 ].join('\n');
 
 /**
@@ -59,9 +71,13 @@ const install = [
  * as a company, or a clause such as "whoever runs the host". A bare singular noun after "by", as
  * in "sorted by key", is read as a manner, and isn't flagged.
  *
- * Each sentence is parsed with spaCy in `actors.py`. To choose the Python, set `PYTHON`; the
- * default is `python3`. An `Error` with the install commands is thrown when Python, spaCy, or the
- * `en_core_web_sm` model is missing.
+ * Each sentence is parsed with spaCy in `actors.py`. The findings of each paragraph are kept in
+ * `node_modules/.cache/repo-defaults/actors.json` under `root`, so the next run parses only the
+ * paragraphs that changed, and needs no spaCy when none did. To choose the Python, set `PYTHON`.
+ * Otherwise `python3` is used. When `python3` can't load spaCy, pinned versions of spaCy and its
+ * `en_core_web_sm` model are installed once, in about 10 s, in a virtual environment in
+ * `~/.cache/repo-defaults`. An `Error`
+ * with the install commands is thrown when that install fails.
  *
  * In Markdown, fenced code, headings, quotes, and the project lead's prose between human markers
  * are skipped. Each list item and each table cell is read on its own, so a list item is never
@@ -84,14 +100,10 @@ export function checkActors(
     files: texts,
     people: [...people, ...(options.people ?? [])],
     maxClauses,
+    cache: join(root, 'node_modules', '.cache', 'repo-defaults', 'actors.json'),
   });
-  const script = fileURLToPath(new URL('../src/actors.py', import.meta.url));
-  const result = spawnSync(process.env['PYTHON'] ?? 'python3', [script], {
-    input,
-    encoding: 'utf8',
-    maxBuffer: 256 * 1024 * 1024,
-  });
-  if (result.error !== undefined || result.status === 3 || result.status === 4) {
+  const result = parseWithSpacy(input);
+  if (isMissingSpacy(result)) {
     throw new Error(install, { cause: result.error ?? result.stderr });
   }
   if (result.status !== 0) {
@@ -109,6 +121,50 @@ export function checkActors(
     finding.path = relative(root, finding.path);
     return [finding];
   });
+}
+
+function parseWithSpacy(input: string): SpawnSyncReturns<string> {
+  const chosen = process.env['PYTHON'];
+  if (chosen !== undefined) {
+    return runScript(chosen, input);
+  }
+  if (existsSync(environmentPython)) {
+    return runScript(environmentPython, input);
+  }
+  const result = runScript('python3', input);
+  if (!isMissingSpacy(result) || !installSpacy()) {
+    return result;
+  }
+  return runScript(environmentPython, input);
+}
+
+function runScript(python: string, input: string): SpawnSyncReturns<string> {
+  const script = fileURLToPath(new URL('../src/actors.py', import.meta.url));
+  return spawnSync(python, [script], { input, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
+}
+
+// actors.py exits with 3 when spaCy is missing and with 4 when its model is.
+function isMissingSpacy(result: SpawnSyncReturns<string>): boolean {
+  return result.error !== undefined || result.status === 3 || result.status === 4;
+}
+
+function installSpacy(): boolean {
+  process.stderr.write(`Installing spaCy for the actor check in ${environment}, once.\n`);
+  const steps = [
+    ['python3', ['-m', 'venv', environment]],
+    [
+      environmentPython,
+      ['-m', 'pip', 'install', '--quiet', '--disable-pip-version-check', spacy, model],
+    ],
+  ] as const;
+  for (const [command, args] of steps) {
+    const step = spawnSync(command, args, { stdio: ['ignore', 'ignore', 'inherit'] });
+    if (step.error !== undefined || step.status !== 0) {
+      rmSync(environment, { recursive: true, force: true });
+      return false;
+    }
+  }
+  return true;
 }
 
 function parse(stdout: string): checkActors.Finding[] {
