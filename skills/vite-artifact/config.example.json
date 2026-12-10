@@ -1,0 +1,9 @@
+{
+  "site": "/home/user/my-repo/apps/site",
+  "build": "pnpm vite build --base ./",
+  "out": "dist",
+  "watch": ["src", "index.html", "vite.config.ts"],
+  "ignore": [],
+  "drop": [],
+  "buildIdPattern": ""
+}

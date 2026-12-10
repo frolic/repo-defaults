@@ -102,4 +102,4 @@ Choices made in this repo, with the options considered and the reason for each. 
 
 - **Options:** run a Vite dev server and send its hot reload to the reviewer; publish each build as a private multi-file artifact and use its comments and db.
 - **Trade-offs:** a cloud container takes no inbound traffic, and the artifact frame blocks connections to other hosts, so a dev server can't reach the reviewer. An artifact needs a full build per change, which took about 45 s on the first site. A live patch in the artifact db shows a text or CSS change in seconds while the build runs.
-- **Chosen:** the `artifact-preview` skill. Each comment the reviewer sends to Claude gets its own worker, one build runs at a time in the background, and each publish sends only the changed files.
+- **Chosen:** the `vite-artifact` skill. Each comment the reviewer sends to Claude gets its own worker, one build runs at a time in the background, and each publish sends only the changed files.
