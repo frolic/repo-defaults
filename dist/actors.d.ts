@@ -17,9 +17,13 @@
  * as a company, or a clause such as "whoever runs the host". A bare singular noun after "by", as
  * in "sorted by key", is read as a manner, and isn't flagged.
  *
- * Each sentence is parsed with spaCy in `actors.py`. To choose the Python, set `PYTHON`; the
- * default is `python3`. An `Error` with the install commands is thrown when Python, spaCy, or the
- * `en_core_web_sm` model is missing.
+ * Each sentence is parsed with spaCy in `actors.py`. The findings of each paragraph are kept in
+ * `node_modules/.cache/repo-defaults/actors.json` under `root`, so the next run parses only the
+ * paragraphs that changed, and needs no spaCy when none did. To choose the Python, set `PYTHON`.
+ * When `PYTHON` isn't set, pinned versions of spaCy and its `en_core_web_sm` model are installed
+ * once, in about 10 s, in a virtual environment in `repo-defaults` under `XDG_CACHE_HOME`, or
+ * under `~/.cache`. An `Error` with the install commands is thrown when that install fails, and
+ * when the Python in `PYTHON` can't load spaCy or its model.
  *
  * In Markdown, fenced code, headings, quotes, and the project lead's prose between human markers
  * are skipped. Each list item and each table cell is read on its own, so a list item is never

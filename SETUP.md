@@ -125,14 +125,7 @@ test('the prose follows writing.md', () => {
 
 Pass `tables` for files whose tables quote sentences to avoid in the first column, and `skip` to leave a file out of one rule. To cap a doc's length, test `countWords(file)` against a number you lower as the doc shrinks.
 
-Run `checkActors` to find the sentences where a thing is the subject of an action, as in "the host holds data", where a passive names a thing after "by", as in "the page is read by a query", and where "it" or "this" is the subject. A sentence with a person as the subject, a passive with no doer ("data is stored on the host") or with a person after "by" ("written by a user"), or "is" ("a page is 4 KiB") is left alone. You also get a `stacked-clauses` finding for a sentence with 4 or more subordinate clauses. You need Python 3, spaCy, and its English model for the parse, so install them on each machine where you run your tests, CI included:
-
-```sh
-python3 -m pip install spacy
-python3 -m spacy download en_core_web_sm
-```
-
-To keep them in a virtual environment, run `python3 -m venv .venv`, run the two commands with `.venv/bin/python3` in place of `python3`, and set `PYTHON=.venv/bin/python3` when you run the tests. If Python, spaCy, or the model is missing, you get an error from `checkActors` with these commands. Then call it from the prose test, on your Markdown and TypeScript files. In a `.ts` or `.tsx` file, you get findings from each comment, without its `@example`, and from each string literal of four words or more, such as a test name or an error message, except code and import paths:
+Run `checkActors` to find the sentences where a thing is the subject of an action, as in "the host holds data", where a passive names a thing after "by", as in "the page is read by a query", and where "it" or "this" is the subject. A sentence with a person as the subject, a passive with no doer ("data is stored on the host") or with a person after "by" ("written by a user"), or "is" ("a page is 4 KiB") is left alone. You also get a `stacked-clauses` finding for a sentence with 4 or more subordinate clauses. The parse runs in spaCy, which `checkActors` installs for you. On the first run, pinned versions of spaCy and its English model are installed in a virtual environment in `~/.cache/repo-defaults`, in about 10 s. That run needs `python3` with its `venv` module, and the network. To use your own Python with spaCy instead, set `PYTHON` to it. Each paragraph's findings are kept in `node_modules/.cache/repo-defaults/actors.json`, so a later run parses only the paragraphs you changed. If the install fails, or the Python in `PYTHON` has no spaCy, you get an error from `checkActors` with the commands to run. Then call it from the prose test, on your Markdown and TypeScript files. In a `.ts` or `.tsx` file, you get findings from each comment, without its `@example`, and from each string literal of four words or more, such as a test name or an error message, except code and import paths:
 
 ```ts
 import { checkActors } from '../repo-defaults/src/actors.ts';

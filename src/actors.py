@@ -2,9 +2,15 @@
 
 `checkActors` in actors.ts runs this file. It reads JSON on stdin:
 
-    { "files": [{ "path": "...", "text": "..." }], "people": [...], "maxClauses": 3 }
+    { "files": [{ "path": "...", "text": "..." }], "people": [...], "maxClauses": 3, "cache": "..." }
 
-and writes a JSON array of findings on stdout:
+and writes a JSON array of findings on stdout. The findings of each paragraph are kept in the
+`cache` file, keyed by the paragraph's text, so a second run parses only the paragraphs that
+changed. A change to this file, to `people`, to `maxClauses`, or to the spaCy or model version
+starts a new cache. A batch of `PARALLEL_FROM` paragraphs or more is parsed in one process per
+core, up to `MAX_PROCESSES`.
+
+The output is:
 
     [{ "path", "line", "rule", "text", "verb", "subject" }]
 
@@ -31,21 +37,34 @@ scanned: each comment is read as prose, without its `@example` and without the n
 such as `@param`, and so is each string literal that holds a sentence.
 """
 
+import hashlib
 import json
+import os
 import re
 import sys
 
-try:
-    import spacy
-except ImportError:
-    sys.stderr.write("missing: spacy\n")
-    sys.exit(3)
+# A batch is parsed in at most this many processes. On 232,000 words on 4 cores, 1 process takes
+# 20 s, 2 take 12 s, and 4 take 7 s.
+MAX_PROCESSES = 4
+# Fewer paragraphs than this are parsed in one process, because each new process loads the model
+# again, in about a second.
+PARALLEL_FROM = 500
 
-try:
-    nlp = spacy.load("en_core_web_sm")
-except OSError:
-    sys.stderr.write("missing: en_core_web_sm\n")
-    sys.exit(4)
+
+def load_model():
+    """Load spaCy's English model. The load takes about a second, so `main` calls this only when a
+    paragraph isn't in the cache."""
+    try:
+        import spacy
+    except ImportError:
+        sys.stderr.write("missing: spacy\n")
+        sys.exit(3)
+    try:
+        return spacy.load("en_core_web_sm")
+    except OSError:
+        sys.stderr.write("missing: en_core_web_sm\n")
+        sys.exit(4)
+
 
 VAGUE = {"it", "this", "that", "which"}
 RELATIVE = {"that", "which", "who", "whom"}
@@ -464,40 +483,99 @@ def clause_count(sentence) -> int:
     return sum(1 for token in sentence if token.dep_ in SUBORDINATE and token.pos_ in ("VERB", "AUX"))
 
 
+def unit_findings(doc, people: set[str], max_clauses: int) -> list[dict]:
+    """Return a paragraph's findings, each with `at`, the offset of its word in the paragraph."""
+    out = []
+    for sentence in doc.sents:
+        clauses = clause_count(sentence)
+        if clauses > max_clauses:
+            out.append(
+                {
+                    "at": sentence[0].idx,
+                    "rule": "stacked-clauses",
+                    "text": sentence.text.strip(),
+                    "clauses": clauses,
+                }
+            )
+    for rule, verb, subject in findings(doc, people):
+        out.append(
+            {
+                "at": verb.idx,
+                "rule": rule,
+                "text": verb.sent.text.strip(),
+                "verb": verb.text,
+                "subject": phrase(subject),
+            }
+        )
+    return out
+
+
+def versions() -> list:
+    """Return the installed spaCy and model versions, read without importing spaCy."""
+    from importlib.metadata import PackageNotFoundError, version
+
+    out = []
+    for package in ("spacy", "en_core_web_sm"):
+        try:
+            out.append(version(package))
+        except PackageNotFoundError:
+            out.append(None)
+    return out
+
+
+def read_cache(path: str | None, key: str) -> dict:
+    if path is None:
+        return {}
+    try:
+        with open(path, encoding="utf8") as file:
+            cache = json.load(file)
+    except (OSError, ValueError):
+        return {}
+    is_current = isinstance(cache, dict) and cache.get("key") == key
+    return cache["units"] if is_current and isinstance(cache.get("units"), dict) else {}
+
+
+def write_cache(path: str | None, key: str, units: dict):
+    if path is None:
+        return
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    temporary = f"{path}.{os.getpid()}"
+    with open(temporary, "w", encoding="utf8") as file:
+        json.dump({"key": key, "units": units}, file)
+    os.replace(temporary, path)
+
+
 def main():
     request = json.load(sys.stdin)
     people = {word.lower() for word in request["people"]}
     max_clauses = request["maxClauses"]
+    with open(__file__, "rb") as file:
+        source = file.read()
+    key = hashlib.sha256(
+        source + json.dumps([sorted(people), max_clauses, versions()]).encode()
+    ).hexdigest()
     units = []
     for file in request["files"]:
         for text, starts in paragraphs(file["path"], file["text"]):
-            units.append((file["path"], text, starts))
+            units.append((file["path"], text, starts, hashlib.sha256(text.encode()).hexdigest()))
+    cached = read_cache(request.get("cache"), key)
+    misses = list({digest: text for _, text, _, digest in units if digest not in cached}.items())
+    if misses:
+        nlp = load_model()
+        processes = min(MAX_PROCESSES, os.cpu_count() or 1) if len(misses) >= PARALLEL_FROM else 1
+        docs = nlp.pipe((text for _, text in misses), n_process=processes, batch_size=256)
+        for (digest, _), doc in zip(misses, docs):
+            cached[digest] = unit_findings(doc, people, max_clauses)
+    write_cache(request.get("cache"), key, {digest: cached[digest] for *_, digest in units})
     out = []
-    for (path, text, starts), doc in zip(units, nlp.pipe(text for _, text, _ in units)):
-        for sentence in doc.sents:
-            clauses = clause_count(sentence)
-            if clauses > max_clauses:
-                out.append(
-                    {
-                        "path": path,
-                        "line": line_of(starts, sentence[0].idx),
-                        "rule": "stacked-clauses",
-                        "text": sentence.text.strip(),
-                        "clauses": clauses,
-                    }
-                )
-        for rule, verb, subject in findings(doc, people):
-            out.append(
-                {
-                    "path": path,
-                    "line": line_of(starts, verb.idx),
-                    "rule": rule,
-                    "text": verb.sent.text.strip(),
-                    "verb": verb.text,
-                    "subject": phrase(subject),
-                }
-            )
+    for path, _, starts, digest in units:
+        for finding in cached[digest]:
+            out.append({"path": path, "line": line_of(starts, finding["at"]), **{
+                name: value for name, value in finding.items() if name != "at"
+            }})
     json.dump(out, sys.stdout)
 
 
-main()
+if __name__ == "__main__":
+    main()
+
