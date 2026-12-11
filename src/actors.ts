@@ -1,5 +1,5 @@
 import { spawnSync, type SpawnSyncReturns } from 'node:child_process';
-import { existsSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, readFileSync, renameSync, rmSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -34,22 +34,25 @@ const people = [
 
 const optOut = /(?:<!--|\/\/|\/\*) *actor-ok: *[^\s>-]/;
 
-const spacy = 'spacy==3.8.18';
-const model =
-  'https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl';
-// One virtual environment per spaCy version, shared by every repo and clone on the machine.
+const spacyVersion = '3.8.18';
+const modelVersion = '3.8.0';
+const requirements = [
+  `spacy==${spacyVersion}`,
+  `https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-${modelVersion}/en_core_web_sm-${modelVersion}-py3-none-any.whl`,
+];
 const environment = join(
   process.env['XDG_CACHE_HOME'] ?? join(homedir(), '.cache'),
   'repo-defaults',
-  'spacy-3.8.18',
+  `spacy-${spacyVersion}-en_core_web_sm-${modelVersion}`,
 );
 const environmentPython = join(environment, 'bin', 'python3');
 
 const install = [
-  'The actor check needs Python 3 with spaCy and its English model. Install them with:',
-  `  python3 -m pip install ${spacy} ${model}`,
-  'or point the PYTHON environment variable at a Python that has them. When PYTHON is not set,',
-  `they are installed in ${environment} on the first run, which needs python3 and the network.`,
+  'The actor check needs Python 3 with spaCy and its English model.',
+  `When PYTHON is not set, the check installs them itself in ${environment}.`,
+  'That install needs python3 with its venv module, and the network. To install them by hand, run:',
+  `  python3 -m pip install ${requirements.join(' ')}`,
+  'and set the PYTHON environment variable to that python3.',
 ].join('\n');
 
 /**
@@ -74,10 +77,10 @@ const install = [
  * Each sentence is parsed with spaCy in `actors.py`. The findings of each paragraph are kept in
  * `node_modules/.cache/repo-defaults/actors.json` under `root`, so the next run parses only the
  * paragraphs that changed, and needs no spaCy when none did. To choose the Python, set `PYTHON`.
- * Otherwise `python3` is used. When `python3` can't load spaCy, pinned versions of spaCy and its
- * `en_core_web_sm` model are installed once, in about 10 s, in a virtual environment in
- * `~/.cache/repo-defaults`. An `Error`
- * with the install commands is thrown when that install fails.
+ * When `PYTHON` isn't set, pinned versions of spaCy and its `en_core_web_sm` model are installed
+ * once, in about 10 s, in a virtual environment in `repo-defaults` under `XDG_CACHE_HOME`, or
+ * under `~/.cache`. An `Error` with the install commands is thrown when that install fails, and
+ * when the Python in `PYTHON` can't load spaCy or its model.
  *
  * In Markdown, fenced code, headings, quotes, and the project lead's prose between human markers
  * are skipped. Each list item and each table cell is read on its own, so a list item is never
@@ -102,8 +105,13 @@ export function checkActors(
     maxClauses,
     cache: join(root, 'node_modules', '.cache', 'repo-defaults', 'actors.json'),
   });
-  const result = parseWithSpacy(input);
-  if (isMissingSpacy(result)) {
+  const python = pythonWithSpacy();
+  if (python === undefined) {
+    throw new Error(install);
+  }
+  const result = runScript(python, input);
+  // actors.py exits with 3 when spaCy is missing and with 4 when its model is.
+  if (result.error !== undefined || result.status === 3 || result.status === 4) {
     throw new Error(install, { cause: result.error ?? result.stderr });
   }
   if (result.status !== 0) {
@@ -123,19 +131,13 @@ export function checkActors(
   });
 }
 
-function parseWithSpacy(input: string): SpawnSyncReturns<string> {
+// The PYTHON chosen by the caller, or the pinned virtual environment, installed when it is missing.
+function pythonWithSpacy(): string | undefined {
   const chosen = process.env['PYTHON'];
   if (chosen !== undefined) {
-    return runScript(chosen, input);
+    return chosen;
   }
-  if (existsSync(environmentPython)) {
-    return runScript(environmentPython, input);
-  }
-  const result = runScript('python3', input);
-  if (!isMissingSpacy(result) || !installSpacy()) {
-    return result;
-  }
-  return runScript(environmentPython, input);
+  return existsSync(environmentPython) || installSpacy() ? environmentPython : undefined;
 }
 
 function runScript(python: string, input: string): SpawnSyncReturns<string> {
@@ -143,28 +145,27 @@ function runScript(python: string, input: string): SpawnSyncReturns<string> {
   return spawnSync(python, [script], { input, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
 }
 
-// actors.py exits with 3 when spaCy is missing and with 4 when its model is.
-function isMissingSpacy(result: SpawnSyncReturns<string>): boolean {
-  return result.error !== undefined || result.status === 3 || result.status === 4;
-}
-
+// The environment is built in a folder of its own and renamed into place only once pip ends, so
+// a stopped install or a second process never finds a half-built one.
 function installSpacy(): boolean {
   process.stderr.write(`Installing spaCy for the actor check in ${environment}, once.\n`);
+  const building = `${environment}.${process.pid}`;
   const steps = [
-    ['python3', ['-m', 'venv', environment]],
+    ['python3', ['-m', 'venv', building]],
     [
-      environmentPython,
-      ['-m', 'pip', 'install', '--quiet', '--disable-pip-version-check', spacy, model],
+      join(building, 'bin', 'python3'),
+      ['-m', 'pip', 'install', '--quiet', '--disable-pip-version-check', ...requirements],
     ],
   ] as const;
-  for (const [command, args] of steps) {
+  const isBuilt = steps.every(([command, args]) => {
     const step = spawnSync(command, args, { stdio: ['ignore', 'ignore', 'inherit'] });
-    if (step.error !== undefined || step.status !== 0) {
-      rmSync(environment, { recursive: true, force: true });
-      return false;
-    }
+    return step.error === undefined && step.status === 0;
+  });
+  if (isBuilt && !existsSync(environment)) {
+    renameSync(building, environment);
   }
-  return true;
+  rmSync(building, { recursive: true, force: true });
+  return existsSync(environmentPython);
 }
 
 function parse(stdout: string): checkActors.Finding[] {

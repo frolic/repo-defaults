@@ -1,5 +1,4 @@
-import { execFileSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, test } from 'vite-plus/test';
@@ -45,7 +44,8 @@ test('each thing that is the subject of an action fails with its rule', () => {
       expect(findings).toContainEqual(expect.objectContaining({ line: 2 * index + 1, rule, verb }));
     }
   });
-});
+  // On a machine with no spaCy, this first run installs it, in about 10 s.
+}, 120_000);
 
 test('a person as the subject, a passive with no doer or a person as the doer, and a copula pass', () => {
   const passing = [
@@ -198,22 +198,22 @@ test('a line opts out with a reason on it or on the line before', () => {
   expect(check(text)).toEqual([expect.objectContaining({ line: 6, verb: 'refuses' })]);
 });
 
-const withPython = <result>(python: string, run: () => result): result => {
-  const before = process.env['PYTHON'];
-  process.env['PYTHON'] = python;
+const withEnvironment = <result>(name: string, value: string, run: () => result): result => {
+  const before = process.env[name];
+  process.env[name] = value;
   try {
     return run();
   } finally {
     if (before === undefined) {
-      delete process.env['PYTHON'];
+      delete process.env[name];
     } else {
-      process.env['PYTHON'] = before;
+      process.env[name] = before;
     }
   }
 };
 
 test('without Python, the check throws with the install commands', () => {
-  withPython(join(dir, 'no-python'), () => {
+  withEnvironment('PYTHON', join(dir, 'no-python'), () => {
     expect(() => check('The client refuses it.\n', 'other.md')).toThrow(
       /python3 -m pip install spacy==[\d.]+ \S+en_core_web_sm/,
     );
@@ -223,9 +223,11 @@ test('without Python, the check throws with the install commands', () => {
 test('a second run of unchanged paragraphs needs no spaCy', () => {
   const text = 'The cache keeps it.\n\nYou read it.\n';
   const first = check(text, 'cached.md');
-  const bare = join(dir, 'bare');
-  execFileSync('python3', ['-m', 'venv', '--without-pip', bare]);
-  withPython(join(bare, 'bin', 'python3'), () => {
+  // A module named spacy that fails on import hides the installed spaCy from the same Python.
+  const hidden = join(dir, 'hidden');
+  mkdirSync(hidden);
+  writeFileSync(join(hidden, 'spacy.py'), 'raise ImportError("hidden")\n');
+  withEnvironment('PYTHONPATH', hidden, () => {
     expect(check(text, 'cached.md')).toEqual(first);
     expect(() => check(`${text}\nThe cache drops it.\n`, 'cached.md')).toThrow(/needs Python 3/);
   });

@@ -6,8 +6,9 @@
 
 and writes a JSON array of findings on stdout. The findings of each paragraph are kept in the
 `cache` file, keyed by the paragraph's text, so a second run parses only the paragraphs that
-changed. A change to this file, to `people`, or to `maxClauses` starts a new cache. A large batch
-is parsed in one process per core, up to `MAX_PROCESSES`.
+changed. A change to this file, to `people`, to `maxClauses`, or to the spaCy or model version
+starts a new cache. A batch of `PARALLEL_FROM` paragraphs or more is parsed in one process per
+core, up to `MAX_PROCESSES`.
 
 The output is:
 
@@ -42,8 +43,8 @@ import os
 import re
 import sys
 
-# The most processes to parse in. More than 4 adds little: 1 takes 20 s on 232,000 words, 2 take
-# 12 s, and 4 take 7 s.
+# A batch is parsed in at most this many processes. On 232,000 words on 4 cores, 1 process takes
+# 20 s, 2 take 12 s, and 4 take 7 s.
 MAX_PROCESSES = 4
 # Fewer paragraphs than this are parsed in one process, because each new process loads the model
 # again, in about a second.
@@ -51,7 +52,8 @@ PARALLEL_FROM = 500
 
 
 def load_model():
-    """Load spaCy's English model, which takes about a second, so it is loaded only on a cache miss."""
+    """Load spaCy's English model. The load takes about a second, so `main` calls this only when a
+    paragraph isn't in the cache."""
     try:
         import spacy
     except ImportError:
@@ -508,6 +510,19 @@ def unit_findings(doc, people: set[str], max_clauses: int) -> list[dict]:
     return out
 
 
+def versions() -> list:
+    """Return the installed spaCy and model versions, read without importing spaCy."""
+    from importlib.metadata import PackageNotFoundError, version
+
+    out = []
+    for package in ("spacy", "en_core_web_sm"):
+        try:
+            out.append(version(package))
+        except PackageNotFoundError:
+            out.append(None)
+    return out
+
+
 def read_cache(path: str | None, key: str) -> dict:
     if path is None:
         return {}
@@ -516,7 +531,8 @@ def read_cache(path: str | None, key: str) -> dict:
             cache = json.load(file)
     except (OSError, ValueError):
         return {}
-    return cache["units"] if cache.get("key") == key else {}
+    is_current = isinstance(cache, dict) and cache.get("key") == key
+    return cache["units"] if is_current and isinstance(cache.get("units"), dict) else {}
 
 
 def write_cache(path: str | None, key: str, units: dict):
@@ -536,7 +552,7 @@ def main():
     with open(__file__, "rb") as file:
         source = file.read()
     key = hashlib.sha256(
-        source + json.dumps([sorted(people), max_clauses]).encode()
+        source + json.dumps([sorted(people), max_clauses, versions()]).encode()
     ).hexdigest()
     units = []
     for file in request["files"]:
