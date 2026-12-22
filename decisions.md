@@ -2,6 +2,12 @@
 
 Choices made in this repo, with the options considered and the reason for each. Newest first.
 
+## The actor check skips short table labels, verbs in link text, and roles read as verbs, but not every table cell
+
+- **Options:** skip every table cell and every link text; skip only what spaCy misreads; keep the check as it is, with an `actor-ok` note on each false finding.
+- **Trade-offs:** on 42 docs of one repo from before its prose was rewritten, 7,409 of 14,090 actor findings are in table cells, and nearly all of a sample of 45 are real, so without the cells you'd lose half of the check. With the narrow rules, 86 findings are gone, and nearly all of them are labels or misread nouns. A few real ones of up to three words, such as "Storage sees", are lost too.
+- **Chosen:** the narrow rules, in `actors.py`. A cell of up to three words with no period is a label. A verb inside a link's text isn't flagged, but the link is still the subject of a verb after it. A verb that is itself a word in `people` is a noun, such as `lead` in "the project lead chooses".
+
 ## The actor check keeps spaCy, caches each paragraph's findings, and installs spaCy itself
 
 - **Options:** move the check to an npm library (compromise, wink-nlp, or en-parse); keep spaCy, cache its findings, and have the check install it; run an npm check locally and spaCy only in CI.

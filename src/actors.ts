@@ -84,7 +84,9 @@ const install = [
  *
  * In Markdown, fenced code, headings, quotes, and the project lead's prose between human markers
  * are skipped. Each list item and each table cell is read on its own, so a list item is never
- * read as part of the next one. In a JavaScript or TypeScript file, each comment is read without
+ * read as part of the next one. A verb inside a link's text isn't flagged, and neither is a table
+ * cell of up to three words with no period, because spaCy reads a label such as "Package
+ * interfaces" as a clause. In a JavaScript or TypeScript file, each comment is read without
  * its `@example` and without the name after a tag such as `@param`. Each string literal of four
  * words or more is read too, except code and import paths. To keep a flagged line, put
  * `<!-- actor-ok: reason -->` on it or on the line before. In code, write `// actor-ok: reason`
