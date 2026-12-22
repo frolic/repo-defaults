@@ -185,6 +185,36 @@ test('a finding gives the source line, past code, quotes, headings, and human pr
   ]);
 });
 
+test('a short table label, a link text, and a role that spaCy reads as a verb pass', () => {
+  const text = [
+    '| The database tests | What it does |',
+    '| ------------------ | ------------ |',
+    '',
+    '- [Package interfaces](docs/interfaces.md): what each package exports, and the contracts you can replace.',
+    '',
+    'The project lead chooses between measured options, never between guesses.',
+    '',
+  ].join('\n');
+  expect(check(text, 'labels.md', ['lead'])).toEqual([]);
+});
+
+test('a sentence in a table cell, and a link as the subject of an action, are still findings', () => {
+  const text = [
+    '| Storage keeps it. | A job holds no host |',
+    '| ----------------- | ------------------- |',
+    '',
+    '[The host](docs/host.md) refuses the write from [the phone](docs/phone.md), and the server',
+    'stores it.',
+    '',
+  ].join('\n');
+  expect(check(text, 'cells.md')).toEqual([
+    expect.objectContaining({ line: 1, verb: 'keeps', subject: 'Storage' }),
+    expect.objectContaining({ line: 1, verb: 'holds', subject: 'A job' }),
+    expect.objectContaining({ line: 4, verb: 'refuses', subject: 'The host' }),
+    expect.objectContaining({ line: 5, verb: 'stores', subject: 'the server' }),
+  ]);
+});
+
 test('a line opts out with a reason on it or on the line before', () => {
   const text = [
     'The server refuses it. <!-- actor-ok: the server is the subject of the test -->',

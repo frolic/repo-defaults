@@ -32,6 +32,11 @@ and a relative clause takes the noun it describes. A passive with no "by" phrase
 on the host") and a "by" phrase with a bare singular noun ("sorted by key", "by default") are not
 flagged.
 
+Three misreadings of a noun as a verb are left out: a verb that is itself a word in `people` ("the
+project lead chooses", with `lead` in `people`), a verb inside a link's text ("[Package
+interfaces](...)"), and a table cell of fewer than `SHORTEST_CELL` words with no period ("The
+database tests"). A link's text is still the subject of a verb after the link.
+
 A Markdown file is read as prose. In any other file, the JavaScript or TypeScript source is
 scanned: each comment is read as prose, without its `@example` and without the names after tags
 such as `@param`, and so is each string literal that holds a sentence.
@@ -90,6 +95,12 @@ SQL = re.compile(
 )
 # A word with a Tailwind variant, arbitrary value, or modifier, such as `sm:grid`, `top-[50%]`, or `bg-canvas/80`.
 CLASS_WORD = re.compile(r"^[a-z0-9-]*(?::|\[|/|-)[a-z0-9:\[\]()%/.!-]*$")
+# Marks around a link's text, from the Unicode private use area. `unmark` removes them before the parse.
+LINK_START = "\ue000"
+LINK_END = "\ue001"
+MARK = re.compile(f"[{LINK_START}{LINK_END}]")
+# A table cell with fewer words than this and no period is a label, not a sentence.
+SHORTEST_CELL = 4
 CODE_LIKE = re.compile(r"=>|\{|^\s*(?:[/.#]|[a-z][\w+.-]*://)")
 
 
@@ -102,7 +113,7 @@ def mask(line: str) -> str:
     line = re.sub(r"^\s*\*\*[^*]+:\*\*\s*", "", line)
     line = re.sub(r"`[^`]*`", "Code", line)
     line = re.sub(r'"[^"]*"|“[^”]*”', "Quote", line)
-    line = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", line)
+    line = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", rf"{LINK_START}\1{LINK_END}", line)
     line = re.sub(r"</?[A-Za-z][^>]*>", "", line)
     line = re.sub(r"\*\*|__|(?<!\w)[*_]|[*_](?!\w)", "", line)
     return line
@@ -144,8 +155,27 @@ def unit(parts: list[tuple[int, str]]):
     for number, part in parts:
         starts.append((offset, number))
         texts.append(part)
-        offset += len(part) + 1
+        offset += len(MARK.sub("", part)) + 1
     return " ".join(texts), starts
+
+
+def unmark(text: str):
+    """Return the text without the marks around each link's text, and the (start, end) of each link."""
+    plain = ""
+    links = []
+    start = 0
+    for part in re.split(f"([{LINK_START}{LINK_END}])", text):
+        if part == LINK_START:
+            start = len(plain)
+        elif part == LINK_END:
+            links.append((start, len(plain)))
+        else:
+            plain += part
+    return plain, links
+
+
+def is_label(cell: str) -> bool:
+    return len(cell.split()) < SHORTEST_CELL and not cell.endswith((".", "!", "?"))
 
 
 def blocks(lines):
@@ -174,7 +204,7 @@ def blocks(lines):
                 continue
             for cell in line.strip().strip("|").split("|"):
                 cell = mask(cell).strip()
-                if cell:
+                if cell and not is_label(MARK.sub("", cell)):
                     yield cell, [(0, number)]
             continue
         if ITEM.match(line):
@@ -461,9 +491,11 @@ def phrase(token) -> str:
     return doc[token.left_edge.i : token.i + 1].text
 
 
-def findings(doc, people: set[str]):
+def findings(doc, people: set[str], links: list[tuple[int, int]]):
     for verb in doc:
-        if verb.pos_ != "VERB":
+        if verb.pos_ != "VERB" or verb.text.lower() in people:
+            continue
+        if any(start <= verb.idx < end for start, end in links):
             continue
         if any(child.dep_ in ("auxpass", "agent") for child in verb.children):
             agent = agent_of(verb)
@@ -483,7 +515,7 @@ def clause_count(sentence) -> int:
     return sum(1 for token in sentence if token.dep_ in SUBORDINATE and token.pos_ in ("VERB", "AUX"))
 
 
-def unit_findings(doc, people: set[str], max_clauses: int) -> list[dict]:
+def unit_findings(doc, links, people: set[str], max_clauses: int) -> list[dict]:
     """Return a paragraph's findings, each with `at`, the offset of its word in the paragraph."""
     out = []
     for sentence in doc.sents:
@@ -497,7 +529,7 @@ def unit_findings(doc, people: set[str], max_clauses: int) -> list[dict]:
                     "clauses": clauses,
                 }
             )
-    for rule, verb, subject in findings(doc, people):
+    for rule, verb, subject in findings(doc, people, links):
         out.append(
             {
                 "at": verb.idx,
@@ -563,9 +595,10 @@ def main():
     if misses:
         nlp = load_model()
         processes = min(MAX_PROCESSES, os.cpu_count() or 1) if len(misses) >= PARALLEL_FROM else 1
-        docs = nlp.pipe((text for _, text in misses), n_process=processes, batch_size=256)
-        for (digest, _), doc in zip(misses, docs):
-            cached[digest] = unit_findings(doc, people, max_clauses)
+        plain = [unmark(text) for _, text in misses]
+        docs = nlp.pipe((text for text, _ in plain), n_process=processes, batch_size=256)
+        for (digest, _), (_, links), doc in zip(misses, plain, docs):
+            cached[digest] = unit_findings(doc, links, people, max_clauses)
     write_cache(request.get("cache"), key, {digest: cached[digest] for *_, digest in units})
     out = []
     for path, _, starts, digest in units:
