@@ -44,6 +44,11 @@
     "link-skills": "./dist/linkSkills.js"
   },
   "exports": {
+    "./actors": {
+      "src": "./src/actors.ts",
+      "types": "./dist/actors.d.ts",
+      "default": "./dist/actors.js"
+    },
     "./oxc": {
       "src": "./src/oxc.ts",
       "types": "./dist/oxc.d.ts",

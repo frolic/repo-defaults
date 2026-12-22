@@ -1,6 +1,6 @@
 # TypeScript
 
-Follow these rules in every TypeScript repo that includes repo-defaults. Most of the style follows [wevm/ox](https://github.com/wevm/ox/blob/main/AGENTS.md). Where a rule names a check, the `lint` settings in `src/oxc.ts` turn it on, and the `tsconfig/strict.json` preset sets the compiler options the rules assume.
+Follow these rules in every TypeScript repo that includes repo-defaults. Most of the style follows [wevm/ox](https://github.com/wevm/ox/blob/main/AGENTS.md). Where a rule names a check, the `lint` settings in `src/oxc.ts` turn it on, and the `tsconfig/strict.json` preset sets the compiler options that these rules are written for.
 
 ## Style
 
@@ -15,25 +15,25 @@ Follow these rules in every TypeScript repo that includes repo-defaults. Most of
 - A helper that throws for an invalid value and otherwise returns nothing or the same value is named `assert*`, such as `assertSize` and `assertUint8Array`. A helper that also changes the value, such as trimming it or converting a domain to its A-label, is named for the change: `normalizeName`, `formatAddress`.
 - Use classes only for errors and for subclasses of platform types, such as a `TransformStream` subclass.
 - Named exports only (`import/no-default-export`). A config file or an oxlint plugin that must export a default is the exception.
-- Public functions, classes, and constants have JSDoc with an `@example`. Exported types have JSDoc without one, because the function that takes or returns the type already shows it in use.
+- Public functions, classes, and constants have JSDoc with an `@example`. Exported types have JSDoc without one, because the example on the function that takes or returns the type already shows it in use.
 - Pure functions where possible. Return early. No type casts.
 
 ## Comments
 
-Code explains itself through names, types, and small functions. A comment stays only if it is one of these:
+Explain code through names, types, and small functions. Keep a comment only if it is one of these:
 
 - a doc comment that states the contract of an export, such as a unit, a limit, or what a caller must do
 - a behavior forced by something you can't change, such as a browser, a database, WebCrypto, or a protocol
 - a lint suppression with its reason
 - a link to an issue
 
-A comment that explains your own code is a sign the code needs a better name or shape. Fix the code and delete the comment. The `comment-sicko` agent applies this rule, and the `no-comments` skill runs it on a scope.
+If you need a comment to explain your own code, the code needs a better name or shape. Fix the code and delete the comment. The `comment-sicko` agent applies this rule, and you can run the `no-comments` skill to apply it to a scope.
 
 ## Files and names
 
 - One export per file, and the file has its name. A test sits next to its file (`foo.test.ts` beside `foo.ts`).
 - No `utils/` folders. Files stay flat in `src/` until a feature's files are used only by that feature, and then a folder named for the feature holds them. A folder never holds one kind of file (`components/`, `hooks/`, `types/`).
-- Use full names: `entity`, `attribute`, `page`, not `e`, `attr`, `pg`. A name says what the caller gets, in plain words and the words of the repo's docs.
+- Use full names: `entity`, `attribute`, `page`, not `e`, `attr`, `pg`. Choose a name that says what the caller gets, in plain words and the words of the repo's docs.
 - A timestamp's name ends in `At` (`addedAt`, `expiresAt`). A boolean that describes something starts with `is` or `has` (`isOnline`, `hasPasskey`). A flag that asks for an action is a verb (`compress`, `discard`).
 
 ## API shape
@@ -48,8 +48,8 @@ A comment that explains your own code is a sign the code needs a better name or 
 
 - Functions are sync unless an API they need is async.
 - Durations are milliseconds unless the wire format sets the unit.
-- Everything that can be cancelled takes `signal?: AbortSignal | undefined` in its options. Aborting rejects with `signal.reason`, as `fetch` does. Timeouts are left to `AbortSignal.timeout` and `AbortSignal.any` rather than a `timeout` option.
-- Errors are thrown, never returned. An error thrown in place of another error passes the original as `cause`. Throw `TypeError` when an argument has the wrong type or is missing, and `RangeError` when it has the right type but a value the function doesn't accept. Add an error class only when a caller needs to tell it apart.
+- Everything that can be cancelled takes `signal?: AbortSignal | undefined` in its options. Aborting rejects with `signal.reason`, as `fetch` does. Leave timeouts to `AbortSignal.timeout` and `AbortSignal.any` rather than a `timeout` option.
+- Errors are thrown, never returned. When you throw an error in place of another error, pass the original as `cause`. Throw `TypeError` when an argument has the wrong type or is missing, and `RangeError` when it has the right type but a value the function doesn't accept. Add an error class only when a caller needs to tell it apart.
 - Results are plain objects and arrays with documented types, not class instances.
 - A function's result type is `fn.ReturnType` in the function's namespace. For an async function it is the resolved value: `send(): Promise<send.ReturnType>`.
 
