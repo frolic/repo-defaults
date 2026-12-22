@@ -1,4 +1,4 @@
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, test } from 'vite-plus/test';
@@ -44,7 +44,8 @@ test('each thing that is the subject of an action fails with its rule', () => {
       expect(findings).toContainEqual(expect.objectContaining({ line: 2 * index + 1, rule, verb }));
     }
   });
-});
+  // On a machine with no spaCy, this first run installs it, in about 10 s.
+}, 120_000);
 
 test('a person as the subject, a passive with no doer or a person as the doer, and a copula pass', () => {
   const passing = [
@@ -144,7 +145,7 @@ test('in TypeScript, you get findings from comments and from strings with a sent
 
 test('in TypeScript, SQL and class lists are code, and a line after a closing tag or a `${}` is right', () => {
   const source = [
-    "const query = sql`SELECT value FROM facts WHERE the host stores it`;",
+    'const query = sql`SELECT value FROM facts WHERE the host stores it`;',
     "const other = 'EXISTS (SELECT 1 FROM facts AS waiting WHERE waiting.id = slot.id)';",
     "const view = <p className='absolute top-[50%] size-8 bg-canvas/80 sm:grid'>text</p>",
     '// The outbox sends it.',
@@ -184,6 +185,36 @@ test('a finding gives the source line, past code, quotes, headings, and human pr
   ]);
 });
 
+test('a short table label, a link text, and a role that spaCy reads as a verb pass', () => {
+  const text = [
+    '| The database tests | What it does |',
+    '| ------------------ | ------------ |',
+    '',
+    '- [Package interfaces](docs/interfaces.md): what each package exports, and the contracts you can replace.',
+    '',
+    'The project lead chooses between measured options, never between guesses.',
+    '',
+  ].join('\n');
+  expect(check(text, 'labels.md', ['lead'])).toEqual([]);
+});
+
+test('a sentence in a table cell, and a link as the subject of an action, are still findings', () => {
+  const text = [
+    '| Storage keeps it. | A job holds no host |',
+    '| ----------------- | ------------------- |',
+    '',
+    '[The host](docs/host.md) refuses the write from [the phone](docs/phone.md), and the server',
+    'stores it.',
+    '',
+  ].join('\n');
+  expect(check(text, 'cells.md')).toEqual([
+    expect.objectContaining({ line: 1, verb: 'keeps', subject: 'Storage' }),
+    expect.objectContaining({ line: 1, verb: 'holds', subject: 'A job' }),
+    expect.objectContaining({ line: 4, verb: 'refuses', subject: 'The host' }),
+    expect.objectContaining({ line: 5, verb: 'stores', subject: 'the server' }),
+  ]);
+});
+
 test('a line opts out with a reason on it or on the line before', () => {
   const text = [
     'The server refuses it. <!-- actor-ok: the server is the subject of the test -->',
@@ -197,18 +228,38 @@ test('a line opts out with a reason on it or on the line before', () => {
   expect(check(text)).toEqual([expect.objectContaining({ line: 6, verb: 'refuses' })]);
 });
 
-test('without Python, the check throws with the install commands', () => {
-  const python = process.env['PYTHON'];
-  process.env['PYTHON'] = join(dir, 'no-python');
+const withEnvironment = <result>(name: string, value: string, run: () => result): result => {
+  const before = process.env[name];
+  process.env[name] = value;
   try {
-    expect(() => check('The server refuses it.\n')).toThrow(
-      /python3 -m pip install spacy\n {2}python3 -m spacy download en_core_web_sm/,
-    );
+    return run();
   } finally {
-    if (python === undefined) {
-      delete process.env['PYTHON'];
+    if (before === undefined) {
+      delete process.env[name];
     } else {
-      process.env['PYTHON'] = python;
+      process.env[name] = before;
     }
   }
+};
+
+test('without Python, the check throws with the install commands', () => {
+  withEnvironment('PYTHON', join(dir, 'no-python'), () => {
+    expect(() => check('The client refuses it.\n', 'other.md')).toThrow(
+      /python3 -m pip install spacy==[\d.]+ \S+en_core_web_sm/,
+    );
+  });
+});
+
+test('a second run of unchanged paragraphs needs no spaCy', () => {
+  const text = 'The cache keeps it.\n\nYou read it.\n';
+  const first = check(text, 'cached.md');
+  // A module named spacy that fails on import hides the installed spaCy from the same Python.
+  const hidden = join(dir, 'hidden');
+  mkdirSync(hidden);
+  writeFileSync(join(hidden, 'spacy.py'), 'raise ImportError("hidden")\n');
+  withEnvironment('PYTHONPATH', hidden, () => {
+    expect(check(text, 'cached.md')).toEqual(first);
+    expect(() => check(`${text}\nThe cache drops it.\n`, 'cached.md')).toThrow(/needs Python 3/);
+  });
+  expect(first).toEqual([expect.objectContaining({ line: 1, verb: 'keeps' })]);
 });

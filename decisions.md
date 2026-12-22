@@ -2,6 +2,18 @@
 
 Choices made in this repo, with the options considered and the reason for each. Newest first.
 
+## The actor check skips short table labels, verbs in link text, and roles read as verbs, but not every table cell
+
+- **Options:** skip every table cell and every link text; skip only what spaCy misreads; keep the check as it is, with an `actor-ok` note on each false finding.
+- **Trade-offs:** on 42 docs of one repo from before its prose was rewritten, 7,409 of 14,090 actor findings are in table cells, and nearly all of a sample of 45 are real, so without the cells you'd lose half of the check. With the narrow rules, 86 findings are gone, and nearly all of them are labels or misread nouns. A few real ones of up to three words, such as "Storage sees", are lost too.
+- **Chosen:** the narrow rules, in `actors.py`. A cell of up to three words with no period is a label. A verb inside a link's text isn't flagged, but the link is still the subject of a verb after it. A verb that is itself a word in `people` is a noun, such as `lead` in "the project lead chooses".
+
+## The actor check keeps spaCy, caches each paragraph's findings, and installs spaCy itself
+
+- **Options:** move the check to an npm library (compromise, wink-nlp, or en-parse); keep spaCy, cache its findings, and have the check install it; run an npm check locally and spaCy only in CI.
+- **Trade-offs:** in one repo of 232,000 words, the check took 24 s on each push, 22 s of it in spaCy's parse, and it failed in each fresh container until someone installed spaCy. No npm library has a dependency parse at spaCy's accuracy. wink-nlp tags "stores" in "The host stores the data" as a noun, and en-parse says it is an experiment. A subject finder on compromise's tags took 6 s, found 75% of spaCy's findings on 200,000 words of other docs, and flagged 2,640 sentences in the repo that spaCy passes. With npm locally and spaCy in CI, the missed findings would reach the main branch.
+- **Chosen:** `actors.py` keeps the findings of each paragraph in `node_modules/.cache/repo-defaults/actors.json`, keyed by its text, and loads spaCy only for paragraphs it hasn't seen. It parses a batch of 500 paragraphs or more in up to 4 processes. When `PYTHON` isn't set, `checkActors` uses only pinned spaCy and its model, in a virtual environment in `~/.cache/repo-defaults`, which it installs in about 10 s on the first run. The environment is renamed into place only after pip ends, so a stopped install leaves nothing half built. In that repo, a first run in a fresh container takes 22 s with the install, a run with a full cache takes 2 s, and a run after an edit to one paragraph takes 3 s. On the 200,000 words, the findings are the same as before, with the cache empty and with it full.
+
 ## Code is checked for made-up actors too, a thing after "by" is flagged, and a role for a thing is not a person
 
 - **Options:** for code, check nothing, check comments only, or check comments and the strings with a sentence in them. For the passive, leave each passive alone, or flag a thing after "by".
