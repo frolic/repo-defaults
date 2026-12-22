@@ -190,7 +190,7 @@ test('a short table label, a link text, and a role that spaCy reads as a verb pa
     '| The database tests | What it does |',
     '| ------------------ | ------------ |',
     '',
-    'You read them in [Package interfaces](docs/interfaces.md).',
+    '- [Package interfaces](docs/interfaces.md): what each package exports, and the contracts you can replace.',
     '',
     'The project lead chooses between measured options, never between guesses.',
     '',
@@ -203,8 +203,8 @@ test('a sentence in a table cell, and a link as the subject of an action, are st
     '| Storage keeps it. | A job holds no host |',
     '| ----------------- | ------------------- |',
     '',
-    '[The host](docs/host.md) refuses the',
-    'write, and [the server](docs/server.md) stores it.',
+    '[The host](docs/host.md) refuses the write from [the phone](docs/phone.md), and the server',
+    'stores it.',
     '',
   ].join('\n');
   expect(check(text, 'cells.md')).toEqual([
