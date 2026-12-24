@@ -21,4 +21,5 @@ This repo holds the rules and tooling that other repos include as a committed co
 - `src/` may use `node:*` modules. These files run in Node at development time and never in a host repo's published code.
 - Don't edit the files under `vendor/<name>`. Change them upstream, or keep a changed copy in `skills/`, and update the source with `pnpm vendor update`.
 - When you add a check for a rule in writing.md or typescript.md, name the check in the rule.
+- A package under `packages/` is for one tool, such as Alchemy. Make that tool a peer dependency of the package, and a dev dependency there for its tests, never a dependency of the root package. A host repo adds the package with `link:repo-defaults/packages/<name>`, so its `src/` files are run as they are, with no build. Keep the modules in its `exports` free of relative imports, so a host's tsconfig doesn't need `allowImportingTsExtensions` to type-check them. Say in its README which versions of the tool it was tested with.
 - `hooks/` are POSIX shell scripts that call package scripts by their names in workflow.md, so they work in any repo. Put a repo's own commands in its package scripts, not in the hooks.
