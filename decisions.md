@@ -2,6 +2,12 @@
 
 Choices made in this repo, with the options considered and the reason for each. Newest first.
 
+## Packages for one tool live in `packages/`, and a host links them from its copy
+
+- **Options:** a template that each repo copies and edits; a package in `packages/` that a host adds with `link:`; a pnpm workspace entry in the host for `repo-defaults/packages/*`; a package published to npm.
+- **Trade-offs:** a template is edited in each repo, so a fix has to be made in each copy. A workspace entry installs the package's dev dependencies in the host as well, and makes a repo with no workspace into one. A published package needs an npm scope, a release step, and a version bump for each fix. With `link:`, three lines are added to the host's lockfile, the package's own `node_modules` is never installed, and its peer dependencies are found in the host's `node_modules`, because the folder is inside the host. A `link:` isn't checked against the peer ranges, and a host without the folder gets an empty link, with no install error.
+- **Chosen:** `link:repo-defaults/packages/<name>`, which works the same for a copy and a submodule. The tool is a peer dependency, so the root package and the other hosts never install it. The first package, `packages/alchemy`, holds the drift report, which was written against alchemy 2.0.0-beta.87 and reads its beta internals.
+
 ## The actor check skips short table labels, verbs in link text, and roles read as verbs, but not every table cell
 
 - **Options:** skip every table cell and every link text; skip only what spaCy misreads; keep the check as it is, with an `actor-ok` note on each false finding.

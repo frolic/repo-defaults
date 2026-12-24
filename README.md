@@ -34,6 +34,10 @@ Include it as a copy committed at `repo-defaults/`, or as a git dependency. With
 - `templates/github/pr-buttons.yml`: pull request buttons that run the full suite and deploy a preview.
 - `templates/claude/settings.json`: permission rules, so Claude Code refuses to start CI runs or skip hooks.
 
+**Packages**
+
+- `packages/alchemy`: helpers for repos that deploy with Alchemy, with Alchemy and Effect as peer dependencies. Its drift report prints each attribute that differs from the last deploy. You add it with a `link:` dependency on the folder in your copy or submodule, as its [README](packages/alchemy/README.md) shows.
+
 **Skills**
 
 - `skills/`: `staff-engineer`, `setup-repo-defaults`, `writing-standards`, `pr-review`, `codebase-review`, and `walkthrough`. `staff-engineer` holds the playbook for each kind of task, and the "Starting a task" section of workflow.md lists when to use each principle skill.

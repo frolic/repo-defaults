@@ -11,7 +11,14 @@ export default defineConfig({
       {
         // Node runs these files from a checkout, so their imports name the `.ts` file, and the
         // build rewrites them to `.js`.
-        files: ['src/**', 'scripts/**', 'test/**', 'vite.config.ts'],
+        files: [
+          'src/**',
+          'scripts/**',
+          'test/**',
+          'packages/*/src/**',
+          'packages/*/test/**',
+          'vite.config.ts',
+        ],
         rules: { 'defaults/import-extension': 'off' },
       },
       {
@@ -24,6 +31,7 @@ export default defineConfig({
           'src/init.ts',
           'src/linkSkills.ts',
           'src/update.ts',
+          'packages/alchemy/src/cli.ts',
           'scripts/**',
         ],
         rules: { 'no-console': 'off' },
@@ -31,6 +39,6 @@ export default defineConfig({
     ],
   },
   test: {
-    include: ['test/**/*.test.ts'],
+    include: ['test/**/*.test.ts', 'packages/*/test/**/*.test.ts'],
   },
 });

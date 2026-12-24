@@ -1,0 +1,19 @@
+{
+  "name": "@repo-defaults/alchemy",
+  "description": "Helpers for repos that deploy with Alchemy. The first is a drift report that lists each attribute that differs from the last deploy.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    "./drift": "./src/drift.ts",
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "alchemy": "^2.0.0-beta.87",
+    "effect": "^4.1.4"
+  },
+  "devDependencies": {
+    "alchemy": "2.0.0-beta.87",
+    "effect": "^4.1.4"
+  }
+}
